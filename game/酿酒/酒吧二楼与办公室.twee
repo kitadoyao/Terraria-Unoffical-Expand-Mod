@@ -1,0 +1,89 @@
+:: 酒吧二楼
+/% 两条分支：已签约时显示办公室与采购部；未签约时仅提供“向伙计打听”一项。
+   走廊偶遇链接要求出货量大于零。 %/
+<<location "pub">>
+<<run trBrewEnsure()>>
+<<set _brewContractSigned to trBrewContractSigned()>>
+<<set _brewOverview to trBrewUiOverview()>>
+
+<div>
+<<if _brewContractSigned>>
+<div>你走上二楼，楼梯尽头是一条短走廊，两扇门并排，门框上钉着铜牌。</div>
+
+<div>
+<<link [[酒吧老板的办公室|酒吧老板的办公室]]>><</link>><br>
+<<link [[采购部|酒吧采购部]]>><</link>><br>
+<<if _brewOverview.sold gt 0>><<link [[在走廊碰见老板|遭遇酒吧老板]]>><</link>><br><</if>>
+<<link [[返回酒吧|Pub]]>><</link>>
+</div>
+<<else>>
+<div>你走上二楼，楼梯尽头是一条短走廊，两扇门都关着。头一回来，没人引着，不好自己推门。</div>
+
+<div>
+<<link [[向伙计打听老板的办公室|酒吧谈生意]]>><</link>><br>
+<<link [[返回酒吧|Pub]]>><</link>>
+</div>
+<</if>>
+</div>
+
+:: 酒吧谈生意
+/% 签约机会仅此一次。“答应，把合同签了”跳往办公室，签约副作用位于 trBrewSignContract，
+   落笔之前玩家可通过“再想想”返回。 %/
+<<location "pub">>
+<<run trBrewEnsure()>>
+
+<div>
+<div>你向伙计打听老板的办公室。伙计上楼通报，回来引你到走廊尽头，推开了门。</div>
+
+酒吧老板从账本上抬起头，指了指对面的椅子。<br><br>
+
+“坐。你在吧台出的那几批，伙计都记着。镇上常年缺个稳当的供货，我这边缺口最大。”<br><br>
+
+“酒谱我给你一份，你那边腾间屋子开工。桶自己想办法，别把酒坛子堆在过道上。”<br>
+“酿好的酒论瓶送到采购部，伙计照单点瓶、验封口。价目按当天行情走，一天收多少写在册子上。货款记账，隔天来取，不当场给现钱。”<br><br>
+
+酒吧老板把一张写好的字据推过来，笔搁在旁边。“想清楚了再落笔，往后就照这份走。”<br><br>
+
+<div>
+<<link [[答应，把合同签了|酒吧老板的办公室]]>><<run trBrewSignContract()>><</link>><br>
+<<link [[再想想，先回二楼|酒吧二楼]]>><</link>><br>
+<<link [[返回酒吧|Pub]]>><</link>>
+</div>
+</div>
+
+:: 酒吧老板的办公室
+<<location "pub">>
+<<run trBrewEnsure()>>
+<<set _brewMarket to trBrewMarket()>>
+<<set _brewOverview to trBrewUiOverview(_brewMarket)>>
+<<set _brewMarketUi to trBrewUiMarket(_brewMarket)>>
+
+/% 分工：这一页只放账本与收货窗口；谈合作、签字据在“酒吧谈生意”。 %/
+
+<div>
+<div>你走进办公室，酒吧老板抬头看了你一眼，把桌上最近一页推过来。</div>
+
+<div>
+累计售出 <<print _brewOverview.sold>> 瓶　·　待结账 <<printmoney _brewOverview.pending>>　·　上次到账 <<printmoney _brewOverview.lastPayout>><br>
+成品存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）　·　在酿 <<print _brewOverview.queue>> 批　·　酒桶 <<print _brewOverview.kegs>> 只<br>
+</div>
+
+/% 账本内容限于老板本人可知的信息：收货量、待结账、今日额度、按当天行情定价。
+   玩家的科学、容貌、体格、好感数值，以及 V.xxx / C.npc.xxx 这类变量名均不出现在本页；
+   这些信息老板无法获知。 %/
+<div>
+<span class="gold">今日收货</span>　采购部今天还能收 <<print _brewMarketUi.remain>> 瓶（额度 <<print _brewMarketUi.cap>> 瓶，已交付 <<print _brewMarketUi.soldToday>> 瓶）。<br>
+<span class="grey">价目按当天的行情走，照单点瓶，跨天重算。</span><br>
+</div>
+
+<<if _brewOverview.remain gt 0>>
+	<div><span class="grey">账本角落有一行小字：累计交满 <<print _brewOverview.target>> 瓶，这份价目就该重拟了。还差 <<print _brewOverview.remain>> 瓶。</span></div>
+<<else>>
+	<div><span class="gold">账本角落那行小字被划掉了：累计已过 <<print _brewOverview.target>> 瓶，重拟价目的事该提了。</span></div>
+<</if>>
+
+<div>
+<<link [[回二楼|酒吧二楼]]>><</link>><br>
+<<link [[返回酒吧|Pub]]>><</link>>
+</div>
+</div>

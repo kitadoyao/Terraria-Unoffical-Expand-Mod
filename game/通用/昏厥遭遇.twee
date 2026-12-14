@@ -1,0 +1,129 @@
+:: 昏厥 醒转
+/% 统一醒转段。矿场直入遭遇，林地、作坊与镇上厂房按原版危险判定分流。
+   安全分支沿用原版救护车与贝利救援，危险分支设置战斗起始标记。
+   $tr_faint_count 由入口按场景危险度算出，范围 1 到 6。 %/
+<<set _scene to $tr_faint_scene>>
+<<passout>>
+<<set $outside to 0>>
+<div>
+<<if _scene is "mine">>
+你扶住枕木，膝盖磕在碎石上，木刺扎进掌心；矿道里的灯晃成一片，铁轨在脚下发软。
+<<elseif _scene is "forest">>
+你抓住一根树根，指甲抠进泥里，身子还是伏了下去；树影在眼前合拢。
+<<elseif _scene is "town">>
+你扶住门框滑坐下去，脚下的砖地忽然斜了过来，厂房里的热气还贴在脸上。
+<<else>>
+工具哗啦一声散开，你撞在工作台边缘，额角一阵发麻，地板翻上来接住了你。
+<</if>>
+</div>
+<br><br>
+<<if _scene is "mine">>
+<span class="red">有人踩着碎矿渣走过来，在你身边停下。</span><br><br>
+<<link [[强撑着睁开眼|昏厥遭遇 前奏]]>><<set $molestationstart to 1>><</link>>
+<<elseif _scene is "home" or _scene is "town">>
+<<if dangerEvent() and $tutorial gt 0>>
+<span class="red">有人在门外停下，脚步声不熟悉。</span><br><br>
+<<link [[强撑着睁开眼|昏厥遭遇 前奏]]>><<set $molestationstart to 1>><</link>>
+<<else>>
+<<link [[醒来|Bailey Rescue]]>><</link>>
+<</if>>
+<<else>>
+<<if dangerEvent()>>
+<span class="red">有人踩着落叶靠近，不止一个方向。</span><br><br>
+<<link [[强撑着睁开眼|昏厥遭遇 前奏]]>><<set $molestationstart to 1>><</link>>
+<<else>>
+<<set $foresthunt to 0>>
+<<ambulance>>
+<</if>>
+<</if>>
+<<pass 1 hour>>
+<<trauma 6>><<set $stress -= 2000>>
+
+:: 昏厥遭遇 前奏
+/% 按 $tr_faint_count 生成对应数量的 NPC。generate1 到 generate6 是原版生成宏，
+   maninit 在战斗段执行，按 $enemyno 汇总生命与 arousal 上限。 %/
+<<if $molestationstart is 1>>
+<<set $molestationstart to 0>>
+<<controlloss>>
+<<violence 1>>
+<<neutral 1>>
+<<molested>>
+<<switch $tr_faint_count>>
+<<case 1>><<generate1>>
+<<case 2>><<generate1>><<generate2>>
+<<case 3>><<generate1>><<generate2>><<generate3>>
+<<case 4>><<generate1>><<generate2>><<generate3>><<generate4>>
+<<case 5>><<generate1>><<generate2>><<generate3>><<generate4>><<generate5>>
+<<case 6>><<generate1>><<generate2>><<generate3>><<generate4>><<generate5>><<generate6>>
+<</switch>>
+<<maninit>>
+<<person1>>
+<div>
+<<switch $tr_faint_count>>
+<<case 1>>一个人蹲到你面前，手指按上你的肩，把你翻过来，手伸进你的衣服。
+<<case 2>>两个人一前一后堵住退路，一个反剪你的手腕，另一个按住你的腿。
+<<case 3>>三个人围上来，一个人按住你的肩，另外两个去解你的衣服。
+<<case 4>>四个人从几个方向合拢，有人压住你的腿，有人扯开你的上衣。
+<<case 5>>五个人把你围在中间，有人蹲下，有人已经解开了袖口。
+<<case 6>>六个人堵住整条路，最靠前的那个俯下身，扯住你的头发把你按在地上。
+<</switch>>
+</div>
+<br><br>
+<<link [[挣扎|昏厥遭遇]]>><</link>>
+<</if>>
+
+:: 昏厥遭遇
+/% $NPCList 恒有六个槽位，判空依据为 $NPCList[0].fullDescription。
+   战斗初始化放在判空之后，坏档由此可以退出遭遇链。 %/
+<<if $molestationstart is 1>>
+<<set $molestationstart to 0>>
+<<if $NPCList and $NPCList[0] and $NPCList[0].fullDescription>>
+<<maninit>>
+<</if>>
+<</if>>
+<<if !$NPCList or !$NPCList[0] or !$NPCList[0].fullDescription>>
+<<set $combat to 0>>
+<<set $enemyno to 0>>
+<<set $enemynomax to 0>>
+你扶着地面坐起来，周围空了下来，记不清刚才有过谁。<br><br>
+<<link [[离开|昏厥遭遇 收场]]>><<set $tr_faint_face to "empty">><</link>>
+<<else>>
+<<effects>>
+<<effectsman>>
+<<man>>
+<<stateman>>
+<br><br>
+<<actionsman>>
+<<if $enemyarousal gte $enemyarousalmax>>
+<span id="next"><<link [[Next|昏厥遭遇 收场]]>><<set $tr_faint_face to "lost">><</link>></span><<nexttext>>
+<<elseif $enemyhealth lte 0>>
+<span id="next"><<link [[Next|昏厥遭遇 收场]]>><<set $tr_faint_face to "won">><</link>></span><<nexttext>>
+<<else>>
+<span id="next"><<link [[Next|昏厥遭遇]]>><</link>></span><<nexttext>>
+<</if>>
+<</if>>
+
+:: 昏厥遭遇 收场
+/% $tr_faint_face 是临时结果标记，读取后由本段 unset。
+   胜、负、空场三条分支统一穿衣并结束战斗，endevent 清空 NPC 槽位。 %/
+<<set $outside to 0>><<effects>>
+<<if $tr_faint_face is "won">>
+他们没再靠近。你沿着墙慢慢滑坐下去，听见自己的呼吸一点点稳下来。<br><br>
+<<stress 12>><<gstress>><<tiredness 3>><<ltiredness>>
+<<elseif $tr_faint_face is "empty">>
+你把自己从地上撑起来，周围没有人，拍掉衣服上的灰。<br><br>
+<<else>>
+你被按在地上，直到他们松开手；衣服散在四周，你一件件捡回来扣好，扣子少了一颗。<br><br>
+<<trauma 12>><<gtrauma>><<stress 15>><<gstress>>
+<</if>>
+<<clotheson>>
+<<endcombat>>
+<<endevent>>
+<<unset $tr_faint_face>>
+<<unset $tr_faint_scene>>
+<<unset $tr_faint_count>>
+<<set _exit to $tr_faint_from>>
+<<if !Story.has(_exit)>><<set _exit to $safePassage>><</if>>
+<<if !Story.has(_exit)>><<set _exit to "Bedroom">><</if>>
+<<unset $tr_faint_from>>
+<<link [[离开|_exit]]>><<pass 15>><</link>>

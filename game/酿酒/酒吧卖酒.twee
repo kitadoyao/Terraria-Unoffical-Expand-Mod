@@ -1,0 +1,40 @@
+:: 酒吧卖酒
+/% 每个卖出链接都跳回本段落，不做就地 <<replace>>：单次卖出的瓶数同时影响金额、
+   存量与各酒种的行情合计，局部重绘易遗漏其中某一项。整页重跳使这些数值一次重算。
+   动作结果走 <<trFlash>>，读取即清空，重跳之后不会二次显示。 %/
+<<location "pub">>
+<<run trBrewEnsure()>>
+<<set _brewMarket to trBrewMarket()>>
+<<set _brewStock to trBrewUiStock(_brewMarket)>>
+<<set _brewOverview to trBrewUiOverview(_brewMarket)>>
+<<set _brewMarketUi to trBrewUiMarket(_brewMarket)>>
+
+<div>
+<<trFlash>>
+
+<div>你把酒坛搁在吧台上，伙计起开一瓶，看了看封口，点了点头：“行，按今天的价，点多少给多少。”</div>
+
+<div>
+手上存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）　·　钱包 <<printmoney _brewOverview.money>><br>
+今日零售行情 ×<<print _brewMarketUi.retailFactor>>（较基准 +<<print _brewMarketUi.retailBonus>>%）　<span class="grey">吧台按零售八五折现钱收，不走中间商，不限量。</span><br>
+</div>
+
+<div>
+<<if _brewStock.length gt 0>>
+	<<for _brewStockRow range _brewStock>>
+		<<capture _brewStockRow>>
+		<<print _brewStockRow.cn_name>>：<<print _brewStockRow.count>> 瓶 × <<printmoney _brewStockRow.pub>> ＝ <<printmoney _brewStockRow.pubSubtotal>>　<span class="grey">零售参考 <<printmoney _brewStockRow.retail>></span><br>
+		　　<<link [[卖 1 瓶|酒吧卖酒]]>><<run trBrewSellPub(_brewStockRow.id, 1)>><</link>>　<<link [[这一种全卖|酒吧卖酒]]>><<run trBrewSellPub(_brewStockRow.id, _brewStockRow.count)>><</link>><br>
+		<</capture>>
+	<</for>>
+	<br>
+	<<link [[全部卖出|酒吧卖酒]]>><<run trBrewSellPubAll()>><</link>><br>
+<<else>>
+	<span class="grey">手边没酒。发酵车间按酒谱投料，满期装瓶后才有货可卖。</span><br>
+<</if>>
+</div>
+
+<div>
+<<link [[回酒吧大堂|Pub]]>><</link>>
+</div>
+</div>

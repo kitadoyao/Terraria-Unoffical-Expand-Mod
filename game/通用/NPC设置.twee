@@ -1,0 +1,20 @@
+:: NPC 设置部件 [widget]
+
+/% 本模组具名 NPC 的性别开关。与依赖 mod 共用 options.terraGender 表，
+   台词侧统一设 $terraNPC 后用 <<terraPronoun>> 取代词。 %/
+
+<<widget "trNpcOptions">>
+<<run trNpcEnsure()>>
+<div class="settingsHeader options"><span class="gold">本模组 NPC</span></div>
+<div class="settingsGrid">
+	<div class="settingsToggleItem">
+		酒吧老板性别：<label><<radiobutton "$options.terraGender.Tavernkeep" "m" autocheck>>男</label>｜<label><<radiobutton "$options.terraGender.Tavernkeep" "f" autocheck>>女</label><mouse class="tooltip linkBlue">(?)<span>文本中的酒吧老板人称代词设定</span></mouse>
+	</div>
+	<div class="settingsToggleItem">
+		伐木工性别：<label><<radiobutton "$options.terraGender.Lumberjack" "m" autocheck>>男</label>｜<label><<radiobutton "$options.terraGender.Lumberjack" "f" autocheck>>女</label><mouse class="tooltip linkBlue">(?)<span>文本中的伐木工人称代词设定</span></mouse>
+	</div>
+	<div class="settingsToggleItem">
+		珠宝商性别：<label><<radiobutton "$options.terraGender.Jeweler" "m" autocheck>>男</label>｜<label><<radiobutton "$options.terraGender.Jeweler" "f" autocheck>>女</label><mouse class="tooltip linkBlue">(?)<span>文本中的珠宝商人称代词设定</span></mouse>
+	</div>
+</div>
+<</widget>>

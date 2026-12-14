@@ -1,0 +1,37 @@
+:: 赶海部件 [widget]
+
+/% trBeachPick 与 trBeachStall 由 js/beach/beach.js 挂到海滩与康努达塔斯街。
+   拾取与出售之后整页重跳，海滩上的件数与当天已收的件数随之刷新。
+   两张表同源：stock 留在海滩上，bag 在玩家手上。 %/
+
+<<widget "trBeachPick">>
+<<run trBeachEnsure()>>
+<<set _stockRows to setup.trBeachGoods.LIST.filter(goods => trStockGet("beach", goods.id) > 0)>>
+<<set _stockTotal to _stockRows.reduce((sum, goods) => sum + trStockGet("beach", goods.id), 0)>>
+<div>
+<<trFlash "beach.">>
+<<if _stockTotal is 0>>
+<span class="gold">潮线边</span>　<i>你在潮线边翻了一阵，浪把沙子推平了，这一带暂时没有可捡的东西。</i>
+<<else>>
+<span class="gold">潮线边</span>　<span class="grey"><<print _stockRows.map(goods => goods.cn_name + " " + trStockGet("beach", goods.id)).join("、")>>，共 <<print _stockTotal>> 件</span><br>
+<<link "顺着潮线翻找">><<run trBeachPick()>><<pass 15>><<goto "Beach">><</link>>
+<</if>>
+</div>
+<</widget>>
+
+<<widget "trBeachStall">>
+<<run trBeachEnsure()>>
+<<set _bagRows to trBagBeach()>>
+<<set _bagTotal to _bagRows.reduce((sum, row) => sum + row.n, 0)>>
+<<set _stallLeft to trBeachStallLeft()>>
+<div>
+<<trFlash "beach.">>
+<span class="gold">海货摊</span>　<span class="grey">你走到海货摊前，这一排摊位今天还收 <<print _stallLeft>> 件；开摊 <<print setup.trBeach.stall.open>> 点到 <<print setup.trBeach.stall.close>> 点</span><br>
+<<if _bagTotal is 0>>
+<i>你手上没有海货，筐底空着。退潮之后的海滩上能捡到。</i>
+<<else>>
+<<print _bagRows.map(row => row.cn_name + " " + row.n).join("、")>><br>
+<<link "摆出去卖">><<run trBeachSell()>><<goto "Connudatus Street">><</link>>
+<</if>>
+</div>
+<</widget>>

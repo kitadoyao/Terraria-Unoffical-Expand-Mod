@@ -1,0 +1,53 @@
+:: 酒吧老板引见 [widget]
+
+/% 酒吧老板称谓固定，代词走 options.terraGender.Tavernkeep 与 <<terraPronoun>>；存档只有布尔标记。
+   trTavernEntry 挂在酒吧大堂，按见面标记和门槛给出首见或上楼的入口。
+   trMeetHint 挂在同一页，条件不足时在 twee 侧拼出提示文案。 %/
+
+<<widget "trTavernEntry">>
+<<run trNpcEnsure()>>
+<<set _brewSold to trBrewUiOverview().sold>>
+<<if $tr_tavern_intro isnot true>>
+<<if _brewSold gt setup.trTavernMeet.minSold and Time.hour gte setup.trTavernHours.start and Time.hour lte setup.trTavernHours.end>>
+<div><span class="gold">柜台尽头那人合上账本，朝你这边看了一眼。</span>　<<link [[过去打个招呼|酒吧老板初见]]>><</link>></div>
+<</if>>
+<<else>>
+<div><<link [[上二楼找酒吧老板|酒吧二楼]]>><</link>></div>
+<</if>>
+<</widget>>
+
+<<widget "trMeetHint">>
+<<run trNpcEnsure()>>
+<<if $tr_tavern_intro isnot true>>
+<<set _brewSold to trBrewUiOverview().sold>>
+<<set _miss to []>>
+<<if _brewSold lte setup.trTavernMeet.minSold>>
+<<set _miss.push("出货再攒些（累计卖出 " + setup.trTavernMeet.minSold + " 瓶，你这边 " + _brewSold + " 瓶）")>>
+<</if>>
+<<if Time.hour lt setup.trTavernHours.start or Time.hour gt setup.trTavernHours.end>>
+<<set _miss.push("白天 " + setup.trTavernHours.start + " 点到 " + setup.trTavernHours.end + " 点之间来")>>
+<</if>>
+<<if _miss.length gt 0>>
+<div><span class="grey">吧台伙计把杯子擦干放下，说了句：老板肯见谁，看的是出货量。<<print _miss.join("；")>>。</span></div>
+<</if>>
+<</if>>
+<</widget>>
+
+:: 酒吧老板初见
+/% 首见段落由酒吧大堂的入口链接进入，本段置真见面标记。
+   台词固定用“酒吧老板”，代词按性别表解析，不读取名字池。 %/
+<<location "pub">>
+<<set $terraNPC to "Tavernkeep">>
+<<set $tr_tavern_intro to true>>
+<<set $tr_tavern_contract to false>>
+<div>
+伙计点完最后一瓶，把钱推过来，朝柜台尽头抬了抬下巴。<br><br>
+
+你朝柜台尽头看，那里坐着个人，账本摊在肘边，一直没出声。这会儿<<terraPronoun>>合上本子走过来。<br><br>
+
+“你这批货我收了一阵了，”<<terraPronoun>>说，“量稳，封口也干净。镇上做酒水的不少，肯按规矩出瓶的不多。”<br><br>
+
+“差点忘记自我介绍了，跟着伙计叫我酒吧老板就行。往后要谈什么，上二楼说一声找老板，自然有人引你去我办公室。”<br><br>
+
+<<link [[回酒吧大堂|Pub]]>><<unset $terraNPC>><</link>>
+</div>

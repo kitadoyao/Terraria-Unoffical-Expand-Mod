@@ -1,0 +1,45 @@
+:: 酒吧采购部
+<<location "pub">>
+<<run trBrewEnsure()>>
+<<set _brewMarket to trBrewMarket()>>
+<<set _brewStock to trBrewUiStock(_brewMarket)>>
+<<set _brewOverview to trBrewUiOverview(_brewMarket)>>
+<<set _brewMarketUi to trBrewUiMarket(_brewMarket)>>
+
+<div>
+<<trFlash>>
+
+<div>收货的伙计照单把瓶数点清；当天交付，<span class="gold">货款记账，隔天来取</span>。</div>
+
+<div>
+累计售出 <<print _brewOverview.sold>> 瓶　·　待结账 <<printmoney _brewOverview.pending>>　·　手上存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）<br>
+在酿 <<print _brewOverview.queue>> 批　·　上次到账 <<printmoney _brewOverview.lastPayout>><br>
+</div>
+
+<div>
+<span class="gold">今日收货单</span>　收购价 ×<<print _brewMarketUi.buyFactor>>（较基准 +<<print _brewMarketUi.buyBonus>>%）<br>
+采购部今日额度 <<print _brewMarketUi.cap>> 瓶，已交付 <<print _brewMarketUi.soldToday>> 瓶，还能交 <span class="gold"><<print _brewMarketUi.remain>></span> 瓶。<br>
+<span class="grey">照当天的价目点瓶，跨天重算。</span><br>
+<<if _brewMarketUi.remain lte 0>><span class="grey">今日额度已用完，余酒留在库里，跨天后再来卖。</span><br><</if>>
+</div>
+
+<div>
+<<if _brewStock.length gt 0>>
+	<<for _brewStockRow range _brewStock>>
+		<<capture _brewStockRow>>
+		<<print _brewStockRow.cn_name>>：<<print _brewStockRow.count>> 瓶 × <<printmoney _brewStockRow.buy>> ＝ <<printmoney _brewStockRow.subtotal>>　<span class="grey">零售参考 <<printmoney _brewStockRow.retail>></span><br>
+		<<if _brewMarketUi.remain gt 0>>　　<<link [[卖 1 瓶|酒吧采购部]]>><<run trBrewSell(_brewStockRow.id, 1)>><</link>>　<<link [[这一种全卖|酒吧采购部]]>><<run trBrewSell(_brewStockRow.id, _brewStockRow.count)>><</link>><br><</if>>
+		<</capture>>
+	<</for>>
+	<br>
+	<<if _brewMarketUi.remain gt 0>><<link [[按今日额度全部卖出|酒吧采购部]]>><<run trBrewSellAll()>><</link>><br><</if>>
+<<else>>
+	<span class="grey">你手上没有酒，先去阁楼的发酵车间按酒谱投料，发酵期满后才会装瓶。</span><br>
+<</if>>
+</div>
+
+<div>
+<<link [[回二楼|酒吧二楼]]>><</link>><br>
+<<link [[返回酒吧|Pub]]>><</link>>
+</div>
+</div>

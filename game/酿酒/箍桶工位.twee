@@ -1,0 +1,15 @@
+:: 箍桶工位 [widget]
+
+/% 箍桶工位只显示状态与统一制作站货格。配方在 setup.trRecipe 里声明，
+   按钮点击后由 <<trCraftingStation>> 就地重绘 #trCraftUI，结果走 #trCraftInfo 的 <<trFlash>>。 %/
+
+<<widget "trBrewKegStation">>
+<<run trBrewEnsure()>>
+<<set _kegs to trBrewUiKegs()>>
+<<set _casks to trBrewCaskUi()>>
+<div>
+酒桶 <<print _kegs.count>>／<<print _kegs.max>> 只（在酿 <<print _kegs.busy>>／空着 <<print _kegs.free>>）　·　陈酿桶 <<print _casks.owned>>／<<print _casks.max>> 只（空闲 <<print _casks.free>>）<br>
+<span class="grey">你手上木料 <<print _kegs.have>> 段：<<print _kegs.woodText>>。箍桶不限树种，劈得动就算一段。</span>
+</div>
+<<trCraftingStation "keg" "#trCraftUI">>
+<</widget>>

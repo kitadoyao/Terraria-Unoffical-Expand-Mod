@@ -1,0 +1,123 @@
+:: 矿场入口部件 [widget]
+
+/% trMineGateLink 挂在倒钩街，出现条件为 stage ≥ 2 且不处于禁足期。
+   孤儿院门厅的入口是 trMinePlanEntryCard，出现条件为 stage < 2。两者分属不同位置与阶段。 %/
+
+<<widget "trMineGateLink">>
+<<link [[去贝利的矿场 (0:05)|贝利的矿场]]>><<pass 5>><</link>><br>
+<span class="grey">砖墙后面那道铁门今天开着，坡道往下，看不见底。</span>
+<</widget>>
+
+:: 矿场仓库面板 [widget]
+
+/% 卖货和偷箱都在这里。刷新边界是 #trMineStoreUI（挂在“仓库”段落里），
+   两个动作都只重绘这一块。
+   两个链接都不带 passage：带的话会先 <<replace>> 显示消息、紧接着整页跳转，
+   消息已经被取走，玩家什么也看不到。
+   偷箱那条的代价走原版机制：<<crimeUp>> 记 thievery，诡术越高实际记的越少。 %/
+
+<<widget "trMineStockIcon">>
+<<if T.args[2]>><img class="icon" src="<<print T.args[2]>>">
+<<else>><span class="grey"><<print T.args[1]>></span>
+<</if>>
+<</widget>>
+
+<<widget "trMineStockPanel">>
+<<run trMineStockEnsure()>>
+<<set _rows to trMineStockRows()>>
+<<if $tr_mine_msg>>
+<div><span class="teal"><<print $tr_mine_msg>></span></div><<set $tr_mine_msg to "">>
+<</if>>
+<div>
+<span class="gold">仓里存着</span>　<span class="grey">按今天的行情值 <<print trPounds(trMineStockValue())>>；账面再好看，这笔钱也不进你的口袋。</span><br>
+<<if _rows.length is 0>>
+<span class="grey">货架是空的。底下的人还没挖出东西来。</span>
+<<else>>
+<span class="no-numberify">
+<div class="terraInventoryTool">
+	<<for _r range _rows>>
+		<<capture _r>>
+		<div class="terraItem">
+			<div class="terraIcon"><<trMineStockIcon _r.id _r.short _r.icon>></div>
+			<div class="terraDivider"></div>
+			<span class="gold"><<print _r.qty>></span><br>
+			<span class="grey"><<print _r.cn_name>></span><br>
+			<span class="grey"><<print _r.value>></span>
+		</div>
+		<</capture>>
+	<</for>>
+</div>
+</span>
+<</if>>
+</div>
+<div>
+<<if _rows.length is 0>>
+<span class="grey">没什么可卖的。</span><br>
+<<else>>
+<<link "找买家，把这批货出掉">>
+	<<set _s to trMineSell()>>
+	<<set $tr_mine_msg to "买家验了货，一箱一箱点过，付了 " + trPounds(_s) + "。钱直接进了贝利的账，你只在回执上签了个名。">>
+	<<replace #trMineStoreUI>><<trMineStockPanel>><</replace>>
+<</link>><br>
+<</if>>
+<<if trToday() lt trMineStockEnsure().groundUntil>>
+<span class="red">贝利的人还在盯着你。这几天最好别乱动。</span><br>
+<<elseif _rows.length is 0>>
+<span class="grey">你看了眼空货架，没什么可顺的。</span><br>
+<<elseif trMineStealWait() isnot 0>>
+<span class="grey">你算了算，上一箱的缺口还没被新货盖住；再过 <<print trMineStealWait()>> 天，底下那层才看不出少了一箱。</span><br>
+<<else>>
+<<set _pick to trMineStealPick()>>
+<<if !_pick>>
+<span class="grey">你蹲下去看了一眼，箱子里剩的都是零头，搬出去比留着更显眼，还是把手缩了回来。</span><br>
+<<else>>
+<<capture _pick>>
+<<link "把靠里那箱搬走，账上抹平">>
+	<<rng>>
+	<<if crimeSumCurrent() gte 50000 or (crimeSumCurrent() gte 25000 and $rng * 2 gte currentSkillValue('skulduggery')) or (crimeSumCurrent() gte 10000 and $rng * 4 gte currentSkillValue('skulduggery')) or (crimeSumCurrent() gte 5000 and $rng * 8 gte currentSkillValue('skulduggery'))>>
+		<<set $tr_mine.caught to $tr_mine.caught + 1>>
+		<<set $tr_mine.confineStart to trToday()>>
+		<<set $tr_mine.groundUntil to trToday() + setup.trMineOre.GUARD_DAYS>>
+		<<set $tr_mine_msg to "贝利从货架那头走过来，什么也没问，一拳打在你脸上。">>
+		<<pain 25>><<gpain>><<trauma 12>><<gtrauma>>
+		<<goto "矿场储物间">>
+	<<else>>
+		<<set _take to trMineStealTake(_pick)>>
+		<<set _crime to _take.pennies / 100>>
+		<<crimeUp _crime "thievery">>
+		<<if currentSkillValue('maths') gte random(1, 1000)>>
+			<<set $tr_mine_msg to "你从最里面那排抽出一箱，箱角在地板上拖出一道浅印。账本上那一行划掉，重抄一行，剩下的货点数对得上。箱子上原来的粉笔字用袖子擦了两遍，新写的浅一点——等下一车货倒进来，这点差别就没了。" + _take.qty + " 块" + _take.ore.cn_name + "，按矿上的价目值 " + trPounds(_take.pennies) + "，用板车推出大门，没人拦。">>
+		<<else>>
+			<<set $tr_mine_msg to "你从最里面那排抽出一箱，账上划掉一行，重抄一行。抄完才发现页脚和逐行加起来差了半截——你多算了，也许多算了不止一次。" + _take.qty + " 块" + _take.ore.cn_name + "，按矿上的价目值 " + trPounds(_take.pennies) + "，箱角那道浅印你也忘了擦。">>
+		<</if>>
+		<<replace #trMineStoreUI>><<trMineStockPanel>><</replace>>
+	<</if>>
+<</link>><br>
+<</capture>>
+<span class="grey">一箱 <<print _pick.qty>> 块<<print _pick.ore.cn_name>>，按今天的行情值 <<print trPounds(_pick.pennies)>>；搬出去得靠手推车，账也得你自己抹平。</span><br>
+<</if>>
+<<if trMineBodyState() isnot "">>
+<span class="red">你的手在抖。这样的手去改账，等于在上面画记号。</span><br>
+<</if>>
+<span class="grey">这一页的涂改越摞越厚，他迟早会看到。</span><br>
+<</if>>
+</div>
+<</widget>>
+
+:: 矿场体况部件 [widget]
+
+/% trMineBodyStatus 仅输出一行状态描述，不参与判定也不施加效果，判定逻辑位于 trMineBodyState。
+   昏厥判定由通用 widget trFaintTrigger 承担，矿场段落传参 "mine" 调用原版矿场昏厥事件。 %/
+
+<<widget "trMineBodyStatus">>
+<<set _b to trMineBodyState()>>
+<<if _b is "stressed">>
+<span class="red">你连站都站不稳了。太阳穴一跳一跳，眼前的碎石堆在晃。</span><br><br>
+<<elseif _b is "exhausted">>
+<span class="red">你的腿在抖。每走一步，膝盖都要先试一下才敢落地。</span><br><br>
+<<elseif _b is "tense">>
+<span class="red">你的手一直在抖。这样的状态，账上的字迟早会写歪。</span><br><br>
+<<elseif _b is "strained">>
+<span class="grey">走到坡底，你已经有点喘。</span><br><br>
+<</if>>
+<</widget>>

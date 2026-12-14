@@ -1,0 +1,25 @@
+:: 玻璃厂入口 [widget]
+
+/% 由 js/glass/glass.js 的 tr:glassEntry 追加到原版 Elk Street 段落末尾，排在冶炼厂那条之后。
+   玻璃厂不设解锁条件：开局就能进，一块一便士，随到随买；九种彩绘玻璃在这里出手。 %/
+
+<<widget "trGlassEntry">>
+<<set _pane to trGlassCount()>>
+<div>
+<<link [[往那排高窗的厂房走|玻璃厂]]>><</link>><br>
+<span class="grey">你踩着门口的碎玻璃往里走，鞋底咔咔响；窗上糊着灰，白天也透出暗红。厂里只卖整块原色玻璃，不还价，染色彩绘玻璃也收，你手上有玻璃 <<print _pane>> 块。</span>
+</div>
+<</widget>>
+
+:: 冶炼厂入口 [widget]
+
+/% 由 js/smelt/smelt.js 的 tr:smeltEntry 追加到原版 Elk Street 段落末尾。
+   冶炼厂不设解锁条件：开局就能进，矿石与金属锭随到随买随卖。 %/
+
+<<widget "trSmeltEntry">>
+<<set _smelt to trSmeltEnsure()>>
+<div>
+<<link [[往街尾那间冒烟的厂房走|冶炼厂]]>><</link>><br>
+<span class="grey">你走近冶炼厂，烟囱的淡烟压在屋脊上；门口矿石按颜色堆着，矿石和金属锭都在这里过秤。你阁楼里有熔炉 <<print _smelt.furnace>> 台。</span>
+</div>
+<</widget>>

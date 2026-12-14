@@ -1,0 +1,58 @@
+:: 矿场遭遇
+/% 隧道内的非自愿战斗，起手顺序沿用原版 Molestation Industrial：
+   先由 generate1 生成 NPC，再由 strangeman2init 将其挂入战斗。
+   仅调用 init 而未生成 NPC 会触发红框错误。
+   判空依据为 $NPCList[0].fullDescription。$NPCList 固定包含 6 个槽位，
+   .length 不会为 0；该判空使损坏的存档同样能退回隧道。
+   遭遇固定为单人：多人战斗中 $enemyno 只计 1，$enemynomax 为 2 时越界报错。 %/
+
+<<if $molestationstart is 1>>
+	<<set $molestationstart to 0>>
+	<<controlloss>>
+	<<violence 1>>
+	<<neutral 1>>
+	<<molested>>
+	<<generate1>>
+	<<strangeman2init>>
+<</if>>
+<<if $combat isnot 1 or !$NPCList or !$NPCList[0] or !$NPCList[0].fullDescription>>
+<<set $molestationstart to 0>>
+<<set $combat to 0>>
+<<set $enemyno to 0>>
+你一个人站在巷道里。灯还在闪，地上有几块被踢散的碎石。<br><br>
+<<link [[扶着巷道壁站直|运输隧道]]>><<pass 5>><</link>><br>
+<<else>>
+<<effects>>
+<<effectsman>>
+<<man>>
+<<stateman>>
+<br><br>
+<<actionsman>>
+
+<<if $enemyarousal gte $enemyarousalmax>>
+<span id="next"><<link [[Next|矿场遭遇 收场]]>><<set $tr_mine_face to "lost">><</link>></span><<nexttext>>
+<<elseif $enemyhealth lte 0>>
+<span id="next"><<link [[Next|矿场遭遇 收场]]>><<set $tr_mine_face to "won">><</link>></span><<nexttext>>
+<<else>>
+<span id="next"><<link [[Next|矿场遭遇]]>><</link>></span><<nexttext>>
+<</if>>
+<</if>>
+
+:: 矿场遭遇 收场
+/% $tr_mine_face 是临时结果标记，读取后由本段 unset，不长期留在存档。
+   胜负两条分支施加的压力与创伤数额不同，两者均需补一次 endcombat 与 clotheson。 %/
+<<set $outside to 0>><<effects>>
+
+<<if $tr_mine_face is "won">>
+你打中他的肋部，他捂着伤处退开，骂了一句，往巷道深处去了。<br><br>
+你靠在岩壁上喘气，手心还在发抖。<br><br>
+<<stress 12>><<gstress>><<tiredness 3>><<ltiredness>><br>
+<<else>>
+他把你按在岩壁上，撕开你的衣服，强行进入；你被顶得撞在岩面上，手腕被他压住，直到他退开，衣服才散落下来。<br><br>
+你一件一件捡起来穿回去，扣子掉了两颗，找不回来了。<br><br>
+<<trauma 12>><<gtrauma>><<stress 15>><<gstress>><br>
+<</if>>
+<<unset $tr_mine_face>>
+<<clotheson>>
+<<endcombat>>
+<<link [[扶着巷道壁站直|运输隧道]]>><<pass 15>><</link>><br>

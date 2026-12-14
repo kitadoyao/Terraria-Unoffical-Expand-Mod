@@ -1,0 +1,14 @@
+:: 昏厥判定部件 [widget]
+
+/% trFaintTrigger 在劳动场景开头调用，参数给出场景 id。
+   压力触顶且未被附身时保存来源段落与人数，转入统一醒转段。
+   判定与文案分离：本 widget 只判定并写入存档字段，叙事与遭遇写在昏厥遭遇。 %/
+
+<<widget "trFaintTrigger">>
+<<if $stress gte $stressmax and !$possessed>>
+<<set $tr_faint_scene to _args[0]>>
+<<set $tr_faint_from to $passage>>
+<<set $tr_faint_count to trFaintCount(_args[0])>>
+<<goto "昏厥 醒转">>
+<</if>>
+<</widget>>

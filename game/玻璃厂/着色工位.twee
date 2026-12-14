@@ -1,0 +1,12 @@
+:: 玻璃着色工位 [widget]
+
+/% 熔炉与地狱熔炉共用这套卡片。刷新边界固定为 #trStainUI，
+   与熔锭工位的 #trCraftUI 分开，着色之后只重绘这一块。 %/
+
+<<widget "trGlassStainStation">>
+<<set _pane to trGlassCount()>>
+<div>
+<span class="gold">玻璃着色</span>　<span class="grey">你手上有玻璃 <<print _pane>> 块。宝石整颗化进坩埚，一批出一种颜色；钻石无色，化进去也染不出颜色。</span>
+</div>
+<<trCraftingStation "stain" "#trStainUI">>
+<</widget>>

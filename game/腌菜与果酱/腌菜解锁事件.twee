@@ -1,0 +1,54 @@
+:: 腌菜事件 [widget]
+
+/% 罗宾房内的三块内容：trPickleInvite 为解锁前的邀请（链接内含 unlock 调用），
+   trPickleEntry 为解锁后的“罐子和锅”入口，trPickleHint 为条件不足时的灰色提示行。
+   两个入口都向 $tr_workplace 写入来源标记，腌菜支摊依据该字段区分入口来自阁楼或罗宾房。 %/
+
+<<widget "trPickleInvite">>
+<div>
+<span class="gold">罗宾有话想说。</span>　<span class="grey">她朝床底那只木箱看了一眼，又看了看你。</span><br>
+<<link [[在床边坐下|一箱空罐]]>><<run trPickleUnlock()>><</link>>
+</div>
+<</widget>>
+
+
+<<widget "trPickleEntry">>
+<div>
+<<link [[罐子和锅|腌菜支摊]]>><<set $tr_workplace to "robin">><</link>><br>
+<span class="gold">空罐 <<print trStockGet("jars", "jars")>> 只　·　在坛 <<print $tr_pickle.ready.length>> 批</span>
+</div>
+<</widget>>
+
+
+<<widget "trPickleHint">>
+<<set _check to trPickleGateCheck()>>
+<<if _check.length gt 0>>
+<div><span class="grey">罗宾有话想说，可还没到开口的时候：<<print _check.join("；")>>。</span></div>
+<</if>>
+<</widget>>
+
+:: 一箱空罐
+/% 解锁流程仅有这一场戏，播放一次。台词涵盖后续全部规则：罐子一次性使用、
+   糖与盐在超市购买、产量取决于手艺、周末与假期在海滩摆摊、雨天不开摊。 %/
+<<location "home">>
+<<run trNpcEnsure()>>
+<div>
+罗宾看清是你，才让你进屋，退到床边坐下。<br><br>
+
+“今天收得早，”<<nnpc_he "Robin">>说，“我在摊前站了整个夏天，一杯柠檬水赚不了几个钱。”<br><br>
+
+<<if $tr_tavern_contract>>“酒吧那边后来也认了你，”<<nnpc_he "Robin">>说，“可那终究是替别人跑腿。”<br><br><</if>>
+<<nnpc_He "Robin">>说：“你总得有个自己的营生。收下来的水果、菜，熬一熬、压一压，就是能卖钱的东西；就在这块滩上再支一个摊，卖多少都是你自己的，我的摊就在旁边。”<br><br>
+
+罗宾从床底拖出一只木箱，里面是洗干净的旧罐头瓶。“这些本来要拿去退，你先拿去用。装一瓶用一只罐子，卖出去就回不来；用完了去商业街的超市买，一只几便士。”<br><br>
+
+“果酱要糖，腌菜要盐，超市里都有。想做几瓶就做几瓶，最多能做多少，看你的手艺；料不够就先别动，攒够了再说。”<br><br>
+
+“周末滩上人多，放假也行。”<<nnpc_he "Robin">>说，“下雨别来，杯子立不住，人也少。”<br><br>
+
+<span class="gold">自此可以在罗宾的房里熬果酱、腌菜，周末和学校假期拿到滩上摆自己的摊了。</span><br><br>
+
+<div>
+<<link [[回罗宾房里|Robin's Room Entrance]]>><</link>>
+</div>
+</div>

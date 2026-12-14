@@ -1,0 +1,52 @@
+:: 玻璃厂部件 [widget]
+
+/% 货架统一走 trShopGrid，行数据来自 js 侧；买卖只 replace #trGlassUI，整页不重跳。 %/
+
+<<widget "trGlassBody">>
+<<set _glass to trGlassCount()>>
+<<set _cash to trMoney()>>
+<<set _rows to trGlassBuyRows()>>
+<<set _sellRows to trStainedSellRows()>>
+<<trFlash>>
+
+<div>
+现有 <<printmoney _cash>>　·　手上玻璃 <<print _glass>> 块
+</div>
+
+<div>
+<span class="gold">货架</span>　<span class="grey">只卖原色玻璃，一整块一整块地从架上取，边角有崩口也不另算钱。买回去是自己用还是裁开，厂里不问。</span><br>
+<<trShopGrid _rows "架上空了。" "#trGlassUI" "trGlassBody">>
+</div>
+
+<div>
+<span class="gold">收购</span>　<span class="grey">九种着了色的都收；青和粉三块一起过秤，凑不成三块的留在手上，其余颜色一块一块收。价目压在秤盘底下，照着念，不还价。</span><br>
+<<if _sellRows.length is 0>>
+<i>你手上没有他们收的彩绘玻璃。</i>
+<<else>>
+<<trShopGrid _sellRows "没有彩绘玻璃可卖。" "#trGlassUI" "trGlassBody">>
+<</if>>
+</div>
+<</widget>>
+
+:: 玻璃厂
+/% #trGlassUI 是买卖动作的刷新边界，回程链接在其外。
+   玻璃一块一便士，出厂只卖原色；九种彩绘玻璃在这里按各自的作价单位收购。 %/
+<<location "town">>
+<<set $outside to 0>><<effects>>
+<<trFaintTrigger "town">>
+
+<div>
+你推门进去，热气夹着碱味扑到脸上。工人戴厚手套，从炉膛里拖出一根烧软的料，搁在铁板上吹；窑口的火光照到对面墙上。
+</div>
+<div>
+你走过成品架，木架上的成品边角泛绿。地上散着裁下的碎渣，踩上去咔咔响；柜台上的秤盘下压着一张纸，写了九行颜色。
+</div>
+<div>
+柜台后面的人抬头看了你一眼，手上的砂轮没停，火星子顺着台边往下掉。
+</div>
+
+<div id="trGlassUI"><<trGlassBody>></div>
+
+<div>
+<<link [[回街上|Elk Street]]>><</link>>
+</div>

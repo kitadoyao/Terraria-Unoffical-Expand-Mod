@@ -1,0 +1,47 @@
+:: 收取林地生产
+/% trForestCollect 只搬当前时辰开窗的那几桶，其余保留在界石等待下一次。
+   这是既定行为，段落中的灰字即对此作出说明。
+   各地块一并收取：pending 按地块分别存储，此处一次清空全部地块的可收部分。 %/
+<<location "forest">>
+<<trFaintTrigger "forest">>
+<<run trForestSettle()>>
+<<run trForestCheckUnlocks()>>
+<<set _forestUi to trForestUi()>>
+<<set _forest to trForestEnsure()>>
+
+<div>
+<<if _forest.sites.length gt 0 or _forest.contract is true>>
+<div>你走到背阴空地，本期待核收的产出按物类分堆，需由你自己清点入库。清单按物类分列，有酒谱的产出可送阁楼的发酵车间投料。</div>
+
+<div><span class="grey">各树种有自己的收获时辰，没到时辰的那几株搬不动，果实会留在枝上等下一次。</span></div>
+
+<<if _forestUi.totalPendingCount gt 0>>
+各地块界石内本期待核收：<br>
+<<for _forestLot range _forestUi.lots>>
+<<capture _forestLot>>
+<<if _forestLot.pendingCount gt 0>>· <<print _forestLot.cn_name>>：<span class="gold"><<print _forestLot.pendingText>></span><<else>>· <<print _forestLot.cn_name>>：<span class="grey">本期没有待核收的产出</span><</if>><br>
+<</capture>>
+<</for>>
+<br>
+核收只搬果实、蘑菇、坚果与橡果。木料来自成材树的砍伐，棚屋也有现货；核收由承租人自行办理，清点后一并入库。<br><br>
+<<else>>
+各地块本期暂无待核收的产出，可等下一周再看。<br><br>
+<</if>>
+
+<<if Object.keys(_forestUi.lastCollect.gain).length gt 0 or _forestUi.lastCollect.waiting.length gt 0>>
+<span class="grey">上次入库：<<if Object.keys(_forestUi.lastCollect.gain).length gt 0>>入库：<<trForestGoods _forestUi.lastCollect.gain>><</if>><<if Object.keys(_forestUi.lastCollect.gain).length gt 0 and _forestUi.lastCollect.waiting.length gt 0>>；<</if>><<if _forestUi.lastCollect.waiting.length gt 0>><<print _forestUi.lastCollect.waiting.join("、")>> 不在可收获的时辰，仍留在界石内。<</if>></span><br><br>
+<</if>>
+
+<div>
+<<if _forestUi.totalPendingCount gt 0>><<link [[各地块一并核收入库|收取林地生产]]>><<run trForestCollect()>><<stress 3>><<gstress>><</link>><br><</if>>
+<<link [[回林地|林地]]>><</link>><br>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<<else>>
+<div>这片林地尚未登记在你名下，也没有属于你的产出。</div>
+
+<div>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<</if>>
+</div>

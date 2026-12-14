@@ -1,0 +1,114 @@
+:: 地块清单部件 [widget]
+
+/% trForestSiteList 列出尚未拥有的地块，每块一行：界址描述、核准树位、面积、入册费、果实系数、补植额度。
+   数值取自 trForestSiteRows 的字段，文案按地块 id 分支。首租与增租共用本 widget。 %/
+
+<<widget "trForestSiteList">>
+<<for _forestSite range _args[0]>><<if !_forestSite.owned>>
+<span class="grey">· <<print _forestSite.cn_name>> —— <<switch _forestSite.id>><<case "road">>接既有运材道路，车辆可直达界址；土层偏薄<<case "creek">>水源与土层条件优，只是汛期溪水会漫上来<<case "slope">>坡度平缓、界石完整、地块连片；距镇较远，运输成本偏高<</switch>>；核准树位 <<print _forestSite.plots>> 棵，界址 <<print _forestSite.hectares.toFixed(2)>> 公顷，入册费 <<printmoney _forestSite.premium>>，果实系数 <<print _forestSite.fruitRate>>，另准补植 <<print _forestSite.plantCap>> 棵。<<switch _forestSite.id>><<case "road">>运材道路直接通到界址，果实偏少。<<case "creek">>果实最丰，冬季溪水漫溢时本季减半。<<case "slope">>补植空档加倍，果实运回略有折损。<</switch>></span><br>
+<</if>><</for>>
+<</widget>>
+
+:: 林地租赁入口部件 [widget]
+
+/% 市政厅登记处窗口的门牌。已承租时只报一句备案结论，未承租时给递交入口。 %/
+
+<<widget "trForestEntry">>
+<<run trForestEnsure()>>
+<div>
+<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+	<<set _forestSite to trForestSite()>>
+<span class="grey">租地案卷已准予备案，名下共 <<print $tr_forest.sites.length>> 块，眼下这处界址为 <<print _forestSite.cn_name>>；各地块本期生产待核收入库。地不在镇上，须自行走到林间界石查核。</span><br>
+<<else>>
+	<<link [[向登记处递交林地租赁申请|租赁林地申请]]>><</link>><br>
+<</if>>
+</div>
+<</widget>>
+
+:: 租赁林地申请
+/% 同一个页面涵盖首租与增租，由“sites 非空或 contract 为真”分叉。三地块的说明由 trForestSiteList 渲染，
+   数值取自 trForestSiteRows 的 plots / hectares / premium / fruitRate / plantCap。
+   圈定与签章均跳回本段：选中的地块存于 forest.pick，重新进入页面后才反映新圈定结果。 %/
+<<location "townhall">>
+<<run trForestEnsure()>>
+<<set _hasLease to $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<set _siteRows to trForestSiteRows()>>
+<<set _selectedSite to trForestPick()>>
+<<set _ownedCount to $tr_forest.sites.length>>
+<<set _cash to trMoney()>>
+
+<div>
+<<if _hasLease>>
+<div>登记处把案卷副本推过桌面，纸页在桌面上滑了半寸，末页签章栏已经落了名字，附页盖着镇务委员会的印章。</div>
+
+名下已备案地块共 <<print _ownedCount>> 块，案卷编号及勘界图另存登记处存根，需要查核可随时调阅：<br><br>
+<<for _siteRow range _siteRows>><<if _siteRow.owned>>
+<span class="grey">· <<print _siteRow.cn_name>> —— 核准树位 <<print _siteRow.plots>> 棵，界址 <<print _siteRow.hectares.toFixed(2)>> 公顷，界石以内另准补植 <<print _siteRow.plantCap>> 棵。<<print _siteRow.des>></span><br>
+<</if>><</for>><br>
+
+“租约写明：租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成和采伐所得归你。”办事员把副本收进柜子，“入册费一次交清，不再收别的钱。界址旁有间棚屋，是住户自己卖树苗、木料和斧头的铺子，不在这次出租范围内；你要添置，可以自己去买。种植、采伐限额和管护都由你负责，手续仍到登记处办。”<br><br>
+
+<<if $tr_forest.sites.length lt setup.trForestSites.length>>
+<div>已经备案的地块不再算入册费；增租按新地块单独收费，一次交清。</div>
+
+“剩下的地块可以申请增租，界址、通路、排水和坡度都已勘界入册，核准树位按已成林株数算。”附表并排几行，各地块界址面积和入册费都写在上面：<br><br>
+
+<<trForestSiteList _siteRows>>
+<br>
+
+<<if _selectedSite>>
+拟增租地块已圈定 <<print _selectedSite.cn_name>>，界址 <<print (_selectedSite.plots / setup.trForestLease.treesPerHectare).toFixed(2)>> 公顷，年期 <<print setup.trForestLease.years>> 年，入册费 <<printmoney _selectedSite.premium>>。手头现款 <<print trPounds(_cash)>>。<br><br>
+<<if _cash gte _selectedSite.premium>>
+签章之前可申请变更，一经签章即不得改动界址。
+<<else>>
+入册费要在签章时一次交清，登记处不办分期。你手头不足就先筹钱，案卷可以暂存这里。
+<</if>>
+<<else>>
+“先在附表上圈定一处地块，再签章；没有圈定，登记处不受理。”
+<</if>>
+
+<div>
+<<if !$tr_forest.sites.includes("road")>><<link [[圈定旧林道边|租赁林地申请]]>><<run trForestChooseSite('road')>><</link>><br><</if>>
+<<if !$tr_forest.sites.includes("creek")>><<link [[圈定溪湾洼地|租赁林地申请]]>><<run trForestChooseSite('creek')>><</link>><br><</if>>
+<<if !$tr_forest.sites.includes("slope")>><<link [[圈定背风缓坡|租赁林地申请]]>><<run trForestChooseSite('slope')>><</link>><br><</if>>
+<<if _selectedSite && _cash gte _selectedSite.premium>><<link [[就增租地块签章并缴入册费|租赁林地申请]]>><<run trForestSign()>><</link>><br><</if>>
+<<link [[走出市政厅|Cliff Street]]>><</link>>
+</div>
+<<else>>
+<div>三处出租地块均已备案，本次没有余下地块可申请。</div>
+
+<div>
+<<link [[走出市政厅|Cliff Street]]>><</link>>
+</div>
+<</if>>
+<<else>>
+<div>办事员收了申请书，进里间转呈。回来时把批好的附表摊在柜台上，另附一页租约条款。</div>
+
+“批复写着：奎恩市长批准出租，年期 <<print setup.trForestLease.years>> 年，入册费一次交清。”办事员把地籍册翻到林地那页，“地归镇务委员会，地上的收成和采伐所得归你。采伐限额、管护义务和续期条件都写在条款附表里。”<br><br>
+
+“可出租的地块共三处，界址、通路、排水和坡度都已勘界入册，核准树位按已成林株数算。”附表并排三行，各地块界址面积和入册费分别写在上面：<br><br>
+
+<<trForestSiteList _siteRows>><br><br>
+
+<<if _selectedSite>>
+拟租地块已圈定 <<print _selectedSite.cn_name>>，界址 <<print (_selectedSite.plots / setup.trForestLease.treesPerHectare).toFixed(2)>> 公顷，年期 <<print setup.trForestLease.years>> 年，入册费 <<printmoney _selectedSite.premium>>。手头现款 <<print trPounds(_cash)>>。<br><br>
+<<if _cash gte _selectedSite.premium>>
+签章之前可申请变更，一经签章即不得改动界址；日后仍可另就余下地块递呈增租申请。
+<<else>>
+入册费要在签章时一次交清，登记处不办分期。你手头不足就先筹钱，案卷可以暂存这里；余下两块也按各自入册费单独收。
+<</if>>
+<<else>>
+“先在附表上圈定一处地块，再签章；没有圈定，登记处不受理。”
+<</if>>
+
+<div>
+<<link [[圈定旧林道边|租赁林地申请]]>><<run trForestChooseSite('road')>><</link>><br>
+<<link [[圈定溪湾洼地|租赁林地申请]]>><<run trForestChooseSite('creek')>><</link>><br>
+<<link [[圈定背风缓坡|租赁林地申请]]>><<run trForestChooseSite('slope')>><</link>><br>
+<<if _selectedSite && _cash gte _selectedSite.premium>>
+<<link [[于签章栏签字并缴入册费|租赁林地申请]]>><<run trForestSign()>><</link>><br>
+<</if>>
+<<link [[走出市政厅|Cliff Street]]>><</link>>
+</div>
+<</if>>
+</div>

@@ -1,0 +1,56 @@
+:: 种植树木
+/% 每行对应一株，点击后跳回本段重绘：种植会同时改变株数、苗数与上限，整页重绘能一次反映。
+   “树位已满”来自该行的 _seedRow.can 字段（由 js 计算），模板层不重复判断上限。 %/
+<<location "forest">>
+<<trFaintTrigger "forest">>
+<<run trForestEnsure()>>
+<<run trForestCheckUnlocks()>>
+<<set _forestUi to trForestUi()>>
+<<trFlash>>
+<<set _groveText to _forestUi.treeRows.filter(t => t.id !== "forest" && t.count > 0).map(t => t.cn_name + " " + t.count + " 株").join("、")>>
+
+<div>
+<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<div>你走到界石边，树列之间还留着补植空档，土里混着碎叶和细根。买来的树苗放在一旁，等你栽下。</div>
+
+<div>眼下补植的是这一块：<<print _forestUi.siteTrait>><br>
+
+界石以内已登记 <<print _forestUi.totalTrees>> 株（森林树 <<print _forestUi.trees>> 株<<if _groveText isnot "">>，另有 <<print _groveText>><</if>>），核准上限 <<print _forestUi.maxTrees>> 株<br>
+四季都能结果，只看时辰：不在各自的可收时辰里，果实就留在枝上收不下来。<br>
+</div>
+
+<div>
+<span class="gold">待栽树苗</span><br>
+<<if _forestUi.seedCount gt 0>>
+	<<for _seedRow range _forestUi.seedRows>>
+	<<capture _seedRow>>
+	<<print _seedRow.trIconTag>> <<print _seedRow.cn_name>> ×<<print _seedRow.count>>　<span class="grey"><<print _seedRow.des>></span>　<<if _seedRow.can>><<link [[栽下一株|种植树木]]>><<run trForestPlant(_seedRow.id)>><<stress 3>><<gstress>><</link>><<else>><span class="grey">树位已满</span><</if>><br>
+	<</capture>>
+	<</for>>
+<<else>>
+手上没有树苗，可到棚屋购买。<br>
+<</if>>
+</div>
+
+<<if _forestUi.canPlantAny>>
+补植只需按树位挖坑、理顺根系；栽好后的登记由你自己完成。<br><br>
+<<elseif _forestUi.seedCount lte 0>>
+手上还没有树苗，可先到棚屋购买。<br><br>
+<<else>>
+界石以内的树位已登记满额。<br><br>
+<</if>>
+
+<div>
+<<link [[到棚屋看树苗、木料和斧头|伐木工商店]]>><</link>><br>
+<<link [[砍伐林木|砍伐树木]]>><</link>><br>
+<<link [[回林地|林地]]>><</link>><br>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<<else>>
+<div>这片林地尚未登记在你名下，暂无树苗可栽。</div>
+
+<div>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<</if>>
+</div>

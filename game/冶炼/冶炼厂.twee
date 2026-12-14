@@ -1,0 +1,63 @@
+:: 冶炼厂部件 [widget]
+
+/% 货架统一走 trShopGrid，行数据来自 js 侧；买卖只 replace #trSmeltUI，整页不重跳。 %/
+
+<<widget "trSmeltBody">>
+<<run trSmeltEnsure()>>
+<<set _smelt to trSmeltEnsure()>>
+<<set _cash to trMoney()>>
+<<set _buy to trSmeltBuyRows()>>
+<<set _sell to trSmeltSellRows()>>
+<<trFlash>>
+
+<div>
+现有 <<printmoney _cash>>　·　<<if _smelt.furnace gt 0>>阁楼里有熔炉 <<print _smelt.furnace>> 台<<else>>阁楼里还没有熔炉<</if>>
+</div>
+
+<div>
+<span class="gold">熔炉</span>　<span class="grey">铜铁铅锡熔得，银金也熔得；一台 <<printmoney setup.trSmelt.furnacePrice>>，自己搬回去装在阁楼里。</span><br>
+<<if _smelt.furnace gt 0>>
+<span class="grey">柜台后的人说，一台炉子够一个人使一辈子，第二台他们不卖。</span><br>
+<<else>>
+<<link "买一台，让他们送到门口">><<run trSmeltBuyFurnace()>><<updatesidebarmoney>><<trShopRedraw "#trSmeltUI" "trSmeltBody">><</link>><br>
+<</if>>
+</div>
+
+<div>
+<span class="gold">货架</span>　<span class="grey">矿石按块卖，金属锭按锭卖；银矿和金矿不上架，柜台后的人说他们这里也没有。</span><br>
+<<trShopGrid _buy.ore "架上的矿石都卖完了。" "#trSmeltUI" "trSmeltBody">>
+<br>
+<<trShopGrid _buy.ingot "架上一锭不剩。" "#trSmeltUI" "trSmeltBody">>
+</div>
+
+<div>
+<span class="gold">收购</span>　<span class="grey">矿石按矿上的牌价收，金属锭按市价收，银锭金锭一样过秤；秤过就付钱，没有人问是不是偷来的。</span><br>
+<<if _sell.ore.length is 0 and _sell.ingot.length is 0>>
+<i>你身上没有他们收的东西。</i>
+<<else>>
+<<trShopGrid _sell.ore "没有矿石可卖。" "#trSmeltUI" "trSmeltBody">>
+<br>
+<<trShopGrid _sell.ingot "没有金属锭可卖。" "#trSmeltUI" "trSmeltBody">>
+<</if>>
+</div>
+<</widget>>
+
+:: 冶炼厂
+/% #trSmeltUI 是买卖动作的刷新边界，回程链接在其外。
+   冶炼厂对矿石的收购价等于矿场牌价，卖价按 1.5 倍，买矿再熔不划算。 %/
+<<location "town">>
+<<set $outside to 0>><<effects>>
+<<trFaintTrigger "town">>
+
+<div>
+你走进厂房，热气和金属味一起扑上来；柜台后面的人抬头看了你一眼，又低头干活。门口矿石按颜色堆着，低矮铁栏只围住靠墙一侧，秤台边的看守正打盹；门框上的铁皮牌被烟熏黑，只认得出“收矿”两个字。
+</div>
+<div>
+你走近砖台，一排坩埚嵌在里面，火从风口往上舔，铁皮顶棚被烤得发响。长凳上的模子排成一列，锭面还泛着暗红；柜台上放着秤和翻开的账，笔搁在账页中间。
+</div>
+
+<div id="trSmeltUI"><<trSmeltBody>></div>
+
+<div>
+<<link [[回街上|Elk Street]]>><</link>>
+</div>

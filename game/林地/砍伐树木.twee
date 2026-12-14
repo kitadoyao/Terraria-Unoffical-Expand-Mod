@@ -1,0 +1,46 @@
+:: 砍伐树木
+/% 每种树按栽种日逐株计时，满一周的一株砍倒后让出一个树位。
+   斧头只做持有判定，六种斧头的出材区间相同。 %/
+<<location "forest">>
+<<trFaintTrigger "forest">>
+<<run trForestEnsure()>>
+<<run trForestCheckUnlocks()>>
+<<set _forestUi to trForestChopUi()>>
+<<trFlash>>
+
+<div>
+<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<div>你走进界石以内，林木按株记着栽种日，树干上留着浅浅的刻痕。栽下满一周的树可以砍倒，木料按树种收取，每棵 80 到 100 段；砍倒后树位空出来，能另栽树苗。留在地上的树照旧按各自时辰结果。</div>
+
+<div>
+<span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span>　<span class="grey">六种斧头出材相同，只是样子不同</span><br>
+<<if _forestUi.axeCount lte 0>><span class="grey">棚屋有斧头出售，砍树前得先带一把。</span><br><</if>>
+</div>
+
+<div>
+<span class="gold">界石以内的林木</span><br>
+<<if _forestUi.rows.length gt 0>>
+	<<for _chopRow range _forestUi.rows>>
+	<<capture _chopRow>>
+	· <<print _chopRow.cn_name>>　成材 <<print _chopRow.matureCount>> 株<<if _chopRow.youngCount gt 0>>，未满一周 <<print _chopRow.youngCount>> 株<</if>>　<<if _chopRow.wood isnot "">><<print setup.trForestGoods[_chopRow.wood].cn_name>><<else>>无木料<</if>>　<<if _chopRow.can>><<link [[砍一株|砍伐树木]]>><<run trForestChop(_chopRow.id)>><<stress 5>><<gstress>><</link>><<elseif _chopRow.matureCount gt 0>><span class="grey">需要斧头</span><<else>><span class="grey">等满一周</span><</if>><br>
+	<</capture>>
+	<</for>>
+<<else>>
+界石以内尚无登记林木。<br>
+<</if>>
+</div>
+
+<div>
+<<link [[补植树苗|种植树木]]>><</link>><br>
+<<link [[进棚屋看货|伐木工商店]]>><</link>><br>
+<<link [[回林地|林地]]>><</link>><br>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<<else>>
+<div>这片林地尚未登记在你名下，界石以内无树可砍。</div>
+
+<div>
+<<link [[回森林|Forest]]>><</link>>
+</div>
+<</if>>
+</div>

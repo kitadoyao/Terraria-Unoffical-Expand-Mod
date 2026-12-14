@@ -1,0 +1,53 @@
+:: 熔炉工位 [widget]
+
+/% 冶炼是瞬时的：扣掉矿石与煤，锭当场进堆，不排批次也不推进时间。
+   熔炉台数由页面判定；有台数才进得来这一页，卡片本身不再校验炉子。 %/
+
+<<widget "trSmeltMeltStation">>
+<<run trSmeltEnsure()>>
+<<set _smelt to trSmeltEnsure()>>
+<<set _coal to trSmeltCount("ore", "coal")>>
+
+<div>
+你手上有煤 <<print _coal>> 块　·　矿石按块投，一锭三块，银金四块，另烧一块煤；木材十段能烧一块煤，树种不限。
+</div>
+
+<<trCraftingStation "melt" "#trCraftUI">>
+<</widget>>
+
+:: 地狱熔炉 [widget]
+
+/% 由 js/smelt/smelt.js 的 tr:hellforge 追加到依赖模组的地狱熔炉段落。
+   借那座炉子熔锭与着色，不需要自购熔炉；原料判定与阁楼里的熔炉是同一套。 %/
+
+<<widget "trHellforgeSmelt">>
+<div>
+<span class="gold">借炉子熔锭</span>　<span class="grey">你借这座炉子熔锭：矿石扔进炉口，出来的就是锭，不用自己置办炉子。</span>
+</div>
+<div id="trCraftInfo"><<trFlash>></div>
+<div id="trCraftUI"><<trSmeltMeltStation>></div>
+<div id="trStainUI"><<trGlassStainStation>></div>
+<</widget>>
+
+:: 熔炉间
+/% 买过熔炉才进得来，入口在阁楼作坊的熔炉那一块。 %/
+<<location "home">>
+<<trFaintTrigger "home">>
+<<run trSmeltEnsure()>>
+
+<div>
+你推门进去，墙角砌着一座砖炉，炉膛只有一只脸盆大，火从风口往上顶。炉口的铸铁坩埚豁了个口，熔液凝在豁口上；条凳上排着六只模子，地上堆着半筐矿石和一小堆煤。
+</div>
+<div>
+你凑近那只浅口铁勺，勺底结着一层彩色的硬壳，是化过宝石留下的。玻璃和宝石放进这只锅里，出来就是彩绘玻璃。
+
+你记得炉子买回来那天，两个人一前一后抬上了楼。他们说这台炉子在他们铺子里放了十几年，从来没人买过。
+</div>
+
+<div id="trCraftInfo"><<trFlash>></div>
+<div id="trCraftUI"><<trSmeltMeltStation>></div>
+<div id="trStainUI"><<trGlassStainStation>></div>
+
+<div>
+<<link [[回走廊|阁楼作坊]]>><</link>>
+</div>

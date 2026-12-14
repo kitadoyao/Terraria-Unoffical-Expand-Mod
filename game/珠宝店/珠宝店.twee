@@ -1,0 +1,81 @@
+:: 珠宝店入口 [widget]
+
+/% 由 js/jewel/jeweller.js 的 tr:jewelEntry 追加到原版 Shopping Centre 段落末尾。
+   首见提示由顶层布尔标记控制，称谓固定为“珠宝商”，代词由 options.terraGender.Jeweler 决定。 %/
+
+<<widget "trJewelEntry">>
+<div>
+<<link [[进珠宝店|珠宝商]]>><<pass 1>><</link>><br>
+<span class="grey"><<if $tr_jeweller_intro isnot true>>柜台后面有人在擦眼镜，镜片对着灯转了半圈；你走近时，对方把眼镜架回鼻梁。<<else>>柜台后的绒布上排着<<trGemCount>>种宝石，钻石单独占了一格。<</if>></span>
+</div>
+<</widget>>
+
+<<widget "trGemCount">>
+/% 柜面格数与宝石种数同源，配置增删时文案跟着变。 %/
+<<print ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][setup.trMineGem.LIST.length]>>
+<</widget>>
+
+:: 珠宝店部件 [widget]
+
+/% 货架统一走 trShopGrid，行数据来自 js 侧；买卖只替换 #trJewelUI，回程链接放在刷新边界之外。 %/
+
+<<widget "trJewelBody">>
+<<set _rows to trJewelRows()>>
+<<set _cash to trMoney()>>
+<<set $terraNPC to "Jeweler">>
+<<trFlash>>
+
+<div>
+你身上有 <<printmoney _cash>>　·　珠宝商的秤停在零上，柜台后面的人一直看着你。
+</div>
+
+<div>
+<span class="gold">货架</span>　<span class="grey"><<trGemCount>>种宝石按牌价出售，买进与卖出同价。</span><br>
+<<trShopGrid _rows.buy "柜面擦得很干净，一颗宝石也没有。" "#trJewelUI" "trJewelBody">>
+</div>
+
+<div>
+<span class="gold">收购</span>　<span class="grey"><<terraPronoun>>看一眼就定价，付现钱，不问是不是偷来的。</span><br>
+<<if _rows.sell.length is 0>>
+<i>你身上没有<<terraPronoun>>收的宝石。</i>
+<<else>>
+<<trShopGrid _rows.sell "柜面上没有可收的宝石。" "#trJewelUI" "trJewelBody">>
+<</if>>
+</div>
+
+<div>
+<span class="gold">不收的货</span>　<span class="grey"><<terraPronoun>>把秤往旁边推了推，说矿石在别处换钱，这个柜台换不了。</span><br>
+<<if trSmeltCount("ore", "silver") gt 0>>
+<<link "把银矿石推过去">><<run trJewelRefuseOre("silver")>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<</if>>
+<<if trSmeltCount("ore", "gold") gt 0>>
+<<link "把金矿石推过去">><<run trJewelRefuseOre("gold")>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<</if>>
+</div>
+<</widget>>
+
+:: 珠宝商
+/% 首见置真顶层布尔标记；之后走日常事件池。称谓固定为“珠宝商”，代词走 <<terraPronoun>>。 %/
+<<set $outside to 0>><<set $location to "shopping_centre">><<effects>><<set $terraNPC to "Jeweler">>
+
+<div>
+你拐进购物中心一楼，看到拐角多了一间铺子。玻璃柜台贴墙摆着，绒布分成<<trGemCount>>格，每格一颗宝石；柜台后面站着的人摘下眼镜，手边搁着一块擦镜布。
+</div>
+
+<<if $tr_jeweller_intro isnot true>>
+<<set $tr_jeweller_intro to true>>
+“看货还是出货？”珠宝商把眼镜戴回去，用指腹抹掉镜片上的指纹，“<<print setup.trMineGem.LIST.map(gem => gem.cn_name).join("、")>>，都在这儿。要卖也行，我按牌价给现钱。”<br><br>
+<<terraPronoun>>把绒布往你这边推了半寸：“是不是偷来的我不问。账上只写货色和颗数。”<br><br>
+<<else>>
+<<cleareventpool>>
+<<addinlineevent "Daily" 1>>
+<<print [`“看货还是出货？”珠宝商把眼镜往鼻梁上推了推，“牌价写在格子边上。”`, `“钻石那颗别盯着看太久，看久了眼睛发酸。”`, `“有人拿矿石来问价。”<<terraPronoun>>摇了摇头，“矿得送到别的地方去，我这儿只认宝石。”`].random()>>
+<</addinlineevent>>
+<<runeventpool>><br>
+<</if>>
+
+<div id="trJewelUI"><<trJewelBody>></div>
+
+<div>
+<<link [[回购物中心|Shopping Centre]]>><<unset $terraNPC>><</link>>
+</div>

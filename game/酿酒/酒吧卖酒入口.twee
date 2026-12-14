@@ -1,0 +1,14 @@
+:: 酒吧卖酒入口部件 [widget]
+
+/% 追加在酒吧主菜单末尾的两项内容：卖酒入口与存货摘要。
+   酒吧老板的入口由 trTavernEntry 单独挂载，两段 widget 各管一处。 %/
+
+<<widget "trBrewPubEntry">>
+<<set _brewOverview to trBrewUiOverview()>>
+<div>
+<<link [[把酒卖给吧台|酒吧卖酒]]>><</link>><br>
+<<if _brewOverview.bottles gt 0 or _brewOverview.queue gt 0>>
+	<br><span class="gold">你手边存酒 <<print _brewOverview.bottles>> 瓶　·　正在发酵 <<print _brewOverview.queue>> 批　·　木桶 <<print _brewOverview.kegs>> 只</span>
+<</if>>
+</div>
+<</widget>>

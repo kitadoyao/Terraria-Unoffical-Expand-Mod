@@ -1,0 +1,138 @@
+:: 矿坑审批入口卡片 [widget]
+
+/% 孤儿院门厅的门牌，指向“贝利谈矿”这一分支。三段文案分别对应
+   stage 0、stage 1 与五项付清。 %/
+
+<<widget "trMinePlanEntryCard">>
+<<set _minePlan to trMinePlanEnsure()>>
+<div>
+<<link [[贝利在门厅里等着|矿坑计划]]>><</link>><br>
+<<if setup.trMine.ITEMS.every(function (x) { return _minePlan.paid[x.id]; })>>
+<span class="grey">五张回执都齐了，压在他公文包的最底下。他还没提什么时候动身。</span>
+<<elseif _minePlan.stage gte 1>>
+<span class="grey">审批的钱交了一半，他记账比收租还仔细。</span>
+<<else>>
+<span class="grey">他没有像平时那样催租，只是把一张折起来的纸按在门厅的桌上，示意你过去。</span>
+<</if>>
+</div>
+<</widget>>
+
+
+:: 矿坑审批面板 [widget]
+
+/% 审批五项。付款仅对 #trMineUI 执行 <<replace>> 重绘本区块，不做整页跳转，
+   重复推进时间由此避免。
+   该容器为 #trMineUI，与仓库的 #trMineStoreUI 是两个不同元素。
+   五项合计即设计稿中“大约五万”所指的金额，复产费用不另计。 %/
+
+<<widget "trMinePlanPanel">>
+<<set _minePlan to trMinePlanEnsure()>>
+<<set _paidAmount to trMinePlanPaid()>>
+<<set _totalCost to setup.trMine.ITEMS.reduce((sum, it) => sum + it.cost, 0)>>
+<div>
+<span class="gold">已经交出去 <<print trPounds(_paidAmount)>></span>　<span class="grey">／ 审批一共 <<print trPounds(_totalCost)>></span><br>
+<span class="grey">贝利把纸推到你面前：“矿本身挖得动，难的是没人肯批。批下来，你就是股东。批不下来，这钱算你孝敬我。”</span>
+</div>
+<span class="no-numberify">
+<div>
+	<<for _planItem range setup.trMine.ITEMS>>
+		<<capture _planItem>>
+		<div>
+			<span class="gold"><<print _planItem.cn_name>></span><br>
+			<span class="gold"><<print trPounds(_planItem.cost)>></span>　<<if _minePlan.paid[_planItem.id]>><span class="green">已付</span><<elseif $money gte _planItem.cost>><<link "支付">><<run trMinePlanPay(_planItem.id)>><<updatesidebarmoney>><<replace #trMineUI>><<trMinePlanPanel>><</replace>><</link>><<else>><span class="grey">钱不够</span><</if>><br>
+			<span class="grey"><<print _planItem.des>></span>
+		</div>
+		<br>
+		<</capture>>
+	<</for>>
+</div>
+</span>
+<div>
+<<if setup.trMine.ITEMS.every(function (x) { return _minePlan.paid[x.id]; })>>
+	<<link [[把最后一张回执交给贝利|矿坑见市长]]>><</link>>
+<<else>>
+	<span class="grey">五项里还差 <<print setup.trMine.ITEMS.filter(function (x) { return !_minePlan.paid[x.id]; }).length>> 项。</span>
+	<<if $money gte trMinePlanMissing()>>
+	<br>
+	<<link [[一次性全部给|矿坑一次付清]]>><</link>><br>
+	<span class="grey">共 <<print trPounds(trMinePlanMissing())>>，省得一趟一趟跑。</span>
+	<</if>>
+<</if>>
+</div>
+<</widget>>
+
+
+:: 矿坑计划
+/% 贝利在门厅摊开平面图这一段，是整条矿场线的起点。stage 1 = 审批出资中。
+   五张回执交齐之前，玩家只能在这页和门厅之间来回。 %/
+<<location "home">>
+<<run trMinePlanEnsure()>>
+<<set _minePlan to trMinePlanEnsure()>>
+
+<div>
+你走进门厅，里面没别人。贝利靠着墙，脚边放着公文包，包口露出一角硬纸；他没有开口要钱。
+</div>
+<div>
+“坐过牢的人都知道，这镇子底下埋着什么。”他把纸抽出来摊平，上面是一张手绘的平面图，线条歪得厉害，但标着竖井、巷道和两个岔口。“矿在你出生前就关了。底下还有东西，只是有人算过账，觉得让它停着更划算。”
+</div>
+<div>
+“现在有人愿意出钱，我就愿意再算一次。”他把笔递过来，笔帽已经拔掉了。“不过在那之前，有几张纸得先盖章。”
+</div>
+
+<div id="trMineUI"><<trMinePlanPanel>></div>
+
+<div>
+<<link [[先回门厅|Orphanage]]>><</link>>
+</div>
+
+
+:: 矿坑一次付清
+<<location "home">>
+<<run trMinePlanEnsure()>>
+<<set _paymentResult to trMinePlanPayAll()>>
+
+<<if !_paymentResult.ok>>
+<<if _paymentResult.reason is "poor">>
+你把口袋翻了一遍，又数了一遍。差的不是一点。<br><br>
+<span class="grey">贝利没有催，只是把纸收回公文包，扣上搭扣。“凑齐了再来。”</span><br><br>
+<<else>>
+他把纸收回去的时候你已经签过字了。<br><br>
+<</if>>
+<<link [[先回门厅|Orphanage]]>><</link>>
+<<else>>
+你把钱放在桌上，没有数，一叠一叠摞着。贝利也没有数，他只是用手指按着，一叠一叠拢过去，动作比平时慢。纸钞摞齐了，他抬头看了你一眼——那一眼里没有意外，只有一点你读不出来的东西。<br><br>
+“五张回执，一次给完。”他把回执按顺序排好，收进公文包，“省得你一趟一趟跑。”<br><br>
+他扣上搭扣，站起来，往门口走了两步才回头：“明天早上。市政厅。别迟到。”<br><br>
+<span class="gold">- <<printmoney _paymentResult.paid>></span><br><br>
+<<link [[回门厅|Orphanage]]>><</link>>
+<</if>>
+
+
+:: 矿坑见市长
+/% stage 推进到 2 的唯一位置在本段，由段落内部写入。
+   写入放在段落内的原因是“见到市长”本身即为该步条件，无其他判定需要；
+   其余 stage 推进均位于 js/mine/minePlan.js。 %/
+<<location "home">>
+<<run trMinePlanEnsure()>>
+<<set _minePlan to trMinePlanEnsure()>>
+<<set _minePlan.stage to 2>>
+
+<div>
+贝利收好五张回执，起身往门口走，走了两步才回头：“跟着。”
+</div>
+<div>
+你们沿着铺着深红地毯的走廊走到市长办公室外，等了一会儿。奎恩市长出来时先和贝利握手，手在他手里多停了几息。
+</div>
+<div>
+“原来就是你。”她终于把目光转向你，笑了一下，笑意停在嘴上，“年轻人肯为这个镇子出钱，难得。”她举起杯子，“恭喜你成为股东。”
+</div>
+<div>
+你喝了一口，杯子里的东西是温的。贝利站在侧后方半步，什么也没说。
+</div>
+<div>
+回程的路上他才开口：“矿场那边我会安排。你以后不用天天去上学了，倒钩街那边有事要你盯着。房租按股东算，以后每周交一半。别到处说。对了，矿上的人比较⋯⋯热情，你会习惯的。”
+</div>
+
+<div>
+<<link [[回孤儿院|Orphanage]]>><</link>>
+</div>

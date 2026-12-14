@@ -1,0 +1,16 @@
+:: 酿酒结算提示部件 [widget]
+
+/% 跨天结算后显示的三行提示：装瓶、货款到账、交付量刷新。
+   三个数值由 trBrewSettle 写入 last* 字段，本 widget 只读取。
+   全部为零时不显示，该条件由 js 的 gate 判定，本段不重复判断。
+   def $tr_brew 用于兼容旧存档：早期存档中可能不存在该对象。 %/
+
+<<widget "trBrewPayoutNotice">>
+<<if def $tr_brew>>
+<div>
+	<<if $tr_brew.lastHarvestBottles gt 0>><span class="gold">你揭开布，<<print $tr_brew.lastHarvestBottles>> 瓶“<<print $tr_brew.lastHarvestNames>>”已经装瓶入库。</span><br><br><</if>>
+	<<if $tr_brew.lastPayout gt 0>><span class="gold">上回记在采购部账上的货款已经结清，<<printmoney $tr_brew.lastPayout>> 到账了。</span><br><br><</if>>
+	<<if $tr_brew.lastSoldToday gt 0>><span class="grey">昨天一共交付 <<print $tr_brew.lastSoldToday>> 瓶，今日采购部的额度已经重新划过。</span><br><br><</if>>
+</div>
+<</if>>
+<</widget>>

@@ -1,0 +1,108 @@
+:: 动作结果提示部件 [widget]
+
+/% 所有动作的结果文案集中在本段。js 只写 code 与数据，本段读取后清空，
+   同一条结果只渲染一次。跨页跳转时结果留在会话变量里，下一页取得。 %/
+
+<<widget "trFlash">>
+<<set _actionResult to trTakeActionResult(_args && _args[0])>>
+<<if _actionResult>>
+<div><span class="gold"><<switch _actionResult.code>>
+<<case "brew.noRecipe">>没有这张酒谱。
+<<case "brew.noCask">>地窖里还没有陈酿桶，先拿木材箍一只。
+<<case "brew.caskBusy">>陈酿桶都在用，等这批出酒。
+<<case "brew.noKeg">>还没有酒桶，先拿几段木材箍一只。
+<<case "brew.kegsBusy">><<print _actionResult.kegs>> 只酒桶都在发酵，等出酒或再箍一只。
+<<case "brew.missing">>原料不够：<<for _resultItem range _actionResult.missing>><<print _resultItem.cn_name>> 还差 <<print _resultItem.lack>><</for>>。
+<<case "brew.takeFail">>原料不够，这批没投。
+<<case "brew.started">>投料“<<print _actionResult.cn_name>>”，占 1 只桶，<<print _actionResult.days>> 天后出 <<print _actionResult.bottles>> 瓶。
+<<case "brew.startedFine">>投料“<<print _actionResult.cn_name>>”进陈酿桶，占 1 只桶，多放 <<print _actionResult.extraDays>> 天，<<print _actionResult.days>> 天后出 <<print _actionResult.bottles>> 瓶。
+<<case "cask.full">>地窖里放不下更多陈酿桶了。
+<<case "cask.noWood">>木材不够，一只陈酿桶要 <<print _actionResult.need>> 段。
+<<case "cask.made">>箍好一只陈酿桶，地窖里共 <<print _actionResult.count>> 只。
+<<case "keg.max">>一口气箍不了更多，<<print _actionResult.max>> 只已经是上限。
+<<case "keg.noWood">>木材不够，一只酒桶要 <<print _actionResult.need>> 段。木料靠砍伐成材树或到棚屋购买。
+<<case "keg.made">>箍好一只酒桶，现在共 <<print _actionResult.count>> 只。
+<<case "sale.limit">>今日收购额度已用完，明天再来；名声、体格、好感、农场阶段、地块数与相关成就都能扩额。
+<<case "sale.none">>手上没有这种酒。
+<<case "sale.noneStock">>手上没有酒，先去阁楼的发酵车间酿一批。
+<<case "sale.done">>按实时价交付 <<print _actionResult.cn_name>> <<print _actionResult.count>> 瓶 × <<printmoney _actionResult.unit>>，记账 <<printmoney _actionResult.amount>><<if _actionResult.partial>>，今日额度还剩 <<print _actionResult.left>> 瓶<</if>>，隔天结账。
+<<case "sale.allDone">>按实时价交付 <<print _actionResult.kinds>> 种共 <<print _actionResult.count>> 瓶，记账 <<printmoney _actionResult.amount>>，今日额度还剩 <<print _actionResult.left>> 瓶。<<if _actionResult.leftover>>额度已满，余酒留在库里明天再卖。<<else>>隔天结账。<</if>>
+<<case "pub.noRecipe">>没有这种酒。
+<<case "pub.none">>手上没有这种酒。
+<<case "pub.noneStock">>手边没酒，先去发酵车间按酒谱投料。
+<<case "pub.done">>吧台验过封口，<<print _actionResult.cn_name>> <<print _actionResult.count>> 瓶 × <<printmoney _actionResult.unit>>，当场点给你 <<printmoney _actionResult.amount>>。
+<<case "pub.allDone">>吧台收下 <<print _actionResult.kinds>> 种共 <<print _actionResult.count>> 瓶，当场点给你 <<printmoney _actionResult.amount>>。
+<<case "pickle.noStage">>这门手艺还没人教过你。
+<<case "pickle.noRecipe">>没有这样东西可做。
+<<case "pickle.lack">><<if _actionResult.lack>>还差<<print _actionResult.lack>>，这些做不了。<<else>>这些做不了。<</if>>
+<<case "pickle.ask">>要做几瓶？填个数。
+<<case "pickle.noIngredients">>料不够，这些没做。
+<<case "pickle.made">><<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>做好，<<print _actionResult.days>> 天后能取。<<if _actionResult.capped gt 0>>（最多 <<print _actionResult.capped>> <<print _actionResult.unit>>，按上限做了）<</if>><<if _actionResult.jars ne null>>罐子用掉 <<print _actionResult.count>> 只，还剩 <<print _actionResult.jars>> 只。<</if>>
+<<case "pickle.settled">><<if _actionResult.due.length gt 0>><<for _resultItem range _actionResult.due>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>到日子了，收进箱子<</if>><<if _actionResult.sold gt 0>><<if _actionResult.due.length gt 0>>；<</if>>罗宾替你出了 <<print _actionResult.sold>> 件，收回 <<printmoney _actionResult.income>><</if>>。
+<<case "pickle.closed">>这会儿摆不开：不在滩上、天不好，或者不是周末和假期。
+<<case "pickle.crowded">>今天的客人买得差不多了，剩下的明天再摆。
+<<case "pickle.empty">>箱子里空着，没东西可摆。
+<<case "pickle.sold">>卖出 <<print _actionResult.bottles>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>），收回 <<printmoney _actionResult.income>>。
+<<case "beach.empty">>潮线边只剩被浪推平的沙，这一带暂时没有可捡的东西。
+<<case "beach.picked">>捡到 <<print _actionResult.count>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>）。
+<<case "beach.closed">>摊位这会儿不收：开摊是 <<print setup.trBeach.stall.open>> 点到 <<print setup.trBeach.stall.close>> 点。
+<<case "beach.crowded">>今天的客人买够了，剩下的明天再拿来。
+<<case "beach.noGoods">>你手上没有海货。
+<<case "beach.sold">>卖出 <<print _actionResult.count>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>），收回 <<printmoney _actionResult.income>>。
+<<case "pickle.consignEmpty">>箱子里没有东西可交。
+<<case "pickle.consigned">>把 <<print _actionResult.bottles>> 件交给罗宾带上摊，一件一件地出——每件按定价的 <<print _actionResult.pct>>% 结，一天最多出手 <<print _actionResult.perDay>> 件。
+<<case "dryer.noStage">>这门手艺还没人教过你，机器先不急。
+<<case "dryer.noWood">>木料不够：要 <<print _actionResult.need>> 段，手上 <<print _actionResult.have>> 段。
+<<case "dryer.noRuby">>装机要 <<print _actionResult.need>> 颗红宝石，手上只有 <<print _actionResult.have>> 颗。
+<<case "dryer.done">>第 <<print _actionResult.count>> 台机器装好了，一炉合共 <<print _actionResult.cap>> 包。
+<<case "smelt.noOre">>架子上没有这种矿石。
+<<case "smelt.noIngot">>没有这种金属锭。
+<<case "smelt.notSold">><<print _actionResult.cn_name>> 他们不卖。
+<<case "smelt.poor">>钱不够：要 <<printmoney _actionResult.need>>，手上只有 <<printmoney _actionResult.cash>>。
+<<case "smelt.ask">>买几个？填个数。
+<<case "trade.invalid">>这笔交易的价格配置无效。
+<<case "smelt.bought">>买下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，付了 <<printmoney _actionResult.cost>>，手上共 <<print _actionResult.have>> <<print _actionResult.unit>>。
+<<case "smelt.noStock">>手上没有<<print _actionResult.cn_name>>。
+<<case "smelt.sold">>出手 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，收回 <<printmoney _actionResult.income>>，手上还剩 <<print _actionResult.have>> <<print _actionResult.unit>>。
+<<case "smelt.furnaceOwned">>阁楼里已经有一台了，他们不卖第二台。
+<<case "smelt.furnaceBuilt">>熔炉买下了，付了 <<printmoney _actionResult.price>>。两个人把它抬上阁楼，装在墙角。
+<<case "melt.lack">>这一炉熔不成：<<for _resultItem range _actionResult.missing>><<print _resultItem.cn_name>> 还差 <<print _resultItem.lack>><</for>>。
+<<case "melt.done">>熔出 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>><<if _actionResult.capped gt 0>>（最多 <<print _actionResult.capped>> <<print _actionResult.unit>>，按上限熔了）<</if>>，手上共 <<print _actionResult.have>> <<print _actionResult.unit>>；矿石余 <<print _actionResult.oreLeft>> 块，煤余 <<print _actionResult.coalLeft>> 块。
+<<case "coal.lack">>木材不够：烧一块煤要 <<print _actionResult.need>> 段，手上有 <<print _actionResult.wood>> 段。
+<<case "coal.done">>烧出 <<print _actionResult.count>> 块煤<<if _actionResult.capped gt 0>>（最多 <<print _actionResult.capped>> 块，按上限烧了）<</if>>，手上共 <<print _actionResult.have>> 块；木材余 <<print _actionResult.woodLeft>> 段。
+<<case "glass.poor">>钱不够：一块玻璃 <<printmoney _actionResult.need>>，手上只有 <<printmoney _actionResult.cash>>。
+<<case "glass.bought">>抱走 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，付了 <<printmoney _actionResult.cost>>，手上共 <<print _actionResult.have>> <<print _actionResult.unit>>。
+<<case "stain.noRecipe">>没有这种彩绘玻璃的配方。
+<<case "stain.lack">>这一炉着不成：<<for _resultItem range _actionResult.missing>><<print _resultItem.cn_name>> 还差 <<print _resultItem.lack>><</for>>。
+<<case "stain.done">>着出 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>（<<print _actionResult.batches>> 批）<<if _actionResult.capped gt 0>>（最多 <<print _actionResult.capped>> 批，按上限着了）<</if>>，手上共 <<print _actionResult.have>> <<print _actionResult.unit>>；玻璃余 <<print _actionResult.glassLeft>> 块。
+<<case "stain.sold">>玻璃厂收下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>（<<print _actionResult.bundles>> 组），当场点给你 <<printmoney _actionResult.income>>，手上还剩 <<print _actionResult.have>> <<print _actionResult.unit>>。
+<<case "jar.ask">>要买几只？填个数。
+<<case "jar.poor">>钱不够：<<print _actionResult.count>> 只空罐要 <<printmoney _actionResult.cost>>，手上 <<printmoney _actionResult.cash>>，够买 <<print _actionResult.afford>> 只。
+<<case "jar.bought">>买了 <<print _actionResult.count>> 只空罐，花掉 <<printmoney _actionResult.cost>>，手上共 <<print _actionResult.jars>> 只。
+<<case "forest.noLease">>租地手续尚未办妥，货架上的树苗暂无处可种。
+<<case "forest.noItem">>架上没有这样东西。
+<<case "forest.buyPoor">>钱不够，<<print _actionResult.cn_name>> 还留在架上。
+<<case "forest.bought">>已购入 <<print _actionResult.cn_name>> 一份。
+<<case "forest.noTree">>架上还没有这样的苗。
+<<case "forest.noSeed">>手上没有 <<print _actionResult.sapling>>，可到棚屋购买。
+<<case "forest.full">>界石以内的树位已登记满额。
+<<case "forest.planted">>在 <<print _actionResult.site>> 补植 <<print _actionResult.tree>> 一株。<<print _actionResult.windowText>> 可收，本期之后产出会相应变化。
+<<case "forest.noAxe">>手上没有斧头，棚屋有售。
+<<case "axe.noRecipe">>没有这种斧头的做法。
+<<case "axe.noIngot">><<print _actionResult.cn_name>>不够：打一把要 <<print _actionResult.need>> 锭，手上只有 <<print _actionResult.have>> 锭。
+<<case "axe.noWood">>木料不够：打一把要 <<print _actionResult.need>> 段，手上只有 <<print _actionResult.have>> 段。
+<<case "axe.done">>在铁砧上打出一把<<print _actionResult.cn_name>>，手上共 <<print _actionResult.have>> 把。
+<<case "forest.tooYoung">>这棵树栽下未满 <<print _actionResult.days>> 天，斧头先搁着。
+<<case "forest.chopped">>砍倒一棵 <<print _actionResult.tree>>，腾出一处树位。<<if _actionResult.woodAmount gt 0>>收下 <<print setup.trForestGoods[_actionResult.wood].cn_name>> <<print _actionResult.woodAmount>> 段。<<else>>这一棵无木料可收。<</if>>
+<<case "jewel.noGem">>柜台上没有这种宝石。
+<<case "jewel.poor">>钱不够，一颗要 <<printmoney _actionResult.need>>。
+<<case "jewel.ask">>要买几颗？填个数。
+<<case "jewel.bought">>买下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，付 <<printmoney _actionResult.cost>>，袋里共 <<print _actionResult.have>> <<print _actionResult.unit>>。
+<<case "jewel.noStock">>手上没有这种宝石。
+<<case "jewel.sold">>珠宝商收下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，当场点给你 <<printmoney _actionResult.income>>。<<terraPronoun>>没有问是不是偷来的。
+<<case "jewel.notBank">><<terraPronoun>>把 <<print _actionResult.cn_name>> 推回来：“我这儿不是银行。矿石送去麋鹿街。”
+<<case "event.noBottle">>箱子空着，今天没有能留的一瓶。他摆摆手，说下回再说。
+<<case "event.result">><<print _actionResult.text>>
+<</switch>></span></div>
+<</if>>
+<</widget>>

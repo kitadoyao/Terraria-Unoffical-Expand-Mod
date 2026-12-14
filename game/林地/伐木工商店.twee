@@ -1,0 +1,55 @@
+:: 伐木工商店部件 [widget]
+
+/% 货格沿用前置 mod 的实现：购买后只对 #trForestShop 执行 <<replace>> 重绘该区块，
+   并调用一次 <<updatesidebarmoney>> 刷新侧边栏金额。整页跳转会重复推进时间。
+   中间格显示持有份数，份数为零时显示 /，该格宽度仅容纳这一项。
+   货架陈列已解锁树种的树苗与木料，斧头常年在架。树苗图标取该树首个果实，木料图标取木材键。 %/
+
+<<widget "trForestShopBody">>
+<<set _forestUi to trForestUi()>>
+<<set _forest to trForestEnsure()>>
+<<set $terraNPC to "Lumberjack">>
+<<if _forest.sites.length gt 0 or _forest.contract is true>>
+<<set _shopRows to trForestShopRows()>>
+<<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
+<div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把<<terraPronoun>>的账本翻到空白那页，笔搁在旁边；<<terraPronoun>>抬头看了你一眼，没有催促。</div>
+
+<div>
+现有 <<printmoney _forestUi.money>>　·　树苗 <<print _forestUi.saplings>> 株　·　已入库 <<if Object.keys(_forestUi.stockFlat).length gt 0>><<trForestGoods _forestUi.stockFlat>><<else>><span class="grey">暂无</span><</if>>
+</div>
+<<trFlash>>
+
+<span class="no-numberify">
+<<trShopGrid _shopRows "" "#trForestShop" "trForestShopBody">>
+</span>
+
+<div>
+<span class="grey">中间的数字是手上已有的份数；树种货架只摆你已经见过的树种，看过一次便常年有货；斧头按把买，六种都按各自牌价。箍酒桶的匠人不挑木料，哪种林木都按段数收。</span><br>
+<<if _lockedTrees isnot "">><span class="grey">还没进货的：<<print _lockedTrees>>。</span><br><</if>>
+</div>
+<<else>>
+<div>棚屋照常营业，树苗和木料陈列齐整；你目前没有可种植的林地，暂不添置。</div>
+<</if>>
+<</widget>>
+
+:: 伐木工商店
+/% #trForestShop 是购买操作的刷新边界，其范围仅覆盖货格区块，回程链接位于该容器之外。 %/
+<<location "forest">>
+<<run trForestEnsure()>>
+<<run trForestCheckUnlocks()>>
+
+<div>
+<span id="trForestShop"><<trForestShopBody>></span>
+</div>
+
+<div>
+<<set _forestUi to trForestUi()>>
+<<set _forest to trForestEnsure()>>
+<<set $terraNPC to "Lumberjack">>
+<<if _forest.sites.length gt 0 or _forest.contract is true>>
+<<link [[回棚屋门口|伐木工]]>><<unset $terraNPC>><</link>><br>
+<<if _forestUi.canPlantAny>><<link [[补植树苗|种植树木]]>><<unset $terraNPC>><</link>><br><</if>>
+<<link [[回林地|林地]]>><<unset $terraNPC>><</link>><br>
+<</if>>
+<<link [[回森林|Forest]]>><<unset $terraNPC>><</link>>
+</div>

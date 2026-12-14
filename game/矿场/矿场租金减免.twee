@@ -1,0 +1,13 @@
+:: 租金 [widget]
+<<widget "rentmod">>
+/% 本段覆盖原版同名 widget。前三行与原版算法逐字一致（难度系数、罗宾代付翻倍），
+   股东减半追加在末尾。原版算法变更时需同步这几行。开工判据是 tr_mine.stage gte 2。 %/
+
+	<<set $rentmoney to Math.floor($rentmoney * $settings.rentCostModifier)>>
+	<<if $robinpaid is 1>>
+		<<set $rentmoney *= 2>>
+	<</if>>
+	<<if trMinePlanEnsure().stage gte 2>>
+		<<set $rentmoney to Math.floor($rentmoney / 2)>>
+	<</if>>
+<</widget>>

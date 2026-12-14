@@ -1,0 +1,131 @@
+:: 背包浮层定义 [widget]
+
+/% 三个 widget 构成背包浮层：trBagButtonItem 为侧边栏按钮，trBagOverlay 向原版
+   浮层容器写入标题栏与内容，trBagTabs 在两个页签之间执行 <<replace>>。
+   浮层容器 #customOverlayTitle / #customOverlayContent 由原版提供，本模组不另建容器。
+   按钮通过 onclick 内联调用 trBagOverlayBox()。在控制台调用该函数时取不到
+   window.event，会抛错；只有点击按钮的路径正常。 %/
+
+<<widget "trBagButtonItem">>
+	<div class="infoAccButtonItem" id="trBagButton" onclick="trBagOverlayBox()">
+		<div><img class="icon" src="img/ui/barrel.png"><<print $terraMainButtonExpand ? "库存" : "">></div>
+	</div>
+<</widget>>
+
+<<widget "trBagOverlay">>
+	<<run trForestEnsure()>>
+		<<replace #customOverlayTitle>><<trBagTabs>><</replace>>
+	<<replace #customOverlayContent>><<trBagProcessed>><</replace>>
+<</widget>>
+
+<<widget "trBagTabs">>
+	<<setupTabs>>
+	<div id="overlayTabs" class="tab">
+		<<closeButtonMobile>>
+		<<button "加工食品">>
+			<<toggleTab>>
+			<<replace #customOverlayContent>><<trBagProcessed>><</replace>>
+		<</button>>
+		<<button "原材料">>
+			<<toggleTab>>
+			<<replace #customOverlayContent>><<trBagMaterials>><</replace>>
+		<</button>>
+	</div>
+	<<closeButton>>
+<</widget>>
+
+:: 背包格子部件 [widget]
+
+/% trBagGrid 使用三个字段：icon、cn_name、n，由 js 侧组装后传入。
+   icon 缺失时该格显示 cn_name 的首字符，tooltip 直接取 cn_name，不为个别物品单独补图。 %/
+
+<<widget "trBagGrid">>
+	<<if !_args[0] or _args[0].length is 0>>
+		<i><<print _args[1]>></i>
+	<<else>>
+		<div class="terraInventory">
+			<<for _bagCell range _args[0]>>
+				<<capture _bagCell>>
+					<div class="terraItem" @tooltip="_bagCell.cn_name">
+						<div class="terraIcon"><<if _bagCell.icon>><img class="icon" @src="_bagCell.icon"><<else>><span class="grey"><<print (_bagCell.cn_name or "?")[0]>></span><</if>></div>
+						<div class="terraDivider"></div>
+						<<print _bagCell.n>>
+					</div>
+				<</capture>>
+			<</for>>
+		</div>
+	<</if>>
+<</widget>>
+
+<<widget "trBagPending">>
+	<<if _args[0] and _args[0].length gt 0>>
+		<br><span class="gold bold"><<print _args[1]>></span><br>
+		<<for _bagJob range _args[0]>>
+			<<capture _bagJob>>
+				<<print _bagJob.cn_name>>　<<if _bagJob.left gt 0>>还需 <<print _bagJob.left>> 天<<else>>可以收了<</if>>　×<<print _bagJob.count>><br>
+			<</capture>>
+		<</for>>
+	<</if>>
+<</widget>>
+
+:: 背包页签部件 [widget]
+
+/% trBagProcessed 对应“加工食品”页签，trBagMaterials 对应“原材料”页签。
+   两页共用容器 #customOverlayContent，切换页签时整块内容被替换。 %/
+
+<<widget "trBagProcessed">>
+	<span class="grey">空罐 <<print trStockGet("jars", "jars")>> 只</span><br><br>
+	<span class="gold bold">酒</span><br>
+	<<set _bagRows to trBagBrew()>>
+	<<trBagGrid _bagRows "酒窖是空的。">>
+	<<set _bagJobs to trBagBrewPending()>>
+	<<trBagPending _bagJobs "在酿">>
+	<br>
+	<span class="gold bold">腌菜</span><br>
+	<<set _bagRows to trBagPickle("pickle")>>
+	<<trBagGrid _bagRows "还没有存腌菜。">>
+	<<set _bagJobs to trBagPicklePending("pickle")>>
+	<<trBagPending _bagJobs "在坛">>
+	<br>
+	<span class="gold bold">果酱</span><br>
+	<<set _bagRows to trBagPickle("jam")>>
+	<<trBagGrid _bagRows "还没有存果酱。">>
+	<<set _bagJobs to trBagPicklePending("jam")>>
+	<<trBagPending _bagJobs "在坛">>
+	<br>
+	<span class="gold bold">蘑菇干</span><br>
+	<<set _bagRows to trBagPickle("dried")>>
+	<<trBagGrid _bagRows "还没有烘好的蘑菇干。">>
+	<<set _bagJobs to trBagPicklePending("dried")>>
+	<<trBagPending _bagJobs "在烘">>
+<</widget>>
+
+<<widget "trBagMaterials">>
+	<<set _bagRows to trBagMaterial()>>
+	<<trBagGrid _bagRows "厨房里没有可用的原料。">>
+	<br>
+	<span class="gold bold">林地库存</span><br>
+	<span class="grey">树苗 <<print trStockGet("sapling", "sapling")>> 棵</span><br>
+	<<set _bagRows to trBagForest()>>
+	<<trBagGrid _bagRows "林地里还没有收上来的东西。">>
+	<br>
+	<span class="gold bold">宝石</span><br>
+	<<set _bagRows to trBagGem()>>
+	<<trBagGrid _bagRows "身上没有宝石。">>
+	<br>
+	<span class="gold bold">矿石与金属锭</span><br>
+	<<set _bagRows to trBagOre()>>
+	<<trBagGrid _bagRows "身上没有矿石，也没有金属锭。">>
+	<br>
+	<span class="gold bold">玻璃</span><br>
+	<<set _bagRows to trBagGlass()>>
+	<<trBagGrid _bagRows "身上没有玻璃。">>
+	<br>
+	<span class="gold bold">彩绘玻璃</span><br>
+	<<set _bagRows to trBagStained()>>
+	<<trBagGrid _bagRows "身上没有彩绘玻璃。">>
+	<br>
+	<span class="gold bold">海货</span><br>
+	<<set _bagRows to trBagBeach()>>
+	<<trBagGrid _bagRows "身上没有海货。">>
+<</widget>>
