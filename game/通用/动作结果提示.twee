@@ -101,6 +101,10 @@
 <<case "jewel.noStock">>手上没有这种宝石。
 <<case "jewel.sold">>珠宝商收下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>，当场点给你 <<printmoney _actionResult.income>>。<<terraPronoun>>没有问是不是偷来的。
 <<case "jewel.notBank">><<terraPronoun>>把 <<print _actionResult.cn_name>> 推回来：“我这儿不是银行。矿石送去麋鹿街。”
+<<case "geode.none">>你身上没有晶洞。
+<<case "geode.opened">>珠宝商把晶洞敲开，里面滚出 <<print _actionResult.gems.map(gem => gem.cn_name + " " + gem.count + " 颗").join("、")>>。
+<<case "geode.sold">>珠宝商收下一个晶洞，付你 <<printmoney _actionResult.income>>。
+<<case "geode.soldAll">>珠宝商收下 <<print _actionResult.count>> 个晶洞，付你 <<printmoney _actionResult.income>>。
 <<case "event.noBottle">>箱子空着，今天没有能留的一瓶。他摆摆手，说下回再说。
 <<case "event.result">><<print _actionResult.text>>
 <</switch>></span></div>

@@ -1,6 +1,6 @@
 {
     "name": "Terraria Unoffical Expand Mod",
-    "version": "0.5.14.5",
+    "version": "0.5.15.0",
     "styleFileList": [],
     "scriptFileList": [
         "js/core/config.js",
@@ -16,6 +16,7 @@
         "js/forest/forestStock.js",
         "js/pickle/pickleConfig.js",
         "js/mine/mineConfig.js",
+        "js/mine/geode.js",
         "js/smelt/smeltConfig.js",
         "js/glass/glassConfig.js",
         "js/beach/beachConfig.js",
@@ -43,6 +44,7 @@
         "js/ui/inventoryBag.js",
         "js/core/crafting.js",
         "js/mine/minePlan.js",
+        "js/mine/golem.js",
         "js/mine/mineStock.js",
         "js/mine/mineWaste.js",
         "js/mine/mineSteal.js",
@@ -99,7 +101,11 @@
         "game/玻璃厂/玻璃厂.twee",
         "game/玻璃厂/着色工位.twee",
         "game/珠宝店/珠宝店.twee",
-        "game/赶海/赶海部件.twee"
+        "game/赶海/赶海部件.twee",
+        "game/矿场/晶洞.twee",
+        "game/矿场/矿场居所.twee",
+        "game/矿场/魔像.twee",
+        "game/林地/橡果部件.twee"
     ],
     "imgFileList": [
         "img/items/mine/ores/coal.png",
@@ -215,14 +221,50 @@
         "img/items/glass/glass-orange.png",
         "img/items/glass/glass-cyan.png",
         "img/items/glass/glass-pink.png",
-        "img/items/glass/glass-multi.png"
+        "img/items/glass/glass-multi.png",
+        "img/items/glass/glass-black.png",
+        "img/items/mine/gems/onyx.png",
+        "img/items/mine/geode.png",
+        "img/items/room/bed.png",
+        "img/items/room/bathtub.png"
     ],
     "addonPlugin": [
         {
             "modName": "TweeReplacer",
             "addonName": "TweeReplacerAddon",
             "modVersion": "1.0.0",
-            "params": []
+            "params": [
+                {
+                    "passage": "Catacombs Normal Plunder",
+                    "findString": "<<effects>>",
+                    "replace": "<<effects>><<trGeodeFind>>"
+                },
+                {
+                    "passage": "Catacombs Barrow Plunder",
+                    "findString": "<<effects>>",
+                    "replace": "<<effects>><<trGeodeFind>>"
+                },
+                {
+                    "passage": "Catacombs Compound Plunder",
+                    "findString": "<<effects>>",
+                    "replace": "<<effects>><<trGeodeFind>>"
+                },
+                {
+                    "passage": "Sewers Rummage",
+                    "findString": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>>",
+                    "replace": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>><<trGeodeFind>>"
+                },
+                {
+                    "passage": "Widgets Cave",
+                    "findString": "<<if $rng gte 91 and $cave gte 30>>",
+                    "replace": "<<trGeodeFind>><<if $rng gte 91 and $cave gte 30>>"
+                },
+                {
+                    "passage": "Widgets Forest",
+                    "findString": "<<addevent \"forestgather\" 4>>",
+                    "replace": "<<if $forest_search>><<addinlineevent \"tr_forest_acorn\" 2>><<trForestAcornPick>><</addinlineevent>><</if>><<addevent \"forestgather\" 4>>"
+                }
+            ]
         },
         {
             "modName": "ModLoader DoL ImageLoaderHook",

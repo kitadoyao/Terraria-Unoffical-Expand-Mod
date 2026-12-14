@@ -19,7 +19,7 @@
 </div>
 
 <div>
-<span class="gold">收购</span>　<span class="grey">九种着了色的都收；青和粉三块一起过秤，凑不成三块的留在手上，其余颜色一块一块收。价目压在秤盘底下，照着念，不还价。</span><br>
+<span class="gold">收购</span>　<span class="grey">十种着了色的都收；青、粉和黑三块一起过秤，凑不成三块的留在手上，其余颜色一块一块收。价目压在秤盘底下，照着念，不还价。</span><br>
 <<if _sellRows.length is 0>>
 <i>你手上没有他们收的彩绘玻璃。</i>
 <<else>>
@@ -30,7 +30,7 @@
 
 :: 玻璃厂
 /% #trGlassUI 是买卖动作的刷新边界，回程链接在其外。
-   玻璃一块一便士，出厂只卖原色；九种彩绘玻璃在这里按各自的作价单位收购。 %/
+   玻璃一块一便士，出厂只卖原色；十种彩绘玻璃在这里按各自的作价单位收购。 %/
 <<location "town">>
 <<set $outside to 0>><<effects>>
 <<trFaintTrigger "town">>

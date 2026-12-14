@@ -134,6 +134,23 @@ function trBagGem() {
 window.trBagGem = trBagGem;
 
 /**
+ * 用途：生成背包里晶洞的行数据。
+ * 职责：只读晶洞库存并组装一行，不负责开启与出售。
+ * 参数：无。
+ * 返回：晶洞有存量时返回一行 { icon, cn_name, n }，否则返回空数组。
+ * 异常：不抛出。
+ * 副作用：无。
+ * 前提：setup.trGeode 已加载。
+ * 风险：图标走 trBagIcon，需要图标登记表里有 geode。
+ */
+function trBagGeode() {
+    const amount = trGeodeCount();
+    if (amount <= 0) return [];
+    return [{ icon: trBagIcon("geode"), cn_name: setup.trGeode.cn_name, n: amount }];
+}
+window.trBagGeode = trBagGeode;
+
+/**
  * 用途：生成背包里玻璃的行数据。
  * 职责：仅读玻璃存档并按持有量组装，不负责计价，也不负责彩绘玻璃。
  * 参数：无。
@@ -154,7 +171,7 @@ window.trBagGlass = trBagGlass;
 
 /**
  * 用途：生成背包里彩绘玻璃的行数据。
- * 职责：仅按表读九种彩绘玻璃并按持有量组装，不负责计价与出售。
+ * 职责：仅按表读十种彩绘玻璃并按持有量组装，不负责计价与出售。
  * 参数：无。
  * 返回：行对象数组 { icon, cn_name, n }；一块彩绘玻璃也没有时返回空数组。
  * 异常：不抛出。

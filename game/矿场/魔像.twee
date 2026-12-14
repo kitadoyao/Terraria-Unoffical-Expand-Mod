@@ -1,0 +1,74 @@
+:: 魔像部件 [widget]
+
+/% 夜袭只在矿场的室外段落调用。触发后跳到独立的遭遇段，不依赖原版矿井地点。 %/
+
+<<widget "trGolemTrigger">>
+<<if trMineGolemTrigger()>><<goto "魔像袭击">><</if>>
+<</widget>>
+
+<<widget "trGolemCleanupLine">>
+<<if trMineGolemCleanupNotice()>>
+<div><span class="grey">贝利靠在门框上，拇指把烟按灭在墙皮上：“昨晚我不得不清理一些垃圾。”他没有解释是什么，只把门关上了。</span></div><br><br>
+<</if>>
+<</widget>>
+
+:: 魔像袭击
+<<set $outside to 0>><<set $location to "mine">><<effects>>
+
+夜里的矿场只剩矿灯和风吹铁皮的声音。你刚走过堆料场，脚下的碎石忽然动了一下；一个满身矿灰的矿工从暗处扑出来，安全帽歪在一边，眼睛里有不属于人的冷光。他身后还有更多影子，正从矿坑深处往上爬。<br><br>
+
+他抓住你的手腕，把你往地上按。那股力气不像活人能有的。<br><br>
+
+<<set $molestationstart to 1>>
+<<link [[被扑倒|魔像袭击 战斗]]>><</link>>
+
+:: 魔像袭击 战斗
+<<if $molestationstart is 1>>
+<<set $molestationstart to 0>>
+<<controlloss>>
+<<violence 1>>
+<<neutral 1>>
+<<molested>>
+<<generate1>>
+<<strangeman2init>>
+<</if>>
+<<if $combat isnot 1 or !$NPCList or !$NPCList[0] or !$NPCList[0].fullDescription>>
+<<set $molestationstart to 0>>
+<<set $combat to 0>>
+<<set $enemyno to 0>>
+<<set $tr_mine.golemActive to false>>
+你被按在碎石上，身上的重量忽然一轻。那个矿工捂着额头退开，眼神茫然；他看了看你，又看了看自己的手，像是不知道自己刚才做了什么。<br><br>
+<<set $tr_mine.golemActive to false>>
+<<link [[爬起来|贝利的矿场]]>><<pass 10>><</link>><br>
+<<else>>
+<<effects>>
+<<effectsman>>
+<<man>>
+<<stateman>>
+<br><br>
+<<actionsman>>
+
+<<if $enemyarousal gte $enemyarousalmax>>
+<span id="next"><<link [[Next|魔像袭击 收场]]>><<set $tr_mine.golemFace to "lost">><</link>></span><<nexttext>>
+<<elseif $enemyhealth lte 0>>
+<span id="next"><<link [[Next|魔像袭击 收场]]>><<set $tr_mine.golemFace to "won">><</link>></span><<nexttext>>
+<<else>>
+<span id="next"><<link [[Next|魔像袭击 战斗]]>><</link>></span><<nexttext>>
+<</if>>
+<</if>>
+
+:: 魔像袭击 收场
+/% 击败时矿工恢复理智；若矿工高潮，则魔像从他身上脱离，它和附身者一起退回矿坑深处。 %/
+<<set $outside to 0>><<set $location to "mine">><<effects>><<getTarget true>>
+<<if $tr_mine.golemFace is "won">>
+你一拳打在他的下颌上。矿工踉跄着撞在矿车边，眼里的冷光一下子散了；他喘着气跪下去，抬头看你，脸上满是灰和汗。<br><br>
+“对不起。”他哑着嗓子说，“我……我不知道刚才发生了什么。那些声音一直在脑子里，叫我往你身上扑。”他抬手想碰你，又缩回去，“你没事吧？”<br><br>
+<<run trMineGolemFinish(true)>>
+<<else>>
+矿工的身体猛地绷直，喉咙里挤出一声不属于他的叫喊，随后像被抽走了骨头一样瘫下去。你看见一缕灰白色的东西从他后颈爬出来，贴着地面退回矿坑深处；那个矿工也摇摇晃晃地跟了上去，越走越远，最后消失在一处塌方的黑口里。<br><br>
+<<run trMineGolemFinish(false)>>
+<</if>>
+<<unset $tr_mine.golemFace>>
+<<clotheson>>
+<<endcombat>>
+<<link [[扶稳安全帽|贝利的矿场]]>><<pass 15>><</link>>

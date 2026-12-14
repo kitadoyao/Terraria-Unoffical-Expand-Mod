@@ -1,7 +1,7 @@
 :: 玻璃厂入口 [widget]
 
 /% 由 js/glass/glass.js 的 tr:glassEntry 追加到原版 Elk Street 段落末尾，排在冶炼厂那条之后。
-   玻璃厂不设解锁条件：开局就能进，一块一便士，随到随买；九种彩绘玻璃在这里出手。 %/
+   玻璃厂不设解锁条件：开局就能进，一块一便士，随到随买；十种彩绘玻璃在这里出手。 %/
 
 <<widget "trGlassEntry">>
 <<set _pane to trGlassCount()>>

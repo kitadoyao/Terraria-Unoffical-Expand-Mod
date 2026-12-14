@@ -7,12 +7,13 @@
 
 ## 内容
 
-- 矿场：矿坑审批、贝利的矿场、仓库、隧道、偷矿与销赃、昏厥遭遇。
+- 矿场：矿坑审批与额外解锁途径、贝利的矿场、仓库、隧道、偷矿与销赃、矿场卧室与浴室、魔像夜袭。
 - 林地：租赁地块、伐木工、树苗与林木、砍伐、补植、林地产出与租金减免。
 - 酿酒：发酵车间、酒桶、陈酿桶、酒谱、行情、酒吧采购部与吧台销售。
 - 腌菜与果酱：灶台、蘑菇干、空罐、摆摊与罗宾代卖。
-- 冶炼与加工：熔炉、燃料、矿石、金属锭、彩绘玻璃与宝石加工。
-- 其他：珠宝商、赶海、海滩摊位、酒吧老板与相关 NPC 内容。
+- 冶炼与加工：熔炉、燃料、矿石、金属锭、彩绘玻璃与宝石加工；新增玛瑙与黑色彩绘玻璃。
+- 珠宝商：买卖玛瑙及既有宝石、收购晶洞，并可让珠宝商敲开晶洞获得随机宝石。
+- 其他：树林搜索可捡到橡果；珠宝商、赶海、海滩摊位、酒吧老板与相关 NPC 内容。
 
 ## 安装
 
@@ -35,7 +36,7 @@ GameOriginalImagePack
 `ModI18N` 和 `GameOriginalImagePack` 是中文界面与图片搭配项；使用其他语言或图片包时可按自己的环境调整。  
 本模组依赖 `maplebirch` 与 `Terraria Expand Mod`，其余 ModLoader 插件见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
-当前源码对应版本：`0.5.14.5`。本地整理环境使用 DoL `0.5.12.13`。
+当前源码对应版本：`0.5.15.0`。本地整理环境使用 DoL `0.5.12.13`。
 
 ## 目录
 
@@ -90,7 +91,7 @@ dist/Terraria.Unoffical.Expand.Mod.zip
 
 ## English
 
-A community expansion mod for *Degrees of Lewdity*, adding mining, forestry, brewing, pickling, smelting, glassmaking, jewellery, and beachcombing systems.
+A community expansion mod for *Degrees of Lewdity*, adding mining, forestry, brewing, pickling, smelting, glassmaking, jewellery, and beachcombing systems. This version adds onyx and black stained glass, geodes, the golem night attack, alternate mine unlocks, forest acorns, and a mine bedroom and bathhouse.
 
 This project contains adult content. Use it only in accordance with applicable law and the game's age requirements. It is not affiliated with *Degrees of Lewdity* or its authors.
 

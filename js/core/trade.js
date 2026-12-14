@@ -162,6 +162,9 @@ function trTrade(tradeId, mode, itemId, requested) {
         const ownedAmount = spec.add
             ? spec.add(entry, buyCount)
             : trStockAdd(category, stockId, buyCount);
+        if ((tradeId === "smeltOre" || tradeId === "smeltIngot" || tradeId === "gem") && typeof trMinePlanMarkMaterialBought === "function") {
+            trMinePlanMarkMaterialBought();
+        }
 
         return trSetActionResult(codes.bought, {
             cn_name: goodsName,
@@ -255,4 +258,3 @@ function trTradeRows(tradeId, mode) {
     return rows;
 }
 window.trTradeRows = trTradeRows;
-

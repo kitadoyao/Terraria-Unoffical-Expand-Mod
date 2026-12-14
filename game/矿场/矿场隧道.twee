@@ -6,6 +6,7 @@
    体力处于上限时，后两条入口隐藏，仅保留返回场地的链接。 %/
 <<set $outside to 0>><<effects>>
 <<trFaintTrigger "mine">>
+<<trGolemTrigger>>
 
 <<if $tr_mine_msg>>
 <div><span class="teal"><<print $tr_mine_msg>></span></div><<set $tr_mine_msg to "">>
@@ -41,6 +42,7 @@
 :: 矿井深处
 <<set $outside to 0>><<effects>>
 <<trFaintTrigger "mine">>
+<<trGolemTrigger>>
 
 你摸出随身的光，照出去也只有一小片；灯到这里就没了，光边缘之外全是黑。头顶一声闷响，碎石滑落，远处有人喊了一句，被岩壁吞掉大半。<br><br>
 你再往里走，墙上多了一排临时拉的灯，线用胶布缠过，明一段暗一段，至少能看见脚下的枕木。<br><br>
@@ -144,6 +146,7 @@
    诡术达到 $rng * 2 才能取得，否则被工人发现并承受一次伤害。
    取得的是银矿石或金矿石，放进矿石堆，须送麋鹿街的冶炼厂变现。 %/
 <<set $outside to 0>><<effects>>
+<<trGolemTrigger>>
 
 你走到装车那头，三节车皮靠在一起，帆布盖得严实，边角压着铅封。工人只点车皮的号，不点重量；你站在旁边看了一会儿才明白，这几节根本没上账。<br><br>
 <<if currentSkillValue('skulduggery') gte 500>>

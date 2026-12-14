@@ -44,6 +44,17 @@
 </div>
 
 <div>
+<span class="gold">晶洞</span>　<span class="grey"><<terraPronoun>>把晶洞放在灯下照了照，说石头里有什么得敲开才知道。你身上有 <<print trGeodeCount()>> 个。</span><br>
+<<if trGeodeCount() gt 0>>
+<<link "请珠宝商敲开一个">><<run trGeodeOpen()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<<link "卖一个（£5）">><<run trGeodeSell()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<<link "全部卖掉">><<run trGeodeSellAll()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<<else>>
+<i>你身上没有晶洞。</i><br>
+<</if>>
+</div>
+
+<div>
 <span class="gold">不收的货</span>　<span class="grey"><<terraPronoun>>把秤往旁边推了推，说矿石在别处换钱，这个柜台换不了。</span><br>
 <<if trSmeltCount("ore", "silver") gt 0>>
 <<link "把银矿石推过去">><<run trJewelRefuseOre("silver")>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>

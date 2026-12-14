@@ -1,6 +1,7 @@
 :: 贝利的矿场
 <<set $outside to 0>><<effects>>
 <<run trMineSettle()>>
+<<trGolemTrigger>>
 <<if $tr_mine_msg>>
 <div><span class="teal"><<print $tr_mine_msg>></span></div><<set $tr_mine_msg to "">>
 <</if>>
@@ -41,6 +42,7 @@
 <</if>>
 <<trMineBodyStatus>>
 <<link [[去你的办公室|你的办公室]]>><<pass 1>><</link>><br>
+<<link [[去矿场浴室|矿场浴室]]>><<pass 1>><</link>><br>
 <<link [[走进运输隧道|运输隧道]]>><<pass 1>><</link>><br>
 <<link [[去提炼车间|提炼车间]]>><<pass 1>><</link>><br>
 <<link [[去仓库|仓库]]>><<pass 1>><</link>><br>

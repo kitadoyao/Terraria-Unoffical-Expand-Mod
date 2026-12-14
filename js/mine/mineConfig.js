@@ -38,6 +38,7 @@ setup.trMineGem = {
         { id: "amber", name: "amber", cn_name: "琥珀", weight: 14, price: 3000, unit: "颗", icon: "img/items/mine/gems/amber.png", des: "黄褐色，里面封着一点黑色碎屑。" },
         { id: "aquamarine", name: "aquamarine", cn_name: "海蓝宝石", weight: 12, price: 500, unit: "颗", icon: "img/items/mine/gems/aquamarine.png", des: "浅蓝偏绿，对着光看有一点浑。" },
         { id: "opal", name: "opal", cn_name: "蛋白石", weight: 7, price: 1000, unit: "颗", icon: "img/items/mine/gems/opal.png", des: "底色发白，转个角度就浮出橘红与青绿。" },
+        { id: "onyx", name: "onyx", cn_name: "玛瑙", weight: 10, price: 1000, unit: "颗", icon: "img/items/mine/gems/onyx.png", des: "黑色，表面浮着一层暗光。" },
     ],
 };
 

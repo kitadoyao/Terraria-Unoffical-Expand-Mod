@@ -20,6 +20,12 @@ const trMinePlanFields = [
     ["rentSeenDay", "num", -1],
     ["rentSeenStage", "num", 0],
     ["barbSeen", "bool", false],
+    ["boughtMaterial", "bool", false],
+    ["landfillSeen", "bool", false],
+    ["golemRolledDay", "num", -1],
+    ["golemDay", "num", -1],
+    ["golemCleanupDay", "num", -1],
+    ["golemActive", "bool", false],
 ];
 
 function trMinePlanEnsure() {
@@ -27,6 +33,44 @@ function trMinePlanEnsure() {
     return trEnsureFields(V.tr_mine, trMinePlanFields);
 }
 window.trMinePlanEnsure = trMinePlanEnsure;
+
+/**
+ * 用途：判断矿坑计划是否已经对玩家开放。
+ * 职责：只看解锁条件，不看 current stage，也不处理入场卡片。
+ * 参数：无。
+ * 返回：满足任意一条解锁条件时为 true。
+ * 异常：不抛出。
+ * 副作用：经 trMinePlanEnsure 补齐 V.tr_mine。
+ * 前提：setup.trMine 已加载。
+ * 风险：town_projects 与 Bailey NPC 在旧档中可能尚不存在，缺失时按未满足处理。
+ */
+function trMinePlanUnlocked() {
+    const mine = trMinePlanEnsure();
+
+    if (mine.rentTotal >= setup.trMine.RENT_GATE) return true;
+    if (mine.landfillSeen || mine.boughtMaterial) return true;
+    if (Number.isFinite(V.trash)) return true;
+    if (V.town_projects && trNum(V.town_projects.bridge, 0) >= 3) return true;
+    if (typeof C !== "undefined" && C && C.npc && C.npc.Bailey && trNum(C.npc.Bailey.love, 0) >= 60) return true;
+
+    return false;
+}
+window.trMinePlanUnlocked = trMinePlanUnlocked;
+
+/**
+ * 用途：记录玩家已经买过矿场的矿石、宝石或金属锭。
+ * 职责：只置标记，不重复扣款，也不判断买了多少。
+ * 参数：无。
+ * 返回：无。
+ * 异常：不抛出。
+ * 副作用：写 V.tr_mine.boughtMaterial。
+ * 前提：无。
+ * 风险：任何一次买入都会永久保留该标记。
+ */
+function trMinePlanMarkMaterialBought() {
+    trMinePlanEnsure().boughtMaterial = true;
+}
+window.trMinePlanMarkMaterialBought = trMinePlanMarkMaterialBought;
 
 /**
  * 用途：算已付清的审批项一共值多少钱。
@@ -192,17 +236,24 @@ maplebirch.define("mod.mine", {
             priority: 2,
         });
 
-        // 入场条件三件：累计租金到门槛、玩家知道这条路存在（走过倒钩街或拿过成就）、矿场尚未开工。
+        // 入场条件：累计租金或新增的四种替代条件之一，矿场尚未开工。
         maplebirch.dynamic.regStateEvent("append", "tr:mineEntry", {
             output: "trMinePlanEntryCard",
             cond: () => {
                 const mine = trMinePlanEnsure();
-
-                const hasReachedGate = mine.rentTotal >= setup.trMine.RENT_GATE;
-                const knowsAboutMine = mine.barbSeen || trHasDownBelowFeat();
-                return hasReachedGate && knowsAboutMine && mine.stage < 2;
+                return trMinePlanUnlocked() && mine.stage < 2;
             },
             extra: { passage: ["Orphanage"] },
+        });
+
+        // 进入垃圾填埋场后留下永久标记，后续可从矿坑计划的替代入口进入。
+        maplebirch.dynamic.regStateEvent("gate", "tr:mineLandfillSeen", {
+            cond: () => !trMinePlanEnsure().landfillSeen,
+            action: () => {
+                trMinePlanEnsure().landfillSeen = true;
+            },
+            extra: { passage: ["Trash"] },
+            priority: 2,
         });
 
         maplebirch.dynamic.regStateEvent("append", "tr:mineGate", {
@@ -233,4 +284,3 @@ maplebirch.define("mod.mine", {
         });
     },
 });
-

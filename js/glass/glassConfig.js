@@ -1,5 +1,5 @@
 // 玻璃厂的静态表：一块玻璃的价，以及玻璃本身的名字与图。
-// 第二张表是九种彩绘玻璃：batch 是一批出炉的块数，glass 是每批要投的玻璃，
+// 第二张表是十种彩绘玻璃：batch 是一批出炉的块数，glass 是每批要投的玻璃，
 // gems 是每批要化的宝石，price 与 per 是计划给出的售价（per 块合 price 便士）。
 
 setup.trGlass = {
@@ -12,8 +12,8 @@ setup.trGlass = {
     },
 };
 
-// 九种彩绘玻璃。钻石不在表里：它完全无色，化进去也出不来颜色。
-// 青与粉按三块作价，其余按一块作价，售价照计划原文填写，不另行折算。
+// 十种彩绘玻璃。钻石不在表里：它完全无色，化进去也出不来颜色。
+// 青、粉与黑按三块作价，其余按一块作价，售价照计划原文填写，不另行折算。
 setup.trStainedGlass = {
     LIST: [
         { id: "purple", cn_name: "彩绘玻璃（紫）", unit: "块", icon: "glass_purple", batch: 20, glass: 20, gems: [{ id: "amethyst", count: 1 }], price: 20, per: 1, des: "淡紫，对着窗子看是灰的，背光才透出颜色。" },
@@ -25,5 +25,6 @@ setup.trStainedGlass = {
         { id: "cyan", cn_name: "彩绘玻璃（青）", unit: "块", icon: "glass_cyan", batch: 60, glass: 60, gems: [{ id: "aquamarine", count: 3 }], price: 80, per: 3, des: "浅蓝偏绿，三块一起看颜色才匀。" },
         { id: "pink", cn_name: "彩绘玻璃（粉）", unit: "块", icon: "glass_pink", batch: 60, glass: 60, gems: [{ id: "opal", count: 3 }], price: 160, per: 3, des: "底色发白，转个角度浮出橘红。" },
         { id: "multi", cn_name: "彩绘玻璃（五彩）", unit: "块", icon: "glass_multi", batch: 50, glass: 50, gems: [{ id: "amethyst", count: 1 }, { id: "topaz", count: 1 }, { id: "sapphire", count: 1 }, { id: "jade", count: 1 }, { id: "ruby", count: 1 }], price: 100, per: 1, des: "五样宝石熔在一炉，块块颜色不同。" },
+        { id: "black", cn_name: "彩绘玻璃（黑）", unit: "块", icon: "glass_black", batch: 60, glass: 60, gems: [{ id: "onyx", count: 3 }], price: 160, per: 3, des: "黑得透亮，贴近暗处只剩一圈灰边。" },
     ],
 };

@@ -113,6 +113,10 @@
 	<<set _bagRows to trBagGem()>>
 	<<trBagGrid _bagRows "身上没有宝石。">>
 	<br>
+	<span class="gold bold">晶洞</span><br>
+	<<set _bagRows to trBagGeode()>>
+	<<trBagGrid _bagRows "身上没有晶洞。">>
+	<br>
 	<span class="gold bold">矿石与金属锭</span><br>
 	<<set _bagRows to trBagOre()>>
 	<<trBagGrid _bagRows "身上没有矿石，也没有金属锭。">>

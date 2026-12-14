@@ -1,0 +1,11 @@
+:: 橡果部件 [widget]
+
+/% 森林搜索时追加的菱形事件；由 TweeReplacer 插进原版 eventforestitem 的事件池。
+   只在 $forest_search 为真时加入，因此普通行走不会触发。 %/
+
+<<widget "trForestAcornPick">>
+<<set _acorns to random(2, 3)>>
+<<run trGoodsAdd("acorn", _acorns)>>
+你拨开树根下的落叶，捡到 <<print _acorns>> 个橡果。壳还带着潮气，装进袋里能听见它们互相碰撞的声音。<br><br>
+<<link [[Next|Forest]]>><<set $eventskip to 1>><</link>>
+<</widget>>

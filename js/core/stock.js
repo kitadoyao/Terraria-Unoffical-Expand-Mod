@@ -78,6 +78,7 @@ const trStockCatalog = [
     { cat: "pane", ids: () => ["pane"] },
     { cat: "stained", ids: () => trSafeIds(() => trListIds(setup.trStainedGlass.LIST)) },
     { cat: "gem", ids: () => trSafeIds(() => trListIds(setup.trMineGem.LIST)) },
+    { cat: "geode", ids: () => ["geode"] },
     { cat: "mine", ids: () => trSafeIds(() => trListIds(setup.trMineOre.LIST)) },
     { cat: "pickle", ids: trPickleIds },
     { cat: "consign", ids: trPickleIds },
