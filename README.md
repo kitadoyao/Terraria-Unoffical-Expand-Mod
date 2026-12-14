@@ -17,7 +17,7 @@
 ## 安装
 
 1. 准备 ModLoader 及依赖，见 [DEPENDENCIES.md](DEPENDENCIES.md)。
-2. 在 [Releases](https://github.com/kitadoyao/Terraria-Unoffical-Expand-Mod/releases) 下载 `Terraria Unoffical Expand Mod.mod.zip`。
+2. 在 [Releases](https://github.com/kitadoyao/Terraria-Unoffical-Expand-Mod/releases) 下载 `Terraria.Unoffical.Expand.Mod.mod.zip`。
 3. 把压缩包放进 ModLoader 的 `mods/` 目录，刷新游戏并启用模组。
 
 本模组通过 ModLoader 加载，不直接改动游戏原文件。

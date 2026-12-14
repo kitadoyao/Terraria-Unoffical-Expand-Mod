@@ -1,6 +1,6 @@
 ## 下载
 
-- `Terraria Unoffical Expand Mod.mod.zip`：ModLoader 安装包
+- `Terraria.Unoffical.Expand.Mod.mod.zip`：ModLoader 安装包
 - `Terraria.Unoffical.Expand.Mod.zip`：同名备用包
 
 ## 安装

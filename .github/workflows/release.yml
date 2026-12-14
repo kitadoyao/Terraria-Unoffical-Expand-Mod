@@ -26,7 +26,7 @@ jobs:
 
       - name: Create ModLoader filename
         run: |
-          cp "dist/Terraria.Unoffical.Expand.Mod.zip" "dist/Terraria Unoffical Expand Mod.mod.zip"
+          cp "dist/Terraria.Unoffical.Expand.Mod.zip" "dist/Terraria.Unoffical.Expand.Mod.mod.zip"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
