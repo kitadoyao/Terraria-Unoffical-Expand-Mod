@@ -8,7 +8,7 @@
 <<set _brewKegs to trBrewUiKegs()>>
 <div>
 <<link [[走廊尽头那间屋子|阁楼作坊]]>><</link>><br>
-<span class="grey">酿酒、陈酿、熬果酱、腌菜、烘蘑菇干都归置在这间屋里。酒桶 <<print _brewKegs.count>> 只，存酒 <<print _brewOverview.bottles>> 瓶。</span>
+<span class="grey">走廊尽头有间屋子，门缝里透出酒气和潮木味。酒桶 <<print _brewKegs.count>> 只，存酒 <<print _brewOverview.bottles>> 瓶。</span>
 </div>
 <</widget>>
 
@@ -21,38 +21,37 @@
 <<run trPickleEnsure()>>
 <<set _brewOverview to trBrewUiOverview()>>
 <<set _brewKegs to trBrewUiKegs()>>
-<<set _brewCasks to trBrewCaskUi()>>
 <<set _pickleUi to trPickleUi()>>
 <<set _jars to _pickleUi.stock.reduce((sum, x) => sum + x.count, 0)>>
 
 <div>
-你推门进去，屋里原先堆着别人留下的箱子；挪走后，地板还留着几道白印。窗户擦过，上午的光照到屋子中间。靠墙一排酒桶，桶底垫着旧布；另一头是灶台，烟道从屋檐下穿出去。
+你推门进去，屋里原先堆着别人留下的箱子；挪走后，地板还留着几道白印。窗户擦过，上午的光照到屋子中间。靠墙一排酒桶，桶底垫着旧布；另一头是炉灶，烟道从屋檐下穿出去。
 </div>
 
 <div>
-<span class="gold">木桌与工具</span>　<span class="grey">拿木料箍桶，酒桶决定同时能开几批，陈酿桶决定每瓶能多卖多少。</span><br>
+<span class="gold">木桌与工具</span><br>
 <<link [[走到桌前|作坊工作台]]>><</link>><br>
-木料 <<print _brewKegs.have>> 段　酒桶 <<print _brewKegs.count>>／<<print _brewKegs.max>> 只　陈酿桶 <<print _brewCasks.owned>>／<<print _brewCasks.max>> 只
+木料 <<print _brewKegs.have>> 段　酒桶 <<print _brewKegs.count>>／<<print _brewKegs.max>> 只
 </div>
 
 <div>
-<span class="gold">靠墙的酒桶</span>　<span class="grey">按酒谱投料，发酵期满跨天装瓶；出桶的酒能拿到酒吧吧台当场卖。</span><br>
+<span class="gold">靠墙的酒桶</span><br>
 <<link [[去桶那边看看|发酵车间]]>><</link>><br>
 在酿 <<print _brewKegs.busy>> 批　存酒 <<print _brewOverview.bottles>> 瓶
 </div>
 
 <div>
-<span class="gold">灶台</span>　<span class="grey">果酱和腌菜都要封上 3 天，装瓶得用空罐。</span><br>
+<span class="gold">炉灶</span><br>
 <<if _pickleUi.stage gte 1>>
 <<link [[生火，做点东西|腌菜支摊]]>><<set $tr_workplace to "loft">><</link>><br>
 空罐 <<print _pickleUi.jars>> 只　箱里成品 <<print _jars>> 件　在炉 <<print _pickleUi.ready.length>> 批
 <<else>>
-<span class="grey">锅底还是凉的。罗宾提过腌菜和果酱的事，回房里跟她说说话，这块地方才好收拾出来用。</span>
+<span class="grey">锅底还是凉的。</span>
 <</if>>
 </div>
 
 <div>
-<span class="gold">墙根的烘干机</span>　<span class="grey">蘑菇烘成干能放很久，一炉最多 <<print _pickleUi.dryerCap>> 包。</span><br>
+<span class="gold">墙根的烘干机</span><br>
 <<if _pickleUi.stage gte 1>>
 <<link [[挑一筐蘑菇过去|烘干间]]>><</link>><br>
 <<if _pickleUi.dryer gt 0>>
@@ -61,17 +60,17 @@
 <span class="grey">墙根还空着，机器得自己置办。</span>
 <</if>>
 <<else>>
-<span class="grey">灶台开出来之前，这块地方堆的是杂物。</span>
+<span class="grey">炉灶边堆着杂物。</span>
 <</if>>
 </div>
 
 <div>
-<span class="gold">墙角的熔炉</span>　<span class="grey">矿石与煤一起投进去，出来的是金属锭。</span><br>
+<span class="gold">墙角的熔炉</span><br>
 <<if trSmeltEnsure().furnace gt 0>>
 <<link [[点起火，熔一炉|熔炉间]]>><</link>><br>
 <span class="grey">炉膛还热着。</span>
 <<else>>
-<span class="grey">墙角空着。冶炼厂卖熔炉，一台 <<printmoney setup.trSmelt.furnacePrice>>，自己搬回来装上。</span>
+<span class="grey">墙角空着。</span>
 <</if>>
 </div>
 

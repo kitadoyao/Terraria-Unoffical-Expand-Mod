@@ -3,7 +3,7 @@
 /% 货架统一走 trShopGrid，行数据来自 js 侧；买卖只 replace #trGlassUI，整页不重跳。 %/
 
 <<widget "trGlassBody">>
-<<set _glass to trGlassCount()>>
+<<set _glass to trStockGet("pane", "pane")>>
 <<set _cash to trMoney()>>
 <<set _rows to trGlassBuyRows()>>
 <<set _sellRows to trStainedSellRows()>>
@@ -14,7 +14,7 @@
 </div>
 
 <div>
-<span class="gold">货架</span>　<span class="grey">只卖原色玻璃，一整块一整块地从架上取，边角有崩口也不另算钱。买回去是自己用还是裁开，厂里不问。</span><br>
+<span class="gold">货架</span>　<span class="grey">只卖原色玻璃，一整块一整块地从架上取，边角有崩口也不另算钱。买回去是自己用还是裁开，厂里不问，柜台后的人却会多看你几眼。</span><br>
 <<trShopGrid _rows "架上空了。" "#trGlassUI" "trGlassBody">>
 </div>
 
@@ -39,10 +39,10 @@
 你推门进去，热气夹着碱味扑到脸上。工人戴厚手套，从炉膛里拖出一根烧软的料，搁在铁板上吹；窑口的火光照到对面墙上。
 </div>
 <div>
-你走过成品架，木架上的成品边角泛绿。地上散着裁下的碎渣，踩上去咔咔响；柜台上的秤盘下压着一张纸，写了九行颜色。
+你走过成品架，木架上的成品边角泛绿。地上散着裁下的碎渣，踩上去咔咔响；柜台上的秤盘下压着一张纸，写了十行颜色。
 </div>
 <div>
-柜台后面的人抬头看了你一眼，手上的砂轮没停，火星子顺着台边往下掉。
+柜台后面的人抬头看了你一眼，目光先落到你手里，再慢慢移到你身上；手上的砂轮没停，火星子顺着台边往下掉。
 </div>
 
 <div id="trGlassUI"><<trGlassBody>></div>

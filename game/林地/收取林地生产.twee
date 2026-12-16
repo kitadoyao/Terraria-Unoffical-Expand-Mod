@@ -11,9 +11,9 @@
 
 <div>
 <<if _forest.sites.length gt 0 or _forest.contract is true>>
-<div>你走到背阴空地，本期待核收的产出按物类分堆，需由你自己清点入库。清单按物类分列，有酒谱的产出可送阁楼的发酵车间投料。</div>
+<div>你走到背阴空地，本期待核收的产出按物类分堆。清单按物类分列。</div>
 
-<div><span class="grey">各树种有自己的收获时辰，没到时辰的那几株搬不动，果实会留在枝上等下一次。</span></div>
+<div><span class="grey">各树种有自己的收获时辰，没到时辰的那几株搬不动，果实还挂在枝上。</span></div>
 
 <<if _forestUi.totalPendingCount gt 0>>
 各地块界石内本期待核收：<br>
@@ -23,9 +23,9 @@
 <</capture>>
 <</for>>
 <br>
-核收只搬果实、蘑菇、坚果与橡果。木料来自成材树的砍伐，棚屋也有现货；核收由承租人自行办理，清点后一并入库。<br><br>
+<br>
 <<else>>
-各地块本期暂无待核收的产出，可等下一周再看。<br><br>
+各地块本期暂无待核收的产出。<br><br>
 <</if>>
 
 <<if Object.keys(_forestUi.lastCollect.gain).length gt 0 or _forestUi.lastCollect.waiting.length gt 0>>

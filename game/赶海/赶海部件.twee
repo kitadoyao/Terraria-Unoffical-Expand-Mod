@@ -28,7 +28,7 @@
 <<trFlash "beach.">>
 <span class="gold">海货摊</span>　<span class="grey">你走到海货摊前，这一排摊位今天还收 <<print _stallLeft>> 件；开摊 <<print setup.trBeach.stall.open>> 点到 <<print setup.trBeach.stall.close>> 点</span><br>
 <<if _bagTotal is 0>>
-<i>你手上没有海货，筐底空着。退潮之后的海滩上能捡到。</i>
+<i>你手上没有海货，筐底空着。退潮的海滩上能捡到。</i>
 <<else>>
 <<print _bagRows.map(row => row.cn_name + " " + row.n).join("、")>><br>
 <<link "摆出去卖">><<run trBeachSell()>><<goto "Connudatus Street">><</link>>

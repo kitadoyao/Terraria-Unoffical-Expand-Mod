@@ -14,44 +14,21 @@
 <<location "forest">>
 <<run trForestEnsure()>>
 <<run trForestCheckUnlocks()>>
+<<run trNpcEnsure()>>
 <<set $terraNPC to "Lumberjack">>
 <<set _forestUi to trForestUi()>>
 <<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
 
 <div>
 <<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
-<div>你走进界石旁的棚屋，里面是伐木工自己住的地方，也兼作铺面。靠墙一排货架分放着树苗与木料，门口挂着一块手写价目板。</div>
+<div>你走进界石旁的棚屋。靠墙一排货架分放着树苗与木料，墙角一张窄床压着旧毯子，门口挂着一块手写价目板。</div>
 
 <<if $tr_lumberjack_intro isnot true>>
 <<set $tr_lumberjack_intro to true>>
-“买树苗、木料还是斧头？”伐木工拍了拍袖口的木屑，“我这里只卖这些，现钱现货。你那片地怎么种、什么时候砍，是承租人的事，我不插手。”<br><br>
-
-<<terraPronoun>>把一截木料推到柜台边上，腾出手擦了擦价目板：“棚屋归我看，货进出也记在我这本账上。你要是租了地，树苗自己挑，种下去的事自己管。”<br><br>
+“买树苗、木料还是斧头？”伐木工拍掉袖口的木屑，目光从你胸口一路滑到脚边，“现钱现货。别把林子里的脏事带进我棚屋。”<br><br>
 <<else>>
-<<cleareventpool>>
-<<addinlineevent "Daily" 1>>
-<<print [`“买树苗、木料还是斧头？”<<terraPronoun>>把袖口的木屑拍掉，“我这里只卖这些，现钱现货。”`, `“木料按长短码着，苗用湿麻布裹着，斧头挂在门边。”<<terraPronoun>>把手里的绳子打了个结，“挑好了再喊我。”`, `“租地上的事归你管。”<<terraPronoun>>指了指界石，“我只卖货，不代收也不代存。”`].random()>>
-<</addinlineevent>>
-<<if _forestUi.pendingCount gt 0>>
-<<addinlineevent "Pending" 1>>
-<<terraPronoun>>朝界石方向看了一眼：“租地上还放着东西，得你自己搬。”
-<</addinlineevent>>
+<<terraPronoun>>敲了敲价目板：“现钱现货。”<br>
 <</if>>
-<<if Weather.precipitation is "rain">>
-<<addinlineevent "Rain" 1>>
-<<terraPronoun>>用指节敲了敲窗：“雨天树苗好活，路滑，回去慢些。”
-<</addinlineevent>>
-<</if>>
-<<runeventpool>><br>
-<</if>>
-
-<<if _forestUi.pendingCount gt 0>>
-<<terraPronoun>>朝界石方向看了一眼：“租地上还放着东西。我这儿只卖货，不代收也不代存，得你自己搬。”
-<<elseif Object.keys(_forestUi.stockFlat).length gt 0>>
-<<terraPronoun>>整理了一下货架：“最近来买树苗的人多，树苗补得勤。”
-<<else>>
-<<terraPronoun>>清点了一遍货架：“新到的树苗放在里屋，需要可以进去看。”
-<</if>><br><br>
 
 <div>
 <span class="gold">架上现有的树种</span><br>
@@ -64,11 +41,7 @@
 <</for>>
 </div>
 
-<<if _lockedTrees isnot "">>
-“还没进货的那些，得等你自己走一趟。”伐木工往门外努了努嘴，<span class="grey"><<print _lockedTrees>></span>。<br><br>
-<</if>>
-
-<span class="grey">棚屋是伐木工的住处兼铺面；货架进出只记<<terraPronoun>>自己那本账。租地的种植与手续仍由你自己办理。</span>
+<span class="grey">棚屋里有张窄床，货架占了半面墙；货架进出只记<<terraPronoun>>自己那本账。</span>
 
 <div>
 <<link [[进棚屋看货|伐木工商店]]>><<unset $terraNPC>><</link>><br>

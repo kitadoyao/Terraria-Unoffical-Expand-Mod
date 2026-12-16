@@ -90,7 +90,7 @@ window.trForestShopTable = trForestShopTable;
 function trDescribeGoods(goodsConfig, tree) {
     if (goodsConfig.kind === "axe") return goodsConfig.des;
     if (goodsConfig.kind !== "seed") {
-        return `${tree.cn_name}的一段木料，箍桶与陈酿都用得上`;
+        return `${tree.cn_name}的一段木料，箍桶用得上`;
     }
 
     const yieldName = trYieldNameOf(tree);

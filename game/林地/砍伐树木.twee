@@ -22,7 +22,7 @@
 <<if _forestUi.rows.length gt 0>>
 	<<for _chopRow range _forestUi.rows>>
 	<<capture _chopRow>>
-	· <<print _chopRow.cn_name>>　成材 <<print _chopRow.matureCount>> 株<<if _chopRow.youngCount gt 0>>，未满一周 <<print _chopRow.youngCount>> 株<</if>>　<<if _chopRow.wood isnot "">><<print setup.trForestGoods[_chopRow.wood].cn_name>><<else>>无木料<</if>>　<<if _chopRow.can>><<link [[砍一株|砍伐树木]]>><<run trForestChop(_chopRow.id)>><<stress 5>><<gstress>><</link>><<elseif _chopRow.matureCount gt 0>><span class="grey">需要斧头</span><<else>><span class="grey">等满一周</span><</if>><br>
+	· <<print _chopRow.cn_name>>　成材 <<print _chopRow.matureCount>> 株<<if _chopRow.youngCount gt 0>>，未满一周 <<print _chopRow.youngCount>> 株<</if>>　<<if _chopRow.wood isnot "">><<print setup.trForestGoods[_chopRow.wood].cn_name>><<else>>无木料<</if>>　<<if _chopRow.can>><<link [[砍一株|砍伐树木]]>><<run trForestChop(_chopRow.id)>><<stress 5>><<gstress>><</link>><<elseif _chopRow.matureCount gt 0>><span class="grey">需要斧头</span><<else>><span class="grey">未满一周</span><</if>><br>
 	<</capture>>
 	<</for>>
 <<else>>

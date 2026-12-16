@@ -1,0 +1,37 @@
+:: 骑术学院购买动物
+/% 雷米出售鸡、鸭、奶牛、家猪；不要求好感。栏位由孤儿院的鸡舍或畜棚决定。 %/
+<<set $outside to 1>><<set $location to "riding_school">><<effects>>
+<<run trRanchEnsure()>><<run trRanchSettle()>>
+<<trFlash>>
+
+雷米靠在办公室门口，目光从你的脸慢慢滑到腰间，又挪回价目表上。你说明来意后，他没有笑，也没有把门关上，只把一张写着动物价目的纸推过来。<br><br>
+“买可以。现钱，自己找车拉走，别让它们跑回来。钱不够就别耽误我做生意——我这里不赊账，也不收你身上那些零零碎碎。”<br><br>
+
+<<set _rows to trRanchAnimalShopRows()>>
+<<for _row range _rows>>
+<<capture _row>>
+<div>
+<span class="gold"><<print _row.cn_name>></span>　<<printmoney _row.price>>　成熟期 <<print _row.matureDays>> 天，每只成熟后每天产 <<print _row.productName>>。
+<br>
+<span class="grey">你已买 <<print _row.owned>> 只；<<print _row.buildingName>>容量 <<print _row.capacity>>，当前共 <<print _row.used>> 只。</span>
+<<if _row.canBuy>>
+　<<link "买一只">><<run trRanchBuyAnimal(_row.id)>><<goto "骑术学院购买动物">><</link>>
+<<else>>
+　<span class="red"><<print _row.reason>></span>
+<</if>>
+</div>
+<</capture>>
+<</for>>
+<br>
+
+<<set _machine to trRanchMachineShopInfo()>>
+<span class="gold">挤奶机</span>　<<printmoney _machine.price>>
+<<if _machine.owned>>
+　<span class="green">你已经购置过一台，放在畜棚里。</span>
+<<elseif _machine.canBuy>>
+　<<link "买下挤奶机">><<run trRanchBuyMilkingMachine()>><<goto "骑术学院购买动物">><</link>>
+<<else>>
+　<span class="grey">雷米瞥了你一眼，没接话。</span>
+<</if>>
+<br><br>
+<<link [[回骑术学院|Riding School]]>><<pass 5>><</link>><br>

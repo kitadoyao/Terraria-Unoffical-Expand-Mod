@@ -14,7 +14,7 @@
 :: 酒桶工位 [widget]
 
 /% 投料页。行情在本段计算一次（trBrewMarket），后续各 ui 函数共用同一个 _brewMarket，
-   使同一页内的零售系数与收购系数取自同一结果。
+   使同一页内的零售系数取自同一结果。
    吧台卖酒路径在本段未做拦截，酒吧页面仍可进行现钱交易。 %/
 
 <<widget "trBrewFermentStation">>
@@ -23,7 +23,6 @@
 <<set _brewOverview to trBrewUiOverview(_brewMarket)>>
 <<set _brewKegs to trBrewUiKegs()>>
 <<set _brewQueue to trBrewUiQueue(_brewMarket)>>
-<<set _brewMarketUi to trBrewUiMarket(_brewMarket)>>
 <<set _brewStock to trBrewUiStock(_brewMarket)>>
 
 
@@ -32,10 +31,10 @@
 木料 <<print _brewKegs.have>> 段　<<link [[去工作台上箍桶|作坊工作台]]>><</link>>
 </div>
 
-<div><span class="grey">今日行情：零售 ×<<print _brewMarketUi.retailFactor>>（+<<print _brewMarketUi.retailBonus>>%）　收购 ×<<print _brewMarketUi.buyFactor>>（+<<print _brewMarketUi.buyBonus>>%）　出桶的酒可以直接拿到酒吧吧台卖，当场给现钱。</span></div>
+<div><span class="grey">今日行情：零售 ×<<print _brewMarket.retailFactor>>（+<<print _brewMarket.retailBonus>>%）</span></div>
 
 <div>
-<span class="gold">正在发酵（<<print _brewQueue.length>> 批）</span>　<span class="grey">投料后固定 <<print setup.trBrew.fermentDays>> 天，日子到了自己装瓶，记进库里。</span><br>
+<span class="gold">正在发酵（<<print _brewQueue.length>> 批）</span><br>
 <<if _brewQueue.length gt 0>>
 	<<for _brewQueueRow range _brewQueue>>
 		<<capture _brewQueueRow>>
@@ -43,22 +42,22 @@
 		<</capture>>
 	<</for>>
 <<else>>
-	<span class="grey">桶都空着，下面挑一张酒谱投进去。</span><br>
+	<span class="grey">桶都空着。</span><br>
 <</if>>
 </div>
 
-<span class="gold">酒谱</span>　<span class="grey">把鼠标搁在“配方”上看用料，点“制作”投一批；陈酿要多占一只陈酿桶、多放几天，出桶每瓶更贵。</span><br>
+<span class="gold">配方</span><br>
 <<trCraftingStation "brew" "#trCraftUI">>
 
 <<if _brewStock.length gt 0>>
 <div>
-<span class="gold">库里的酒</span>　<span class="grey">按瓶计价，吧台按零售折，收购部按批发价记账。</span><br>
+<span class="gold">库里的酒</span><br>
 	<<for _brewStockRow range _brewStock>>
 		<<capture _brewStockRow>>
-		<<print _brewStockRow.cn_name>>　<<print _brewStockRow.count>> 瓶　<span class="grey">吧台 <<printmoney _brewStockRow.pub>>／收购 <<printmoney _brewStockRow.buy>></span><br>
+		<<print _brewStockRow.cn_name>>　<<print _brewStockRow.count>> 瓶　<span class="grey">零售 <<printmoney _brewStockRow.retail>></span><br>
 		<</capture>>
 	<</for>>
-<span class="grey">酒在这儿装着，卖得拎到商业街的酒吧去——吧台当场点现钱。</span>
+<span class="grey">酒在这儿装着。</span>
 </div>
 <</if>>
 <</widget>>

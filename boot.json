@@ -1,6 +1,6 @@
 {
     "name": "Terraria Unoffical Expand Mod",
-    "version": "0.5.15.0",
+    "version": "0.5.16.0",
     "styleFileList": [],
     "scriptFileList": [
         "js/core/config.js",
@@ -21,7 +21,10 @@
         "js/glass/glassConfig.js",
         "js/beach/beachConfig.js",
         "js/core/trade.js",
+        "js/ranch/ranchConfig.js",
+        "js/ranch/ranchState.js",
         "js/npc/npc.js",
+        "js/ranch/ranchHooks.js",
         "js/brew/brewPricing.js",
         "js/brew/brewMarket.js",
         "js/brew/brewState.js",
@@ -29,8 +32,6 @@
         "js/brew/brewProcess.js",
         "js/brew/brewSales.js",
         "js/brew/brewUi.js",
-        "js/brew/brewEventsData.js",
-        "js/brew/brewEvents.js",
         "js/pickle/pickle.js",
         "js/pickle/pickleStall.js",
         "js/pickle/pickleJars.js",
@@ -63,13 +64,11 @@
         "game/酿酒/酒吧老板引见.twee",
         "game/酿酒/遭遇酒吧老板.twee",
         "game/酿酒/酒吧二楼与办公室.twee",
-        "game/酿酒/酒吧采购部.twee",
         "game/酿酒/阁楼作坊.twee",
         "game/酿酒/箍桶工位.twee",
         "game/酿酒/发酵车间.twee",
         "game/酿酒/酒吧卖酒.twee",
         "game/酿酒/酿酒结算提示.twee",
-        "game/酿酒/酿酒事件部件.twee",
         "game/腌菜与果酱/腌菜解锁事件.twee",
         "game/腌菜与果酱/腌菜支摊.twee",
         "game/腌菜与果酱/灶台工位.twee",
@@ -105,7 +104,12 @@
         "game/矿场/晶洞.twee",
         "game/矿场/矿场居所.twee",
         "game/矿场/魔像.twee",
-        "game/林地/橡果部件.twee"
+        "game/林地/橡果部件.twee",
+        "game/牧场/牧场入口部件.twee",
+        "game/建筑师/建筑师事务所.twee",
+        "game/牧场/孤儿院后院.twee",
+        "game/牧场/骑术学院购买.twee",
+        "game/牧场/挤奶机.twee"
     ],
     "imgFileList": [
         "img/items/mine/ores/coal.png",
@@ -226,7 +230,8 @@
         "img/items/mine/gems/onyx.png",
         "img/items/mine/geode.png",
         "img/items/room/bed.png",
-        "img/items/room/bathtub.png"
+        "img/items/room/bathtub.png",
+        "img/items/ranch/stone.png"
     ],
     "addonPlugin": [
         {

@@ -87,6 +87,7 @@ const CUSTOM_ICON_PATHS = {
     "mushroom-dried": "img/items/pickle/mushroom-dried.png",
     "opal": "img/items/mine/gems/opal.png",
     "onyx": "img/items/mine/gems/onyx.png",
+    "stone": "img/items/ranch/stone.png",
     "palmwood": "img/items/forest/trees/palmwood.png",
     "peach": "img/items/forest/produce/peach.png",
     "pearlwood": "img/items/forest/trees/pearlwood.png",

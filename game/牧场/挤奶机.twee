@@ -1,0 +1,73 @@
+:: 挤奶机
+/% 畜棚里的自用机器。产出阈值沿用原版：每 1000 单位装一瓶，乳房与阴茎都按当前存量的一半抽取。 %/
+<<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><<effects>>
+<<run trRanchEnsure()>>
+
+<<if $tr_ranch.milkingMachine>>
+挤奶机立在畜棚正中，软管一圈圈挂在铁架上，马达低低地响。你可以把吸管接到自己身上。<br><br>
+<<if $settings.breastFeedingEnabled and $lactating is 1 and $milk_amount gte 1>>
+<<link [[把吸管接到胸部（0:30）|挤奶机 胸部]]>><<pass 30>><</link>><br>
+<</if>>
+<<if $player.penisExist and $semen_amount gte 1 and !playerChastity("penis")>>
+<<link [[把吸管接到阴茎（0:30）|挤奶机 阴茎]]>><<pass 30>><</link>><br>
+<</if>>
+<<link [[先不用机器|畜棚]]>><<pass 1>><</link>><br>
+<<else>>
+畜棚里还没有挤奶机。<br><br>
+<<link [[回畜棚|畜棚]]>><<pass 1>><</link>><br>
+<</if>>
+
+:: 挤奶机 胸部
+<<set $outside to 0>><<set $location to "home">><<effects>>
+<<milkvolume 5>>
+<<outfitChecks>>
+<<if _top>>
+你解开上衣和胸罩，把吸管按到胸前。<<overupperstrip>><<upperstrip>><<underupperstrip>>
+<<else>>
+你把吸管按到胸前。
+<</if>>
+<br><br>
+机器嗡了一声，软管开始收缩。你的乳尖被吸住，胸口一阵阵发紧。<br><br>
+<<link [[Next|挤奶机 胸部 2]]>><</link>>
+
+:: 挤奶机 胸部 2
+<<set $outside to 0>><<set $location to "home">><<effects>>
+<<if $cow gte 6>><<transform cow 1>><</if>>
+<<arousal 10000>>
+<<orgasm>>
+<<set _milkResult to trRanchSelfMilk("breast")>>
+<<if _milkResult.ok>>
+机器继续吸了一阵，直到你的腿发软。<<if _milkResult.bottles gt 0>>软管末端接满了 <<print _milkResult.bottles>> 瓶奶，被机器推进冷柜。<<else>>这一回奶量不多，没能装满一瓶。<<if _milkResult.amount gt 0>>剩下的部分混进了畜棚的奶桶里。<</if>><</if>>
+<<else>>
+机器空转了一会儿，什么也没抽出来。
+<</if>>
+<br><br>
+<<deviancy2>>
+<<link [[拔下吸管|挤奶机]]>><<clotheson>><</link>>
+
+:: 挤奶机 阴茎
+<<set $outside to 0>><<set $location to "home">><<effects>>
+<<outfitChecks>>
+<<if _bottom>>
+你解开裤子和内裤，把吸管套上去。<<overlowerstrip>><<lowerstrip>><<underlowerstrip>>
+<<else>>
+你把吸管套上去。
+<</if>>
+<br><br>
+机器嗡了一声，吸力沿着管壁收紧。你不得不扶住铁架。<br><br>
+<<link [[Next|挤奶机 阴茎 2]]>><</link>>
+
+:: 挤奶机 阴茎 2
+<<set $outside to 0>><<set $location to "home">><<effects>>
+<<if $cow gte 6>><<transform cow 1>><</if>>
+<<arousal 10000>>
+<<orgasm>>
+<<set _milkResult to trRanchSelfMilk("penis")>>
+<<if _milkResult.ok>>
+机器不给你喘息的时间，反复吸了几轮。<<if _milkResult.bottles gt 0>>软管末端装了 <<print _milkResult.bottles>> 瓶，被推进冷柜。<<else>>这一回量不多，没能装满一瓶。<<if _milkResult.amount gt 0>>剩下的部分混进了畜棚的奶桶里。<</if>><</if>>
+<<else>>
+机器空转了一会儿，什么也没抽出来。
+<</if>>
+<br><br>
+<<deviancy2>>
+<<link [[拔下吸管|挤奶机]]>><<clotheson>><</link>>

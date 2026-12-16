@@ -40,28 +40,19 @@ window.trBrewSignContract = trBrewSignContract;
 /**
  * 用途：开始酿造一批酒。
  * 职责：仅负责校验、扣料、入队与结果码，不负责界面渲染。
- * 参数：recipeId（string）配方 id；isAged（boolean）是否走陈酿。
+ * 参数：recipeId（string）配方 id。
  * 返回：trSetActionResult 写入的结果对象；配方不存在、桶位不足、原料不足时返回对应结果码且不改存档。
  * 异常：不抛出。
  * 副作用：写 V.tr_brew 的 queue，扣减原料库存。
- * 前提：setup.trBrew 与 setup.trBrewCask 已定义。
+ * 前提：setup.trBrew 已定义。
  * 风险：桶位判定取队列长度，队列里被清洗掉的批次会改变判定结果。
  */
-function trBrewStart(recipeId, isAged) {
+function trBrewStart(recipeId) {
     const brew = trBrewEnsure();
     const recipeQuote = trBrewQuoteLive(recipeId);
     if (!recipeQuote) return trSetActionResult("brew.noRecipe");
 
-    const caskConfig = setup.trBrewCask;
-
-    let batchId = recipeId;
-    if (isAged) {
-        const busyCaskCount = brew.fineBusy;
-        if (brew.caskCount <= 0) return trSetActionResult("brew.noCask");
-        if (brew.caskCount <= busyCaskCount) return trSetActionResult("brew.caskBusy");
-        batchId = `fine:${recipeId}`;
-    }
-
+    const batchId = recipeId;
     const kegCount = trBrewKegCount();
     if (brew.queue.length >= kegCount) {
         if (kegCount === 0) return trSetActionResult("brew.noKeg");
@@ -79,25 +70,13 @@ function trBrewStart(recipeId, isAged) {
     if (missingIngredients.length > 0) return trSetActionResult("brew.missing", { missing: missingIngredients });
     if (!trBrewTakeIngredients(recipeQuote.ings)) return trSetActionResult("brew.takeFail");
 
-    let fermentDays = setup.trBrew.fermentDays;
-    if (isAged) fermentDays += caskConfig.extraDays;
-
+    const fermentDays = setup.trBrew.fermentDays;
     const bottleCount = setup.trBrew.bottlesPerBatch;
     const startDay = trToday();
     const readyDay = startDay + fermentDays;
 
-    const newBatch = { id: batchId, readyDay, count: bottleCount };
-    if (isAged) newBatch.fine = true;
-    brew.queue.push(newBatch);
+    brew.queue.push({ id: batchId, readyDay, count: bottleCount });
 
-    if (isAged) {
-        return trSetActionResult("brew.startedFine", {
-            cn_name: recipeQuote.cn_name,
-            extraDays: caskConfig.extraDays,
-            days: fermentDays,
-            bottles: bottleCount,
-        });
-    }
     return trSetActionResult("brew.started", {
         cn_name: recipeQuote.cn_name,
         days: fermentDays,
@@ -105,28 +84,6 @@ function trBrewStart(recipeId, isAged) {
     });
 }
 window.trBrewStart = trBrewStart;
-
-/**
- * 用途：用木材箍一只陈酿桶。
- * 职责：仅负责桶数与木材的变更，不负责界面与提示文案。
- * 参数：无。
- * 返回：结果对象；已达上限或木材不足时返回对应结果码且不改存档。
- * 异常：不抛出。
- * 副作用：写 brew.caskCount，扣减木料库存。
- * 前提：setup.trBrewCask 与 setup.trBrewCaskMax 已定义。
- * 风险：无。
- */
-function trBrewMakeCask() {
-    const brew = trBrewEnsure();
-    const caskConfig = setup.trBrewCask;
-    if (brew.caskCount >= setup.trBrewCaskMax) return trSetActionResult("cask.full");
-    if (!trBrewTakeWood(caskConfig.need)) return trSetActionResult("cask.noWood", { need: caskConfig.need });
-
-    const newCaskCount = brew.caskCount + 1;
-    brew.caskCount = newCaskCount;
-    return trSetActionResult("cask.made", { count: newCaskCount });
-}
-window.trBrewMakeCask = trBrewMakeCask;
 
 /**
  * 用途：用木材做一只发酵桶。
@@ -153,14 +110,14 @@ function trBrewMakeKeg() {
 window.trBrewMakeKeg = trBrewMakeKeg;
 
 /**
- * 用途：结算已到期批次、发放待付款并把当日计数归零。
+ * 用途：结算已到期批次，把成品装瓶入库。
  * 职责：仅处理出桶与结算，不负责提示文案与显示时机。
  * 参数：force（boolean）为真时跳过“今天已结算”的判定，默认 false。
- * 返回：本次发放的便士数；已结算过或没有待付款时返回 0。
+ * 返回：本次装瓶的瓶数；已结算过时返回 0。
  * 异常：不抛出。
- * 副作用：写 V.tr_brew 的 queue、stock、计数与 settledDay，写 V.money。
+ * 副作用：写 V.tr_brew 的 queue、stock、计数与 settledDay。
  * 前提：window.Time 已初始化。
- * 风险：force 为真时不受 settledDay 保护，若 pending 未归零会重复发放。
+ * 风险：force 为真时不受 settledDay 保护，同一天可能重复结算。
  */
 function trBrewSettle(force = false) {
     const brew = trBrewEnsure();
@@ -179,16 +136,13 @@ function trBrewSettle(force = false) {
     }
     brew.queue = pendingBatches;
 
-    let market = null;
-    if (readyBatches.length > 0) market = trBrewMarket();
-
     let harvestedBottles = 0;
     const harvestedNames = [];
     for (const readyBatch of readyBatches) {
-        const newAmount = trStockAdd("brew", readyBatch.id, readyBatch.count);
+        trStockAdd("brew", readyBatch.id, readyBatch.count);
         harvestedBottles += readyBatch.count;
 
-        const batchQuote = trBrewQuoteLive(readyBatch.id, market);
+        const batchQuote = trBrewQuoteLive(readyBatch.id);
         harvestedNames.push(batchQuote.cn_name);
     }
 
@@ -196,15 +150,8 @@ function trBrewSettle(force = false) {
     const uniqueNames = [...new Set(harvestedNames)];
     brew.lastHarvestNames = uniqueNames.join("、");
 
-    brew.lastSoldToday = brew.soldToday;
-    brew.soldToday = 0;
-
-    const payout = brew.pending;
-    brew.lastPayout = payout;
-    if (payout > 0) trMoneyAdd(payout);
-    brew.pending = 0;
     brew.settledDay = midnight;
-    return payout;
+    return harvestedBottles;
 }
 window.trBrewSettle = trBrewSettle;
 
@@ -229,9 +176,7 @@ maplebirch.define("mod.brew", {
 
                 const noticeCursor = brew.noticeShownDay;
                 const hasUnshownSettlement = brew.settledDay > noticeCursor;
-                const hasSomethingToReport = brew.lastHarvestBottles > 0
-                    || brew.lastPayout > 0
-                    || brew.lastSoldToday > 0;
+                const hasSomethingToReport = brew.lastHarvestBottles > 0;
                 const needsNotice = hasUnshownSettlement && hasSomethingToReport;
 
                 return needsSettlement || needsNotice;

@@ -12,7 +12,7 @@
 <<if _forest.sites.length gt 0 or _forest.contract is true>>
 <<set _shopRows to trForestShopRows()>>
 <<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
-<div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把<<terraPronoun>>的账本翻到空白那页，笔搁在旁边；<<terraPronoun>>抬头看了你一眼，没有催促。</div>
+<div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把账本翻到空白那页，笔在指间转了一下，眼睛却盯着你的手和腰；<<terraPronoun>>没有催，只等你先开口。</div>
 
 <div>
 现有 <<printmoney _forestUi.money>>　·　树苗 <<print _forestUi.saplings>> 株　·　已入库 <<if Object.keys(_forestUi.stockFlat).length gt 0>><<trForestGoods _forestUi.stockFlat>><<else>><span class="grey">暂无</span><</if>>
@@ -23,12 +23,9 @@
 <<trShopGrid _shopRows "" "#trForestShop" "trForestShopBody">>
 </span>
 
-<div>
-<span class="grey">中间的数字是手上已有的份数；树种货架只摆你已经见过的树种，看过一次便常年有货；斧头按把买，六种都按各自牌价。箍酒桶的匠人不挑木料，哪种林木都按段数收。</span><br>
-<<if _lockedTrees isnot "">><span class="grey">还没进货的：<<print _lockedTrees>>。</span><br><</if>>
-</div>
+<div></div>
 <<else>>
-<div>棚屋照常营业，树苗和木料陈列齐整；你目前没有可种植的林地，暂不添置。</div>
+<div>棚屋照常营业，树苗和木料陈列齐整；你目前没有可种植的林地，只能站在门口看，伐木工也毫不避讳地回看你。</div>
 <</if>>
 <</widget>>
 

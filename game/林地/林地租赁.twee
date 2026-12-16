@@ -18,7 +18,7 @@
 <div>
 <<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
 	<<set _forestSite to trForestSite()>>
-<span class="grey">租地案卷已准予备案，名下共 <<print $tr_forest.sites.length>> 块，眼下这处界址为 <<print _forestSite.cn_name>>；各地块本期生产待核收入库。地不在镇上，须自行走到林间界石查核。</span><br>
+<span class="grey">租地案卷已准予备案，名下共 <<print $tr_forest.sites.length>> 块，眼下这处界址为 <<print _forestSite.cn_name>>。界石在林子深处。</span><br>
 <<else>>
 	<<link [[向登记处递交林地租赁申请|租赁林地申请]]>><</link>><br>
 <</if>>
@@ -41,30 +41,22 @@
 <<if _hasLease>>
 <div>登记处把案卷副本推过桌面，纸页在桌面上滑了半寸，末页签章栏已经落了名字，附页盖着镇务委员会的印章。</div>
 
-名下已备案地块共 <<print _ownedCount>> 块，案卷编号及勘界图另存登记处存根，需要查核可随时调阅：<br><br>
+名下已备案地块共 <<print _ownedCount>> 块：<br><br>
 <<for _siteRow range _siteRows>><<if _siteRow.owned>>
 <span class="grey">· <<print _siteRow.cn_name>> —— 核准树位 <<print _siteRow.plots>> 棵，界址 <<print _siteRow.hectares.toFixed(2)>> 公顷，界石以内另准补植 <<print _siteRow.plantCap>> 棵。<<print _siteRow.des>></span><br>
 <</if>><</for>><br>
 
-“租约写明：租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成和采伐所得归你。”办事员把副本收进柜子，“入册费一次交清，不再收别的钱。界址旁有间棚屋，是住户自己卖树苗、木料和斧头的铺子，不在这次出租范围内；你要添置，可以自己去买。种植、采伐限额和管护都由你负责，手续仍到登记处办。”<br><br>
+“租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成归你。”办事员把副本收进抽屉，指节在桌面上敲了一下，“入册费一次交清。界址旁那间棚屋卖树苗、木料和斧头，不在这份租约里。”<br><br>
 
 <<if $tr_forest.sites.length lt setup.trForestSites.length>>
-<div>已经备案的地块不再算入册费；增租按新地块单独收费，一次交清。</div>
-
-“剩下的地块可以申请增租，界址、通路、排水和坡度都已勘界入册，核准树位按已成林株数算。”附表并排几行，各地块界址面积和入册费都写在上面：<br><br>
-
 <<trForestSiteList _siteRows>>
 <br>
 
 <<if _selectedSite>>
 拟增租地块已圈定 <<print _selectedSite.cn_name>>，界址 <<print (_selectedSite.plots / setup.trForestLease.treesPerHectare).toFixed(2)>> 公顷，年期 <<print setup.trForestLease.years>> 年，入册费 <<printmoney _selectedSite.premium>>。手头现款 <<print trPounds(_cash)>>。<br><br>
-<<if _cash gte _selectedSite.premium>>
-签章之前可申请变更，一经签章即不得改动界址。
-<<else>>
-入册费要在签章时一次交清，登记处不办分期。你手头不足就先筹钱，案卷可以暂存这里。
+<<if _cash lt _selectedSite.premium>>
+入册费一次交清，不办分期。
 <</if>>
-<<else>>
-“先在附表上圈定一处地块，再签章；没有圈定，登记处不受理。”
 <</if>>
 
 <div>
@@ -82,23 +74,17 @@
 </div>
 <</if>>
 <<else>>
-<div>办事员收了申请书，进里间转呈。回来时把批好的附表摊在柜台上，另附一页租约条款。</div>
+<div>办事员把申请书压在掌下，抬眼把你从头看到脚，才进里间转呈。回来时把批好的附表摊在柜台上，另附一页租约条款。</div>
 
-“批复写着：奎恩市长批准出租，年期 <<print setup.trForestLease.years>> 年，入册费一次交清。”办事员把地籍册翻到林地那页，“地归镇务委员会，地上的收成和采伐所得归你。采伐限额、管护义务和续期条件都写在条款附表里。”<br><br>
-
-“可出租的地块共三处，界址、通路、排水和坡度都已勘界入册，核准树位按已成林株数算。”附表并排三行，各地块界址面积和入册费分别写在上面：<br><br>
+“批下来了，年期 <<print setup.trForestLease.years>> 年，入册费一次交清。”办事员把地籍册翻到林地那页，指甲在纸面上刮了刮，“地归镇务委员会，收成归你。”<br><br>
 
 <<trForestSiteList _siteRows>><br><br>
 
 <<if _selectedSite>>
 拟租地块已圈定 <<print _selectedSite.cn_name>>，界址 <<print (_selectedSite.plots / setup.trForestLease.treesPerHectare).toFixed(2)>> 公顷，年期 <<print setup.trForestLease.years>> 年，入册费 <<printmoney _selectedSite.premium>>。手头现款 <<print trPounds(_cash)>>。<br><br>
-<<if _cash gte _selectedSite.premium>>
-签章之前可申请变更，一经签章即不得改动界址；日后仍可另就余下地块递呈增租申请。
-<<else>>
-入册费要在签章时一次交清，登记处不办分期。你手头不足就先筹钱，案卷可以暂存这里；余下两块也按各自入册费单独收。
+<<if _cash lt _selectedSite.premium>>
+入册费一次交清，不办分期。
 <</if>>
-<<else>>
-“先在附表上圈定一处地块，再签章；没有圈定，登记处不受理。”
 <</if>>
 
 <div>

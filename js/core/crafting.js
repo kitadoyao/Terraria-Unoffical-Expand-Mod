@@ -127,17 +127,11 @@ function trIsKegFree() {
 }
 window.trIsKegFree = trIsKegFree;
 
-function trIsCaskFree() {
-    const cask = trBrewCaskUi();
-    return cask.free > 0;
-}
-window.trIsCaskFree = trIsCaskFree;
-
 let trCraftRecipesRegistered = false;
 function trRegisterRecipes() {
     if (trCraftRecipesRegistered) return;
 
-// 箍桶：酒桶决定同时能开几批，陈酿桶决定每瓶出桶价。
+// 箍桶：酒桶决定同时能开几批。
 trAddRecipe("tr:keg", {
     cn_name: "酒桶",
     crafting_station: ["keg"],
@@ -151,20 +145,7 @@ trAddRecipe("tr:keg", {
     craft: () => trBrewMakeKeg(),
 });
 
-trAddRecipe("tr:cask", {
-    cn_name: "陈酿桶",
-    crafting_station: ["keg"],
-    icon: "red_wine",
-    detail: () => {
-        const cask = trBrewCaskUi();
-        return `现有 ${cask.owned}／${cask.max} 只<br>一只 ${cask.need} 段木料`;
-    },
-    ingredients: () => [trWoodRow(trBrewCaskUi().need)],
-    condition: () => trBrewCaskUi().can,
-    craft: () => trBrewMakeCask(),
-});
-
-// 酿酒与果酒：常备表 + 林地表，每条各出普通与陈酿两种制作。
+// 酿酒与果酒：常备表 + 林地表，每条各出一种制作。
 for (const recipe of [...setup.trBrewRecipes, ...setup.trBrewForestRecipes]) {
     const baseIngredients = () => {
         const quote = trBrewQuoteLive(recipe.id);
@@ -173,7 +154,7 @@ for (const recipe of [...setup.trBrewRecipes, ...setup.trBrewForestRecipes]) {
     const brewDetail = () => {
         const quote = trBrewQuoteLive(recipe.id);
         if (!quote) return "";
-        return `发酵 ${setup.trBrew.fermentDays} 天 · 每批 ${setup.trBrew.bottlesPerBatch} 瓶<br>零售 ${trPounds(quote.retail)}／吧台 ${trPounds(quote.pub)}／收购 ${trPounds(quote.buy)}`;
+        return `发酵 ${setup.trBrew.fermentDays} 天 · 每批 ${setup.trBrew.bottlesPerBatch} 瓶<br>零售 ${trPounds(quote.retail)}`;
     };
 
     trAddRecipe(recipe.id, {
@@ -184,23 +165,10 @@ for (const recipe of [...setup.trBrewRecipes, ...setup.trBrewForestRecipes]) {
         detail: brewDetail,
         ingredients: baseIngredients,
         condition: trIsKegFree,
-        craft: () => trBrewStart(recipe.id, false),
-    });
-
-    trAddRecipe(recipe.id + ":aged", {
-        cn_name: recipe.cn_name + "（陈酿）",
-        des: recipe.des,
-        icon: recipe.icon,
-        crafting_station: ["brew"],
-        detail: () => {
-            const cask = trBrewCaskUi();
-            return `${brewDetail()}<br>陈酿多放 ${cask.extraDays} 天，每瓶 +${cask.bonus}%`;
-        },
-        ingredients: baseIngredients,
-        condition: () => trIsKegFree() && trIsCaskFree(),
-        craft: () => trBrewStart(recipe.id, true),
+        craft: () => trBrewStart(recipe.id),
     });
 }
+
 
 // 腌菜与果酱：由 setup.trPickleSources 生成的配方，空罐与档位由 condition 判定。
 for (const recipe of trPickleRecipes()) {

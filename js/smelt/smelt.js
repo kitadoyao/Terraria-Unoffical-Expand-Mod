@@ -16,9 +16,6 @@ function trFindOreSource(oreId) {
 }
 window.trFindOreSource = trFindOreSource;
 
-// 冶炼经手的两个库存分类，与统一库存层的分类名一致。
-const trSmeltBuckets = ["ore", "ingot"];
-
 /**
  * 用途：取得冶炼相关的非库存状态，缺失字段按缺省值补齐。
  * 职责：仅负责熔炉台数的归一，不碰矿石与金属锭的数量。
@@ -92,22 +89,6 @@ function trSmeltIngots() {
     return ingotRows;
 }
 window.trSmeltIngots = trSmeltIngots;
-
-/**
- * 用途：读取玩家手上某一种矿石或金属锭的数量。
- * 职责：仅转发到统一库存层，不判断能否买卖。
- * 参数：bucket（string）分类名，取 "ore" 或 "ingot"；itemId（string）条目 id，可为空。
- * 返回：持有数；分类名不认识或条目不存在时返回 0。
- * 异常：不抛出。
- * 副作用：无。
- * 前提：无。
- * 风险：bucket 拼错时返回 0，表现为物品凭空没有。
- */
-function trSmeltCount(bucket, itemId) {
-    if (!trSmeltBuckets.includes(bucket)) return 0;
-    return trStockGet(bucket, itemId);
-}
-window.trSmeltCount = trSmeltCount;
 
 /**
  * 用途：在冶炼厂买一台熔炉，装到阁楼里。

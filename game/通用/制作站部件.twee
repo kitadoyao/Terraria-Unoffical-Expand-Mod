@@ -3,32 +3,31 @@
 /% 全项目唯一的制作站货格，对齐依赖 mod 的 crafting widget。
    配方在 js/core/crafting.js 的 setup.trRecipe 里声明；本段只按工位取可做配方、
    显示图标与用料提示，按一次“制作”执行动作并就地重绘。
-   参数：_args[0] 工位名，_args[1] 重绘边界的选择器。 %/
+   参数：_args[0] 工位名，_args[1] 重绘边界的选择器。
+   内部变量统一带 _trCraft 前缀，避开整段共享的 _ 临时变量空间。 %/
 
 <<widget "trCraftingStation">>
-<<set _station to _args[0]>>
-<<set _sel to _args[1]>>
-<<set _rows to trCraftRecipeRows(_station)>>
-<<set _any to false>>
+<<set _trCraftStation to _args[0]>>
+<<set _trCraftSel to _args[1]>>
+<<set _trCraftRows to trCraftRecipeRows(_trCraftStation)>>
 <span class="no-numberify">
 <div class="terraInventory">
-	<<for _r range _rows>>
-		<<capture _r>>
-			<<set _any to true>>
+	<<for _trCraftRow range _trCraftRows>>
+		<<capture _trCraftRow _trCraftStation _trCraftSel>>
 			<div class="terraItem">
-				<div class="terraIcon" @tooltip="`<b>${_r.cn_name}</b><br><br>${_r.des}<br><br>${_r.detail}`"><<print _r.iconHtml>></div>
+				<div class="terraIcon" @tooltip="`<b>${_trCraftRow.cn_name}</b><br><br>${_trCraftRow.des}<br><br>${_trCraftRow.detail}`"><<print _trCraftRow.iconHtml>></div>
 				<div class="terraDivider"></div>
-				<mouse class="tooltip-image" style="border-bottom: dotted 1px">配方<span><<print _r.ingHtml>></span></mouse>
+				<mouse class="tooltip-image" style="border-bottom: dotted 1px">配方<span><<print _trCraftRow.ingHtml>></span></mouse>
 				<div class="terraDivider"></div>
 				<div class="terraLinks">
-					<<link "制作">><<run _r.craft()>><<stress 2>><<gstress>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace _sel>><<trCraftingStation _station _sel>><</replace>><</link>>
+					<<link "制作">><<run _trCraftRow.craft()>><<stress 2>><<gstress>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace _trCraftSel>><<trCraftingStation _trCraftStation _trCraftSel>><</replace>><</link>>
 				</div>
 			</div>
 		<</capture>>
 	<</for>>
 </div>
 </span>
-<<if !_any>><i>眼下没有能做的：材料不齐，或者工位已经占满。</i><br><</if>>
+<<if _trCraftRows.length is 0>><i>眼下没有能做的：材料不齐，或者工位已经占满。</i><br><</if>>
 <</widget>>
 
 :: 铁砧工位 [widget]

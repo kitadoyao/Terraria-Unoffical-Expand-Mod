@@ -15,6 +15,7 @@ setup.trNpcGender = {
     Tavernkeep: "酒吧老板",
     Lumberjack: "伐木工",
     Jeweler: "珠宝商",
+    Architect: "建筑师",
 };
 
 
@@ -84,4 +85,3 @@ maplebirch.define("mod.tavernkeep", {
         }
     },
 });
-

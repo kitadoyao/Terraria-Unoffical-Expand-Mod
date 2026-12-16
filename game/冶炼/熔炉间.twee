@@ -6,7 +6,7 @@
 <<widget "trSmeltMeltStation">>
 <<run trSmeltEnsure()>>
 <<set _smelt to trSmeltEnsure()>>
-<<set _coal to trSmeltCount("ore", "coal")>>
+<<set _coal to trStockGet("ore", "coal")>>
 
 <div>
 你手上有煤 <<print _coal>> 块　·　矿石按块投，一锭三块，银金四块，另烧一块煤；木材十段能烧一块煤，树种不限。

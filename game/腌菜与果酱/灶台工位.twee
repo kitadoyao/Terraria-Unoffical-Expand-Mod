@@ -1,4 +1,4 @@
-:: 灶台工位 [widget]
+:: 炉灶工位 [widget]
 
 /% 腌菜页面的全部内容。制作走统一 <<trCraftingStation>>，摆摊与代卖不跳页，
    由 <<replace #trCraftUI>> 就地重绘：动作结果由页面上的 #trCraftInfo 显示，
@@ -16,16 +16,12 @@
 成品 <<print _pickleUi.stock.length>> 种共 <<print _pickleBottleCount>> 件　·　在炉 <<print _pickleUi.ready.length>> 批　·　累计出手 <<print _pickleUi.sold>> 件
 </div>
 
-<<if _pickleUi.jars lt 1>>
-<div>你一只空罐都没有了。罐子是一次性的，装一瓶用一只，卖出去就跟着走；去商业街的超市添些，<<printmoney _pickleUi.jarPrice>> 一只。</div>
-<</if>>
-
-<span class="gold">现在能做</span>　<span class="grey">把鼠标搁在“配方”上看用料，点“制作”做一瓶。</span><br>
+<span class="gold">现在能做</span><br>
 <<trCraftingStation "pickle" "#trCraftUI">>
 
 <<if _pickleUi.ready.length gt 0>>
 <div>
-<span class="gold">在炉</span>　<span class="grey">封好的罐子和烘着的蘑菇都在这儿，到日子自己进箱子。</span><br>
+<span class="gold">在炉</span><br>
 	<<for _pickleBatch range _pickleUi.ready>>
 		<<capture _pickleBatch>>
 		<<print _pickleBatch.cn_name>> <<print _pickleBatch.count>> <<print _pickleBatch.unit>>，还需 <<print _pickleBatch.left>> 天<br>
@@ -36,20 +32,20 @@
 
 <<if _pickleUi.stock.length gt 0>>
 <div>
-<span class="gold">箱子里</span>　<span class="grey">做好的都在这儿，出手时装罐的瓶子跟着一起走。</span><br>
+<span class="gold">箱子里</span><br>
 	<<for _pickleStockRow range _pickleUi.stock>>
 		<<capture _pickleStockRow>>
 		<<print _pickleStockRow.cn_name>> <<print _pickleStockRow.count>> <<print _pickleStockRow.unit>>　<span class="grey">单价 <<printmoney _pickleStockRow.price>></span><br>
 		<</capture>>
 	<</for>>
-<<link "摆出去卖">><<run trPickleSell()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>>　<span class="grey">今天还能卖 <<print _pickleUi.stall.left>> 件（客人总共买得动 <<print _pickleUi.stall.demand>> 件），先出单价高的</span><br>
-<<link "都交给罗宾">><<run trPickleConsign()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>>　<span class="grey">按定价 <<print _pickleUi.consignRate>>% 结，一天出手 <<print _pickleUi.consignPerDay>> 件</span>
+<<link "摆出去卖">><<run trPickleSell()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>><br>
+<<link "都交给罗宾">><<run trPickleConsign()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>>
 </div>
 <</if>>
 
 <<if _pickleUi.consign.length gt 0>>
 <div>
-<span class="gold">罗宾带走的</span>　<span class="grey">一天卖一点，卖完把钱当场给你，装罐的瓶子不再回来。</span><br>
+<span class="gold">罗宾带走的</span><br>
 	<<for _pickleConsignRow range _pickleUi.consign>>
 		<<capture _pickleConsignRow>>
 		<<print _pickleConsignRow.cn_name>> <<print _pickleConsignRow.count>> <<print _pickleConsignRow.unit>><br>

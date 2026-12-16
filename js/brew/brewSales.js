@@ -1,139 +1,57 @@
-// 两条零售渠道：采购部按当天额度收货并记 pending；酒吧不占额度、当场付现。
-// 单瓶、整种与全部卖出共用一套库存扣减与记账逻辑，差异只在渠道配置。
+// 吧台按当天零售价现钱收酒，不折价、不限量。单瓶、整种与全部卖出共用一套扣库与记账逻辑。
 
 
-const trBrewSaleChannels = {
-    council: {
-        priceKey: "buy",
-        quota: true,
-        trCredit: "pending",
-        codes: {
-            noRecipe: "sale.none",
-            none: "sale.none",
-            noneStock: "sale.noneStock",
-            limit: "sale.limit",
-            done: "sale.done",
-            allDone: "sale.allDone",
-        },
-    },
-    pub: {
-        priceKey: "pub",
-        quota: false,
-        trCredit: "money",
-        codes: {
-            noRecipe: "pub.noRecipe",
-            none: "pub.none",
-            noneStock: "pub.noneStock",
-            done: "pub.done",
-            allDone: "pub.allDone",
-        },
-    },
-};
-
-function trQuotaOf(config, brew) {
-    if (!config.quota) return Infinity;
-    const market = trBrewMarket();
-    return Math.max(0, Math.floor(market.cap - brew.soldToday));
-}
-window.trQuotaOf = trQuotaOf;
-
-function trCredit(config, brew, income) {
-    if (config.trCredit === "pending") brew.pending += income;
-    else trMoneyAdd(income);
-}
-window.trCredit = trCredit;
-
-function trSellBrew(channel, recipeId, requestedBottles) {
-    const config = trBrewSaleChannels[channel];
+/**
+ * 用途：按配方或全库卖出成品酒，当场结账。
+ * 职责：仅负责扣库、计数与入账，不负责界面与提示文案。
+ * 参数：recipeId（string）配方 id，缺省表示卖出全部有货的酒；requestedBottles（number）请求的瓶数。
+ * 返回：结果对象；配方不存在或手上没货时返回对应结果码且不改存档。
+ * 异常：不抛出。
+ * 副作用：写统一库存层 brew 分类、brew.sold 与 V.money。
+ * 前提：trBrewEnsure 与 trBrewQuoteLive 可用。
+ * 风险：请求瓶数非法时按 0 处理。
+ */
+function trSellBrew(recipeId, requestedBottles) {
     const brew = trBrewEnsure();
 
     if (recipeId !== undefined) {
         const quote = trBrewQuoteLive(recipeId);
-        if (!quote) return trSetActionResult(config.codes.noRecipe);
-
-        const quota = trQuotaOf(config, brew);
-        const quotaLeft = config.quota ? quota : Infinity;
-        if (config.quota && quotaLeft <= 0) return trSetActionResult(config.codes.limit);
+        if (!quote) return trSetActionResult("pub.noRecipe");
 
         const owned = trStockGet("brew", recipeId);
-        const wanted = trStockWant(requestedBottles, owned);
-        const sold = Math.max(0, Math.min(wanted, owned, quotaLeft));
-        if (sold <= 0) return trSetActionResult(config.codes.none);
+        const sold = Math.max(0, Math.min(trStockWant(requestedBottles, owned), owned));
+        if (sold <= 0) return trSetActionResult("pub.none");
 
+        const income = sold * quote.retail;
         trStockSet("brew", recipeId, owned - sold);
         brew.sold += sold;
-        if (config.quota) brew.soldToday += sold;
+        trMoneyAdd(income);
 
-        const price = quote[config.priceKey];
-        const income = sold * price;
-        trCredit(config, brew, income);
-
-        const result = {
+        return trSetActionResult("pub.done", {
             cn_name: quote.cn_name,
             count: sold,
-            unit: price,
+            unit: quote.retail,
             amount: income,
-        };
-        if (config.quota) {
-            result.left = quotaLeft - sold;
-            result.partial = sold >= owned || sold === quotaLeft;
-        }
-        return trSetActionResult(config.codes.done, result);
+        });
     }
 
     const stockRows = trBrewUiStock();
-    if (stockRows.length === 0) return trSetActionResult(config.codes.noneStock);
-
-    let quotaLeft = trQuotaOf(config, brew);
-    if (config.quota && quotaLeft <= 0) return trSetActionResult(config.codes.limit);
+    if (stockRows.length === 0) return trSetActionResult("pub.noneStock");
 
     let totalBottles = 0;
     let totalIncome = 0;
-    let kindsSold = 0;
-
     for (const stockRow of stockRows) {
-        if (quotaLeft <= 0) break;
-        const sold = Math.min(stockRow.count, quotaLeft);
-        if (sold <= 0) continue;
-
-        trStockSet("brew", stockRow.id, trStockGet("brew", stockRow.id) - sold);
-        totalBottles += sold;
-        totalIncome += sold * stockRow[config.priceKey];
-        kindsSold += 1;
-        if (config.quota) quotaLeft -= sold;
+        trStockSet("brew", stockRow.id, 0);
+        totalBottles += stockRow.count;
+        totalIncome += stockRow.count * stockRow.retail;
     }
 
     brew.sold += totalBottles;
-    if (config.quota) brew.soldToday += totalBottles;
-    trCredit(config, brew, totalIncome);
-
-    const result = {
-        kinds: kindsSold,
+    trMoneyAdd(totalIncome);
+    return trSetActionResult("pub.allDone", {
+        kinds: stockRows.length,
         count: totalBottles,
         amount: totalIncome,
-    };
-    if (config.quota) {
-        result.left = quotaLeft;
-        result.leftover = trStockIds("brew").length > 0;
-    }
-    return trSetActionResult(config.codes.allDone, result);
+    });
 }
 window.trSellBrew = trSellBrew;
-
-function trBrewSell(recipeId, requestedBottles) {
-    return trSellBrew("council", recipeId, requestedBottles);
-}
-window.trBrewSell = trBrewSell;
-function trBrewSellAll() {
-    return trSellBrew("council");
-}
-window.trBrewSellAll = trBrewSellAll;
-function trBrewSellPub(recipeId, requestedBottles) {
-    return trSellBrew("pub", recipeId, requestedBottles);
-}
-window.trBrewSellPub = trBrewSellPub;
-function trBrewSellPubAll() {
-    return trSellBrew("pub");
-}
-window.trBrewSellPubAll = trBrewSellPubAll;
-

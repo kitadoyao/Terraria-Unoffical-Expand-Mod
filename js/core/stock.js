@@ -99,6 +99,7 @@ const trStockCatalog = [
     { cat: "axe", ids: () => trSafeIds(() => trListIds(setup.trForestAxes)) },
     { cat: "beach", ids: () => trSafeIds(() => trListIds(setup.trBeachGoods.LIST)) },
     { cat: "bag", ids: () => trSafeIds(() => trListIds(setup.trBeachGoods.LIST)) },
+    { cat: "stone", ids: () => ["stone"] },
 ];
 
 /**

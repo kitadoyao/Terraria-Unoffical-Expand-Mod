@@ -15,9 +15,10 @@
  *   cat / itemId 统一库存层的分类与条目 id。
  *   gate(entry)  买入门槛，不满足时返回 gateCode。
  *   per(entry)   卖出时一组几件，缺省为 1。
+ *   afterBuy()   买入到账后的可选副作用钩子，缺省无。
  *   owned / add  可选的库存读写适配器；缺省按 cat 与 itemId 走统一库存层。
  *   desBuy/desSell 货架说明文本或生成函数。
- *   codes        各步结果码；buyAsk / sellAsk 分开，缺省时都用 ask。
+ *   codes        各步结果码；buy 请求数量为 0 时用 ask，sell 请求数量小于 1 时一律视为无效交易。
  */
 setup.trTrades = {
     smeltOre: {
@@ -30,6 +31,7 @@ setup.trTrades = {
         cat: "ore",
         itemId: entry => entry.id,
         codes: { poor: "smelt.poor", ask: "smelt.ask", bought: "smelt.bought", noStock: "smelt.noStock", sold: "smelt.sold" },
+        afterBuy: () => trMinePlanMarkMaterialBought(),
         desBuy: "按块卖，整块取走，熔成锭还是留着都由你。",
         desSell: "按矿上的牌价收，不问来路。",
     },
@@ -43,6 +45,7 @@ setup.trTrades = {
         cat: "ingot",
         itemId: entry => entry.id,
         codes: { poor: "smelt.poor", ask: "smelt.ask", bought: "smelt.bought", noStock: "smelt.noStock", sold: "smelt.sold" },
+        afterBuy: () => trMinePlanMarkMaterialBought(),
         desBuy: "浇好的金属锭，按锭卖。",
         desSell: "按市价收，银锭金锭一样收。",
     },
@@ -53,7 +56,8 @@ setup.trTrades = {
         sellPrice: entry => Math.round(entry.price * setup.trJewel.rate),
         cat: "gem",
         itemId: entry => entry.id,
-        codes: { poor: "jewel.poor", buyAsk: "jewel.ask", sellAsk: "jewel.noStock", bought: "jewel.bought", noStock: "jewel.noStock", sold: "jewel.sold" },
+        codes: { poor: "jewel.poor", ask: "jewel.ask", bought: "jewel.bought", noStock: "jewel.noStock", sold: "jewel.sold" },
+        afterBuy: () => trMinePlanMarkMaterialBought(),
     },
     pane: {
         fixed: () => ({
@@ -155,16 +159,14 @@ function trTrade(tradeId, mode, itemId, requested) {
         if (affordableCount < 1) return trSetActionResult(codes.poor, { cn_name: goodsName, need: unitPrice, cash: cash });
 
         const buyCount = Math.min(affordableCount, trStockWant(requested, affordableCount));
-        if (buyCount <= 0) return trSetActionResult(codes.buyAsk || codes.ask);
+        if (buyCount <= 0) return trSetActionResult(codes.ask);
 
         const totalCost = unitPrice * buyCount;
         trMoneySpend(totalCost);
         const ownedAmount = spec.add
             ? spec.add(entry, buyCount)
             : trStockAdd(category, stockId, buyCount);
-        if ((tradeId === "smeltOre" || tradeId === "smeltIngot" || tradeId === "gem") && typeof trMinePlanMarkMaterialBought === "function") {
-            trMinePlanMarkMaterialBought();
-        }
+        if (spec.afterBuy && typeof spec.afterBuy === "function") spec.afterBuy(entry, buyCount);
 
         return trSetActionResult(codes.bought, {
             cn_name: goodsName,
@@ -183,7 +185,7 @@ function trTrade(tradeId, mode, itemId, requested) {
     if (maxSales < 1) return trSetActionResult(codes.noStock, { cn_name: goodsName });
 
     const saleCount = Math.min(maxSales, trStockWant(requested, maxSales));
-    if (saleCount <= 0) return trSetActionResult(codes.sellAsk || codes.ask);
+    if (saleCount <= 0) return trSetActionResult("trade.invalid");
 
     const sellPrice = spec.sellPrice(entry);
     if (!Number.isFinite(sellPrice) || sellPrice <= 0) return trSetActionResult("trade.invalid");

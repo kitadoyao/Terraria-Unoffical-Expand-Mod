@@ -102,7 +102,7 @@ setup.trBrewRecipes = [
     {
         id: "rice_ale",
         name: "rice_ale",
-        cn_name: "米酒",
+        cn_name: "米艾尔",
         ings: { rice: 12 },
         icon: "white_wine",
         des: "请适度饮酒"

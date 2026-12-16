@@ -85,13 +85,13 @@
 	<<set _bagRows to trBagPickle("pickle")>>
 	<<trBagGrid _bagRows "还没有存腌菜。">>
 	<<set _bagJobs to trBagPicklePending("pickle")>>
-	<<trBagPending _bagJobs "在坛">>
+<<trBagPending _bagJobs "待取">>
 	<br>
 	<span class="gold bold">果酱</span><br>
 	<<set _bagRows to trBagPickle("jam")>>
 	<<trBagGrid _bagRows "还没有存果酱。">>
 	<<set _bagJobs to trBagPicklePending("jam")>>
-	<<trBagPending _bagJobs "在坛">>
+<<trBagPending _bagJobs "待取">>
 	<br>
 	<span class="gold bold">蘑菇干</span><br>
 	<<set _bagRows to trBagPickle("dried")>>
@@ -120,6 +120,10 @@
 	<span class="gold bold">矿石与金属锭</span><br>
 	<<set _bagRows to trBagOre()>>
 	<<trBagGrid _bagRows "身上没有矿石，也没有金属锭。">>
+	<br>
+	<span class="gold bold">建筑材料</span><br>
+	<<set _bagRows to trBagStone()>>
+	<<trBagGrid _bagRows "身上没有石头。">>
 	<br>
 	<span class="gold bold">玻璃</span><br>
 	<<set _bagRows to trBagGlass()>>

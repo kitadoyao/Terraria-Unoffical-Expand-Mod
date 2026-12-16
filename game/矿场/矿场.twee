@@ -7,18 +7,18 @@
 <</if>>
 
 你推开倒钩街砖墙后那道铁门，锁梁提在一边。门后斜坡往下，两侧砖墙留着一道道水痕，走到一半能闻到铁锈和柴油味。<br><br>
-你走到坡底，铲车压过碎石来回碾；矿工两人抬一只筐从身边过去，没人看你。远处铁皮房冒着白气，隧道口黑得看不见底。<br><br>
-你路过场地中央那块木牌，上面写着“贝利矿业”，字是新刷的。<br><br>
+你走到坡底，铲车压过碎石来回碾；矿工两人抬一只筐从身边过去，有人抬眼看你，目光在你身上停了一会儿才移开。远处铁皮房冒着白气，隧道口黑得看不见底。<br><br>
+你路过场地中央那块标牌，上面写着“贝利矿业”，字是新刷的。<br><br>
 你走到铁皮房后，水泵一直响着；热水顺着排水沟流，沟边石头被烫得发白。坡道两侧不再渗水。<br><br>
 你沿着铁轨走，枕木已经换新。一辆矿车正从隧道口推出来，铲车不冒黑烟。<br><br>
-你从几个生面孔旁边走过，有人蹲在碎石旁啃面包，安全帽搁在膝盖上。<br><br>
+你从几个生面孔旁边走过，有人蹲在碎石旁啃面包，安全帽搁在膝盖上；其中一个把安全帽往上推了推，视线跟着你走。<br><br>
 <<set _w to trMineWasteLoad()>>
 <<set _cap to setup.trMineWaste.CAP>>
 <<set _low to Math.floor(_cap * 0.75)>>
 <<if _w lt 1>>
 你走到场地边上，那里刚推过一趟，新土上压着履带印。<br><br>
 <<elseif _w lt _low>>
-你往东边看，弃土场堆着一条缓坡，铲车一趟一趟往上推；看样子还够倒上一阵子。<br><br>
+你往东边看，弃土场堆着一条缓坡，铲车一趟一趟往上推；坡顶还空着一截。<br><br>
 <<elseif _w lt _cap>>
 你走过弃土场。铲车正把土推到坡顶又滑下来，来回几次后，司机熄了火抽烟。<br><br>
 <<else>>
@@ -34,9 +34,9 @@
 	<<tiredness 3>><<ltiredness>>
 	<<pass 30>>
 <</link>><br>
-<span class="grey">弃土场现在堆着 <<if _w lt 1>>空着<<elseif $maths gte 500>><<print trMineWasteCubic()>> 方<<elseif _w lte 200>>零星几堆<<elseif _w lte 450>>一堆<<elseif _w lte 800>>很大一堆<<else>>一堆，堆到看不见对面<</if>>。清一趟要半个小时。</span><br><br>
+<span class="grey">弃土场现在堆着 <<if _w lt 1>>空着<<elseif $maths gte 500>><<print trMineWasteCubic()>> 方<<elseif _w lte 200>>零星几堆<<elseif _w lte 450>>一堆<<elseif _w lte 800>>很大一堆<<else>>一堆，堆到看不见对面<</if>>。</span><br><br>
 <<elseif _w gte 1>>
-<span class="grey">今天已经清过一趟了，铲车停在坡上，司机不知道去了哪里。</span><br><br>
+<span class="grey">今天已经清过一趟了，铲车停在坡上，司机不见了。</span><br><br>
 <<else>>
 <span class="grey">你踩在碎石子地上，鞋底被硌得发麻。</span><br><br>
 <</if>>

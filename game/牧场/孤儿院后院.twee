@@ -1,0 +1,112 @@
+:: 孤儿院后院
+/% 孤儿院的功能性建筑区。产物每天累积，访问时补算；施工按日结算。 %/
+<<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><<effects>>
+<<run trRanchEnsure()>><<run trRanchSettle()>>
+<<trRanchCompletedNotice>>
+
+后院比前厅安静得多。院里空着一片地，建筑师用石灰画过几道白线；鸡舍、畜棚和它们的扩建位置都留出来了。<br><br>
+<<set _offers to trRanchBuildingOffers()>>
+<<for _offer range _offers>>
+<<capture _offer>>
+<div>
+<span class="gold"><<print _offer.cn_name>></span>：
+<<if _offer.level gt 0>><<print _offer.currentName>>，容量 <<print _offer.capacity>> 只。<<else>>还没有建。<</if>>
+<<if _offer.pending>>　<span class="grey"><<print _offer.pending.name>>施工中，还有 <<print _offer.pending.daysLeft>> 天。</span><</if>>
+</div>
+<</capture>>
+<</for>>
+<br>
+<<if $tr_ranch.buildings.coop.level gte 1>>
+<<link [[进鸡舍|鸡舍]]>><<pass 1>><</link>><br>
+<<else>>
+<span class="grey">还没有鸡舍。</span><br>
+<</if>>
+<<if $tr_ranch.buildings.barn.level gte 1>>
+<<link [[进畜棚|畜棚]]>><<pass 1>><</link>><br>
+<<else>>
+<span class="grey">还没有畜棚。</span><br>
+<</if>>
+<<link [[查看产物|牧场产物]]>><<pass 1>><</link>><br>
+<<link [[回孤儿院大厅|Orphanage]]>><<pass 1>><</link>><br>
+
+:: 鸡舍
+<<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><<effects>>
+<<run trRanchEnsure()>><<run trRanchSettle()>>
+<<if $tr_ranch.buildings.coop.level gte 1>>
+鸡舍里铺着干草，食槽边沾着谷壳。现在共有 <<print trRanchCountKind("poultry")>> 只家禽，栏位上限 <<print trRanchCapacity("poultry")>> 只。<br><br>
+<<set _rows to trRanchAnimalRows("poultry")>>
+<<for _row range _rows>>
+<<capture _row>>
+<div>
+<span class="gold"><<print _row.cn_name>></span>：成熟 <<print _row.mature>> 只，幼年 <<print _row.young>> 只。
+</div>
+<</capture>>
+<</for>>
+<<else>>
+这里还没有鸡舍，只有一圈被石灰划出来的空地。<br><br>
+<</if>>
+<<link [[回后院|孤儿院后院]]>><<pass 1>><</link>><br>
+
+:: 畜棚
+<<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><<effects>>
+<<run trRanchEnsure()>><<run trRanchSettle()>>
+<<if $tr_ranch.buildings.barn.level gte 1>>
+畜棚里有干草、木栏和一股温热的动物气味。现在共有 <<print trRanchCountKind("livestock")>> 只家畜，栏位上限 <<print trRanchCapacity("livestock")>> 只。<br><br>
+<<set _rows to trRanchAnimalRows("livestock")>>
+<<for _row range _rows>>
+<<capture _row>>
+<div>
+<span class="gold"><<print _row.cn_name>></span>：成熟 <<print _row.mature>> 只，幼年 <<print _row.young>> 只。
+</div>
+<</capture>>
+<</for>>
+<<if trNum($hallucinations, 0) gte 1>>
+<br><span class="grey">你盯着畜棚深处看了一会儿。那些奶牛有时像是男孩，有时像是女孩；你很快又觉得这没什么大不了。</span><br>
+<</if>>
+<<if $tr_ranch.milkingMachine>>
+<br><<link [[使用挤奶机|挤奶机]]>><<pass 1>><</link>><br>
+<<else>>
+<br><span class="grey">畜棚里还没有挤奶机。</span><br>
+<</if>>
+<<else>>
+这里还没有畜棚，只有被石灰划出来的空地和几根木桩。<br><br>
+<</if>>
+<<link [[回后院|孤儿院后院]]>><<pass 1>><</link>><br>
+
+:: 牧场产物
+/% 产物先存进牧场，再在这里逐类收进原版物品。收取瓶装精液与瓶装母乳会额外增加异种癖与恶魔转化点数。 %/
+<<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><<effects>>
+<<run trRanchEnsure()>><<run trRanchSettle()>>
+<<trFlash>>
+
+后院墙角的架子上按类摆着产物。<br><br>
+
+<span class="gold">鸡蛋</span>：<<print trRanchProductCount("chicken_egg")>> 个
+<<if trRanchProductCount("chicken_egg") gt 0>>
+　<<link "收取">><<run trRanchHarvest("chicken_egg")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">鸟蛋</span>：<<print trRanchProductCount("bird_egg")>> 个
+<<if trRanchProductCount("bird_egg") gt 0>>
+　<<link "收取">><<run trRanchHarvest("bird_egg")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">羽毛</span>：待收 <<print trRanchProductCount("feathers")>> 根，已入库 <<print trRanchFeathersCount()>> 根
+<<if trRanchProductCount("feathers") gt 0>>
+　<<link "收取">><<run trRanchHarvest("feathers")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">瓶装牛奶</span>：<<print trRanchProductCount("bottle_of_milk")>> 瓶
+<<if trRanchProductCount("bottle_of_milk") gt 0>>
+　<<link "收取">><<run trRanchHarvest("bottle_of_milk")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">瓶装精液</span>：<<print trRanchProductCount("bottle_of_semen")>> 瓶
+<<if trRanchProductCount("bottle_of_semen") gt 0>>
+　<<link "收取">><<run trRanchHarvest("bottle_of_semen")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">瓶装母乳</span>：<<print trRanchProductCount("bottle_of_breast_milk")>> 瓶
+<<if trRanchProductCount("bottle_of_breast_milk") gt 0>>
+　<<link "收取">><<run trRanchHarvest("bottle_of_breast_milk")>><<goto "牧场产物">><</link>>
+<</if>><br>
+<span class="gold">松露</span>：<<print trRanchProductCount("truffle")>> 颗
+<<if trRanchProductCount("truffle") gt 0>>
+　<<link "收取">><<run trRanchHarvest("truffle")>><<goto "牧场产物">><</link>>
+<</if>><br><br>
+<<link [[回后院|孤儿院后院]]>><<pass 1>><</link>><br>

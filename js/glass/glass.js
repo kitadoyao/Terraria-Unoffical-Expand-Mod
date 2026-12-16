@@ -6,21 +6,6 @@
 // 原色玻璃在库存层里只有这一件，id 固定。
 const trGlassPaneId = "pane";
 
-/**
- * 用途：读取手上的玻璃块数。
- * 职责：仅转发到统一库存层，不判断能否使用。
- * 参数：无。
- * 返回：玻璃块数。
- * 异常：不抛出。
- * 副作用：无。
- * 前提：无。
- * 风险：无。
- */
-function trGlassCount() {
-    return trStockGet("pane", trGlassPaneId);
-}
-window.trGlassCount = trGlassCount;
-
 // 一批所缺的料：玻璃一项，配方里的宝石各一项。
 function trStainMissing(entry) {
     const missingRows = [];

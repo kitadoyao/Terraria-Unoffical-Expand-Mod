@@ -16,35 +16,6 @@ function trResolveMarket(market) {
 }
 window.trResolveMarket = trResolveMarket;
 
-/**
- * 用途：生成本页行情区块的数据。
- * 职责：仅把行情与今日已售额度整理成字段，不负责加成明细的取舍。
- * 参数：market（object）行情对象，可为空。
- * 返回：含两个系数、两个百分比加成、额度、今日已售与剩余额度的对象。
- * 异常：不抛出。
- * 副作用：无。
- * 前提：无。
- * 风险：只汇总总量，负加成不在此处体现。
- */
-function trBrewUiMarket(market) {
-    const brew = trBrewEnsure();
-    const marketQuote = trResolveMarket(market);
-
-    const quotaRoom = marketQuote.cap - brew.soldToday;
-    const remainingQuota = Math.max(0, quotaRoom);
-
-    return {
-        retailFactor: marketQuote.retailFactor,
-        buyFactor: marketQuote.buyFactor,
-        retailBonus: marketQuote.retailBonus,
-        buyBonus: marketQuote.buyBonus,
-        cap: marketQuote.cap,
-        soldToday: brew.soldToday,
-        remain: remainingQuota,
-    };
-}
-window.trBrewUiMarket = trBrewUiMarket;
-
 ;
 
 /**
@@ -83,7 +54,7 @@ window.trBrewUiQueue = trBrewUiQueue;
  * 用途：生成成品库存的行数据。
  * 职责：仅列出有货的酒并给出三个价格与小计，不负责结算。
  * 参数：market（object）行情对象，可为空。
- * 返回：行对象数组 { id, cn_name, count, buy, pub, retail, subtotal, pubSubtotal }，按收购价降序。
+ * 返回：行对象数组 { id, cn_name, count, retail, subtotal }，按零售价降序。
  * 异常：不抛出。
  * 副作用：无。
  * 前提：无。
@@ -101,25 +72,17 @@ function trBrewUiStock(market) {
 
         const recipeQuote = trBrewQuoteLive(recipeId, marketQuote);
 
-        let retailPrice = recipeQuote.retail;
-        if (!retailPrice) retailPrice = recipeQuote.buy;
-
-        const buySubtotal = recipeQuote.buy * storedBottles;
-        const pubSubtotal = recipeQuote.pub * storedBottles;
-
+        const retailPrice = recipeQuote.retail;
         stockRows.push({
             id: recipeId,
             cn_name: recipeQuote.cn_name,
             count: storedBottles,
-            buy: recipeQuote.buy,
-            pub: recipeQuote.pub,
             retail: retailPrice,
-            subtotal: buySubtotal,
-            pubSubtotal,
+            subtotal: retailPrice * storedBottles,
         });
     }
 
-    stockRows.sort((leftRow, rightRow) => rightRow.buy - leftRow.buy);
+    stockRows.sort((leftRow, rightRow) => rightRow.retail - leftRow.retail);
     return stockRows;
 }
 window.trBrewUiStock = trBrewUiStock;
@@ -165,7 +128,7 @@ window.trBrewUiKegs = trBrewUiKegs;
  * 用途：生成作坊总览区块的数据。
  * 职责：仅汇总销量、库存与资产数字，不负责行情计算。
  * 参数：market（object）行情对象，可为空。
- * 返回：含已售、目标、待结、上批结算、瓶数、品种数、队列、桶数、桶位、持币与单批瓶数的对象。
+ * 返回：含已售、目标、上批装瓶、瓶数、品种数、队列、桶数、持币与单批瓶数的对象。
  * 异常：不抛出。
  * 副作用：无。
  * 前提：无。
@@ -186,56 +149,14 @@ function trBrewUiOverview(market) {
         sold: brew.sold,
         target: salesTarget,
         remain: clampedTarget,
-        pending: brew.pending,
-        lastPayout: brew.lastPayout,
         bottles: bottleTotal,
         kinds: stockRows.length,
         queue: brew.queue.length,
         kegs: trBrewKegCount(),
-        casks: brew.caskCount,
         money: trMoney(),
         perBatch: setup.trBrew.bottlesPerBatch,
     };
 }
 window.trBrewUiOverview = trBrewUiOverview;
 
-/**
- * 用途：生成陈酿桶区块的数据。
- * 职责：仅汇总桶数、占用、木料与加成，不负责制作动作。
- * 参数：无。
- * 返回：含木料需求与存量、加成百分比、额外天数、已购与上限、空闲、可做与已满的对象。
- * 异常：不抛出。
- * 副作用：无。
- * 前提：setup.trBrewCask 与 setup.trBrewCaskMax 已定义。
- * 风险：freeWood 表示“有空闲桶”，与木料是否足够无关，两个条件分别返回。
- */
-function trBrewCaskUi() {
-    const brew = trBrewEnsure();
-    const caskConfig = setup.trBrewCask;
-    const maxCaskCount = setup.trBrewCaskMax;
-    const availableWood = trBrewWoodTotal();
-    const busyCaskCount = brew.fineBusy;
-
-    const bonusOffset = caskConfig.bonus - 1;
-    const bonusPercent = Math.round(bonusOffset * 100);
-
-    const freeCaskSlots = brew.caskCount - busyCaskCount;
-    const freeCaskCount = Math.max(0, freeCaskSlots);
-    const hasFreeCask = freeCaskSlots > 0;
-    const hasWoodForCask = availableWood >= caskConfig.need;
-
-    return {
-        need: caskConfig.need,
-        have: availableWood,
-        bonus: bonusPercent,
-        extraDays: caskConfig.extraDays,
-        owned: brew.caskCount,
-        max: maxCaskCount,
-        free: freeCaskCount,
-        freeWood: hasFreeCask,
-        can: brew.caskCount < maxCaskCount && hasWoodForCask,
-        full: brew.caskCount >= maxCaskCount,
-    };
-}
-window.trBrewCaskUi = trBrewCaskUi;
 

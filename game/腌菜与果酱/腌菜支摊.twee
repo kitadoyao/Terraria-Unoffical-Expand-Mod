@@ -11,8 +11,8 @@
 <<set _have to _pickleUi.stock.reduce((sum, x) => sum + x.count, 0)>>
 <div>
 <<trFlash "pickle.">>
-<span class="gold">箱子里 <<print _have>> 件，<<print _pickleUi.stock.length>> 种</span>　<span class="grey">今天还能卖 <<print _pickleUi.stall.left>> 件（客人总共买得动 <<print _pickleUi.stall.demand>> 件）</span><br>
-<<link "摆出去卖">><<run trPickleSell()>><<stress 2>><<gstress>><<goto passage()>><</link>>　<span class="grey">卖到当天客流为止，卖不完留在箱子里；先出单价高的</span>
+<span class="gold">箱子里 <<print _have>> 件，<<print _pickleUi.stock.length>> 种</span><br>
+<<link "摆出去卖">><<run trPickleSell()>><<stress 2>><<gstress>><<goto passage()>><</link>>
 </div>
 <</widget>>
 
@@ -21,7 +21,7 @@
 <<run trPickleEnsure()>>
 <<set _pickleUi to trPickleUi()>>
 <div>
-<span class="gold">空罐 <<printmoney _pickleUi.jarPrice>> 一只</span>　<span class="grey">装腌菜和果酱用，一罐一瓶，卖出去就跟着走。手上还有 <<print _pickleUi.jars>> 只</span><br>
+<span class="gold">空罐 <<printmoney _pickleUi.jarPrice>> 一只</span>　<span class="grey">手上还有 <<print _pickleUi.jars>> 只</span><br>
 <<set _jarKey to "_pickleJarQty">>
 买 <<numberbox _jarKey _pickleUi.jarPerBuy>> 只 <<link [[买|Supermarket]]>><<run trPickleBuyJars(State.getVar(_jarKey))>><</link>>　<span class="grey">手上的钱够 <<print _pickleUi.jarAfford>> 只</span>
 </div>
@@ -34,7 +34,7 @@
 <<trFaintTrigger "home">>
 <<run trPickleEnsure()>>
 <div>
-你走进灶间，深锅架在炉子上，锅底结了一层糖色。案板边排着一摞洗干净的玻璃罐，糖罐、盐罐在另一头。装一瓶要用一只罐，罐子跟着货走。
+你走进厨房，深锅架在炉子上，锅底结了一层糖色。案板边排着一摞洗干净的玻璃罐，糖罐、盐罐在另一头。
 </div>
 <div id="trCraftInfo"><<trFlash>></div>
 <div id="trCraftUI"><<trPickleStation>></div>

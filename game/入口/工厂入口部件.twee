@@ -4,7 +4,7 @@
    玻璃厂不设解锁条件：开局就能进，一块一便士，随到随买；十种彩绘玻璃在这里出手。 %/
 
 <<widget "trGlassEntry">>
-<<set _pane to trGlassCount()>>
+<<set _pane to trStockGet("pane", "pane")>>
 <div>
 <<link [[往那排高窗的厂房走|玻璃厂]]>><</link>><br>
 <span class="grey">你踩着门口的碎玻璃往里走，鞋底咔咔响；窗上糊着灰，白天也透出暗红。厂里只卖整块原色玻璃，不还价，染色彩绘玻璃也收，你手上有玻璃 <<print _pane>> 块。</span>

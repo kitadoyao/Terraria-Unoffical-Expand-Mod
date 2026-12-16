@@ -8,38 +8,40 @@
    不靠按钮字样表达，也不拆成一/十/全部多个按钮。
    买卖后的重绘沿用依赖 mod 的 <<replace>> 写法，不在 JS 里另起 Wikifier。
    参数：_args[0] 行数组，_args[1] 空态文案，_args[2] 刷新容器的选择器，
-        _args[3] 重绘用的 widget 名，须在 trShopRedraw 里登记。 %/
+        _args[3] 重绘用的 widget 名，须在 trShopRedraw 里登记。
+   注意：本引擎的 _ 临时变量是整段共享的（不按 widget 隔离），本 widget 内部一律用
+        _trGrid 前缀命名，避免覆盖调用方的 _rows/_sel/_body/_g 等变量。 %/
 
 <<widget "trShopGrid">>
-<<set _rows to _args[0]>>
-<<set _emptyText to _args[1]>>
-<<set _sel to _args[2]>>
-<<set _body to _args[3]>>
-<<if _rows.length is 0>>
-<i><<print _emptyText>></i>
+<<set _trGridRows to _args[0]>>
+<<set _trGridEmpty to _args[1]>>
+<<set _trGridSel to _args[2]>>
+<<set _trGridBody to _args[3]>>
+<<if _trGridRows.length is 0>>
+<i><<print _trGridEmpty>></i>
 <<else>>
 <span class="no-numberify">
 <div class="terraInventory">
-<<for _g range _rows>>
-	<<capture _g>>
+<<for _trGridRow range _trGridRows>>
+	<<capture _trGridRow _trGridSel _trGridBody>>
 	<div class="terraItem">
-		<div class="terraIcon" @tooltip="`<b>${_g.cn_name}</b><br><br>▶${_g.des}<br><br>${_g.unit} · ${_g.per > 1 ? '每 ' + _g.per + ' ' + _g.unit + ' ' : '单价 '}${trPounds(_g.price)}`"><<print _g.iconHtml>></div>
+		<div class="terraIcon" @tooltip="`<b>${_trGridRow.cn_name}</b><br><br>▶${_trGridRow.des}<br><br>${_trGridRow.unit} · ${_trGridRow.per > 1 ? '每 ' + _trGridRow.per + ' ' + _trGridRow.unit + ' ' : '单价 '}${trPounds(_trGridRow.price)}`"><<print _trGridRow.iconHtml>></div>
 		<div class="terraDivider"></div>
-		<span class="gold"><<printmoney _g.price>></span>
+		<span class="gold"><<printmoney _trGridRow.price>></span>
 		<div class="terraDivider"></div>
-		<<if _g.mode is "buy" and _g.limit isnot null>>
-			<<if _g.limit gt 0>><<print _g.limit>><<else>>售罄<</if>>
+		<<if _trGridRow.mode is "buy" and _trGridRow.limit isnot null>>
+			<<if _trGridRow.limit gt 0>><<print _trGridRow.limit>><<else>>售罄<</if>>
 		<<else>>
-			<<if _g.owned gt 0>><<print _g.owned>><<else>>/<</if>>
+			<<if _trGridRow.owned gt 0>><<print _trGridRow.owned>><<else>>/<</if>>
 		<</if>>
 		<div class="terraDivider"></div>
 		<div class="terraLinks">
-			<<if _g.mode is "buy" and _g.limit is 0>>
+			<<if _trGridRow.mode is "buy" and _trGridRow.limit is 0>>
 				<span class="grey">售罄</span>
-			<<elseif _g.mode is "buy">>
-				<<link "购买">><<run _g.act()>><<updatesidebarmoney>><<trShopRedraw _sel _body>><</link>>
+			<<elseif _trGridRow.mode is "buy">>
+				<<link "购买">><<run _trGridRow.act()>><<updatesidebarmoney>><<trShopRedraw _trGridSel _trGridBody>><</link>>
 			<<else>>
-				<<link "出售">><<run _g.act()>><<updatesidebarmoney>><<trShopRedraw _sel _body>><</link>>
+				<<link "出售">><<run _trGridRow.act()>><<updatesidebarmoney>><<trShopRedraw _trGridSel _trGridBody>><</link>>
 			<</if>>
 		</div>
 	</div>
@@ -53,19 +55,22 @@
 :: 商店刷新部件 [widget]
 
 /% 依赖 mod 用 <<replace #id>><<widget>><</replace>> 就地重绘货架。
-   这里把四处商店的刷新边界集中登记，trShopGrid 只传选择器与 widget 名。 %/
+   这里把四处商店的刷新边界集中登记，trShopGrid 只传选择器与 widget 名。
+   内部变量同样带 _trRedraw 前缀，不出现在整段共享的临时变量空间里。 %/
 
 <<widget "trShopRedraw">>
-<<set _sel to _args[0]>>
-<<set _body to _args[1]>>
-<<switch _body>>
+<<set _trRedrawSel to _args[0]>>
+<<set _trRedrawBody to _args[1]>>
+<<switch _trRedrawBody>>
 	<<case "trSmeltBody">>
-		<<replace _sel>><<trSmeltBody>><</replace>>
+		<<replace _trRedrawSel>><<trSmeltBody>><</replace>>
 	<<case "trGlassBody">>
-		<<replace _sel>><<trGlassBody>><</replace>>
+		<<replace _trRedrawSel>><<trGlassBody>><</replace>>
 	<<case "trJewelBody">>
-		<<replace _sel>><<trJewelBody>><</replace>>
+		<<replace _trRedrawSel>><<trJewelBody>><</replace>>
 	<<case "trForestShopBody">>
-		<<replace _sel>><<trForestShopBody>><</replace>>
+		<<replace _trRedrawSel>><<trForestShopBody>><</replace>>
+	<<case "trArchitectShopBody">>
+		<<replace _trRedrawSel>><<trArchitectShopBody>><</replace>>
 <</switch>>
 <</widget>>

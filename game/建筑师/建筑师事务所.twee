@@ -1,0 +1,73 @@
+:: 建筑师事务所
+/% 倒钩街公寓区的独立事务所。购买材料走通用交易表，建筑委托走牧场状态。 %/
+<<set $outside to 0>><<set $location to "town">><<effects>>
+<<run trRanchEnsure()>>
+<<set $terraNPC to "Architect">>
+
+你推开玻璃门。事务所不大，墙上钉着一排图纸，桌角压着几块没磨平的石头。建筑师正低头改一张房间剖面图，见你进来，把铅笔夹在指间，目光却先扫过你的腰。<br><br>
+<<if $tr_ranch.architectSeen isnot true>>
+<<set $tr_ranch.architectSeen to true>>
+“孤儿院的院子？”他抬眼看你，视线在你腰上停了一瞬，又落回图纸上，“能盖。材料、钱、工期，缺一样我都不开工。”<br><br>
+<</if>>
+窗台上积着一层石粉，墙角靠着几卷没裁开的图纸。他把铅笔在指间转了一圈，等你开口。<br><br>
+
+<<link [[问建材价钱|建筑师商店]]>><<pass 1>><</link>><br>
+<<link [[委托搭建或升级|建筑师工程]]>><<pass 1>><</link>><br>
+<<link [[离开|Barb Street]]>><<unset $terraNPC>><<pass 5>><</link>><br>
+
+:: 建筑师商店
+<<set $outside to 0>><<set $location to "town">><<effects>>
+<<set $terraNPC to "Architect">>
+
+建筑师把价目表翻到正面，手指在“石头”那一栏敲了敲，眼睛却从你的领口滑下去，又慢慢挪回来。<br><br>
+<div id="trArchitectShopUI"><<trArchitectShopBody>></div>
+<br>
+<<link [[回事务所|建筑师事务所]]>><<pass 1>><</link>><br>
+
+:: 建筑师商店部件 [widget]
+/% 通用货架；买到的木料和石头直接进入统一库存。 %/
+
+<<widget "trArchitectShopBody">>
+<<set _archRows to trTradeRows("architect", "buy")>>
+<<trFlash>>
+<div>建筑师把计算器往你面前一推，报价照伐木工棚的牌价翻一倍，石头按块算；他报完价，仍盯着你握钱的手。你手上有 <<printmoney trMoney()>>。</div>
+<<trShopGrid _archRows "建筑师这里暂时没有材料。" "#trArchitectShopUI" "trArchitectShopBody">>
+<</widget>>
+
+:: 建筑师工程
+/% 建筑与升级同表显示；每次委托先结清已经到期的工程。 %/
+<<set $outside to 0>><<set $location to "town">><<effects>>
+<<set $terraNPC to "Architect">>
+<<run trRanchEnsure()>>
+<<run trRanchSettle()>>
+<<trRanchCompletedNotice>>
+<<trFlash>>
+
+建筑师摊开孤儿院的图纸，指尖沿着空地的边线慢慢划。<br><br>
+你手上有木材 <<print trRanchWoodCount()>> 段、石头 <<print trRanchStoneCount()>> 块、<<printmoney trMoney()>>。<br><br>
+
+<<set _offers to trRanchBuildingOffers()>>
+<<for _offer range _offers>>
+<<capture _offer>>
+<div>
+<span class="gold"><<print _offer.cn_name>></span>：
+<<if _offer.level gt 0>>
+<<print _offer.currentName>>，可容纳 <<print _offer.capacity>> 只。
+<<else>>
+还没有建造。
+<</if>>
+<br>
+<<if _offer.pending>>
+工程进行中：<<print _offer.pending.name>>，<<if _offer.pending.daysLeft lte 0>>今天完工<<else>>还有 <<print _offer.pending.daysLeft>> 天<</if>>。
+<<elseif _offer.next>>
+下一级：<<print _offer.next.name>>，容量 <<print _offer.next.capacity>>；需要木材 <<print _offer.next.wood>> 段、石头 <<print _offer.next.stone>> 块、<<printmoney _offer.next.money>>，工期 <<print _offer.next.days>> 天。
+<<link "委托这项工程">><<run trRanchBuild(_offer.id)>><<goto "建筑师工程">><</link>>
+<<else>>
+已经是最高级。
+<</if>>
+</div>
+<br>
+<</capture>>
+<</for>>
+
+<<link [[回事务所|建筑师事务所]]>><<pass 1>><</link>><br>

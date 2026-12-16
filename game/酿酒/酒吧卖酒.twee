@@ -7,30 +7,29 @@
 <<set _brewMarket to trBrewMarket()>>
 <<set _brewStock to trBrewUiStock(_brewMarket)>>
 <<set _brewOverview to trBrewUiOverview(_brewMarket)>>
-<<set _brewMarketUi to trBrewUiMarket(_brewMarket)>>
 
 <div>
 <<trFlash>>
 
-<div>你把酒坛搁在吧台上，伙计起开一瓶，看了看封口，点了点头：“行，按今天的价，点多少给多少。”</div>
+<div>你把酒箱搁在吧台上，酒保起开一瓶，凑近闻了闻，眼睛却盯着你的颈侧：“行，按今天的价，点多少给多少。”</div>
 
 <div>
 手上存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）　·　钱包 <<printmoney _brewOverview.money>><br>
-今日零售行情 ×<<print _brewMarketUi.retailFactor>>（较基准 +<<print _brewMarketUi.retailBonus>>%）　<span class="grey">吧台按零售八五折现钱收，不走中间商，不限量。</span><br>
+今日零售行情 ×<<print _brewMarket.retailFactor>>（较基准 +<<print _brewMarket.retailBonus>>%）<br>
 </div>
 
 <div>
 <<if _brewStock.length gt 0>>
 	<<for _brewStockRow range _brewStock>>
 		<<capture _brewStockRow>>
-		<<print _brewStockRow.cn_name>>：<<print _brewStockRow.count>> 瓶 × <<printmoney _brewStockRow.pub>> ＝ <<printmoney _brewStockRow.pubSubtotal>>　<span class="grey">零售参考 <<printmoney _brewStockRow.retail>></span><br>
-		　　<<link [[卖 1 瓶|酒吧卖酒]]>><<run trBrewSellPub(_brewStockRow.id, 1)>><</link>>　<<link [[这一种全卖|酒吧卖酒]]>><<run trBrewSellPub(_brewStockRow.id, _brewStockRow.count)>><</link>><br>
+		<<print _brewStockRow.cn_name>>：<<print _brewStockRow.count>> 瓶 × <<printmoney _brewStockRow.retail>> ＝ <<printmoney _brewStockRow.subtotal>><br>
+		　　<<link [[卖 1 瓶|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, 1)>><</link>>　<<link [[这一种全卖|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, _brewStockRow.count)>><</link>><br>
 		<</capture>>
 	<</for>>
 	<br>
-	<<link [[全部卖出|酒吧卖酒]]>><<run trBrewSellPubAll()>><</link>><br>
+	<<link [[全部卖出|酒吧卖酒]]>><<run trSellBrew()>><</link>><br>
 <<else>>
-	<span class="grey">手边没酒。发酵车间按酒谱投料，满期装瓶后才有货可卖。</span><br>
+	<span class="grey">手边没酒。</span><br>
 <</if>>
 </div>
 

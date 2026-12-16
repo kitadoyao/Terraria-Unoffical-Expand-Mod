@@ -13,17 +13,17 @@
 <</if>>
 
 <<if trToday() gte trMineStockEnsure().groundUntil>>
-门锁响了一下，门被推开。外面站着的人往旁边让了让，没有看你，也没有说话。<br><br>
+门锁响了一下，门被推开。外面站着的人往旁边让了让，目光却在你身上来回扫，没有说话。<br><br>
 你走出门，走廊的灯比屋里亮得多，眼睛花了一阵才看清地上那道门槛。<br><br>
 <<link [[走出去|Barb Street]]>><<set $tr_mine.groundUntil to 0>><<set $tr_mine.confineStart to -1>><<pass 5>><</link>><br>
 <<else>>
-你被关在一间没有窗的屋子里，靠墙一张行军床，床板上铺着麻袋，角落一只缺了口的桶；光从门缝底下漏进来一条。<br><br>
+你被关在一间没有窗的屋子里，靠墙一张行军床，床板上铺着旧毯子，角落一只缺了口的桶；光从门缝底下漏进来一条。<br><br>
 <<if _confineDay is 1>>
 后颈还在疼，嘴里有铁锈味。你摸了摸，没有破皮。<br><br>
 <<elseif _confineDay is 2>>
 你不知道现在是白天还是夜里。门缝底下那条光变过两次，也可能是三次。<br><br>
 <<else>>
-外面有人在搬箱子，脚步一趟一趟过去。桶已经满了，没有人来倒。<br><br>
+外面有人在搬箱子，脚步一趟一趟过去。桶已经满了，没有人来倒；门缝里偶尔多出一双鞋尖，停一会儿才走。<br><br>
 <</if>>
 <span class="grey">第 <<print _confineDay>> 天。</span><br><br>
 <<link [[靠着墙坐一会儿|矿场储物间]]>><<pass 120>><<stress 2>><<gstress>><</link>><br>

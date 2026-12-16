@@ -18,7 +18,7 @@
 <<widget "trForestNotice">>
 <<set _noticeWeeks to trForestEnsure().noticeWeeks>>
 <<if _noticeWeeks gt 0>>
-<div><span class="grey">林地 · <<if _noticeWeeks gt 1>>累计 _noticeWeeks 周<<else>>本期<</if>>产出已分别备在各地块界石内，待核收入库；木料归砍伐所得，不进这批产出。</span></div>
+<div><span class="grey">林地 · <<if _noticeWeeks gt 1>>累计 _noticeWeeks 周<<else>>本期<</if>>产出留在界石边。</span></div>
 <</if>>
 <</widget>>
 
@@ -54,7 +54,7 @@
 
 <<if _forestUi.lotsCount gt 1>>
 <div>
-<span class="gold">名下地块 <<print _forestUi.lotsCount>> 块</span>　<span class="grey">各地块产出留在自己界石内，核收入库时一并清点</span><br>
+<span class="gold">名下地块 <<print _forestUi.lotsCount>> 块</span>　<span class="grey">各地块产出留在自己界石内。</span><br>
 <<for _forestLot range _forestUi.lots>>
 <<capture _forestLot>>
 · <<print _forestLot.cn_name>>　登记林木 <<print _forestLot.trees>> 株　待核收 <<print _forestLot.pendingCount>> 件　<<if _forestLot.active>><span class="grey">眼下这处</span><<else>><<link [[换到这处|林地]]>><<run trForestSetActive(_forestLot.id)>><</link>><</if>><br>
@@ -65,7 +65,7 @@
 
 <<if _unlockNames.length gt 0>><div><span class="gold">棚屋新到 <<print _unlockNames.join("、")>> 的树苗与木料，需要的话自己去挑。</span></div><</if>>
 
-你走过界石旁的棚屋，里面是伐木工的住处，兼作铺面，卖树苗、木料与斧头，现钱现货。林地里的种植、砍伐和记录仍由你自己办理。<br><br>
+你走过界石旁的棚屋。棚屋里有张窄床，货架占了大半面墙，卖树苗、木料与斧头，现钱现货。<br><br>
 
 <div>
 <span class="gold">各树种的收获时辰</span><br>
@@ -82,9 +82,9 @@
 
 <<if _forestUi.pendingCount gt 0>>
 <<print _forestUi.site>>背阴空地上待核收：<span class="gold"><<trForestGoods _forestUi.pendingFlat>></span>。<br>
-<<if !_forestUi.anyOpen>><span class="grey">眼下没有到了时辰的树种，核收要等对的时候。</span><br><</if>>
+<<if !_forestUi.anyOpen>><span class="grey">眼下没有到了时辰的树种，果子和蘑菇还没到能收的时候。</span><br><</if>>
 <<else>>
-<<print _forestUi.site>>本期没有待核收的产出，需等下一周。<br>
+<<print _forestUi.site>>本期没有待核收的产出。<br>
 <</if>>
 <<if _forestUi.lotsCount gt 1>><span class="grey">名下各地块合计待核收 <<print _forestUi.totalPendingCount>> 件。</span><br><</if>>
 已入库：<<if Object.keys(_forestUi.stockFlat).length gt 0>><<trForestGoods _forestUi.stockFlat>><<else>><span class="grey">暂无</span><</if>>。
@@ -95,7 +95,6 @@
 <<link [[查看棚屋货架|伐木工商店]]>><</link>><br>
 <<link [[砍伐林木|砍伐树木]]>><</link>><br>
 <<if _forestUi.canPlantAny>><<link [[补植树苗|种植树木]]>><</link>><br><</if>>
-<<if $tr_forest.sites.length lt setup.trForestSites.length>><span class="grey">余下地块可申请增租，须本人到市政厅登记处递呈。</span><br><</if>>
 <<link [[回森林|Forest]]>><</link>>
 </div>
 <<else>>

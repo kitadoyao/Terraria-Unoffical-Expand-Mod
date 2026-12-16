@@ -9,13 +9,13 @@
 <<set _pickleUi to trPickleUi()>>
 
 
-<span class="gold">烘干机 <<print _pickleUi.dryer>> 台</span>　<span class="grey">一台一炉 <<print _pickleUi.dryerPerMachine>> 包，眼下合共 <<print _pickleUi.dryerCap>> 包。添一台要 <<print _pickleUi.dryerWood>> 段木料与 <<print _pickleUi.dryerRuby>> 颗红宝石；手上木料 <<print _pickleUi.woodHave>> 段、红宝石 <<print _pickleUi.dryerRubyHave>> 颗。</span><br>
+<span class="gold">烘干机 <<print _pickleUi.dryer>> 台</span><br>
 
 <<trCraftingStation "dry" "#trCraftUI">>
 
 <<if _pickleUi.driedReady.length gt 0>>
 <div>
-<span class="gold">烘着</span>　<span class="grey">到了日子自己进箱子，拿到灶台那边一起卖。</span><br>
+<span class="gold">烘着</span><br>
 	<<for _q range _pickleUi.driedReady>>
 		<<capture _q>>
 		<<print _q.cn_name>> <<print _q.count>> <<print _q.unit>>，还需 <<print _q.left>> 天<br>
@@ -31,7 +31,7 @@
 <<trFaintTrigger "home">>
 <<run trPickleEnsure()>>
 <div>
-你走进烘干间，铁皮箱架在两条砖腿上，箱门只剩一道缝，透出炭火的红。木铲靠在墙边，柄上留着焦痕；墙角半筐蘑菇晾在竹席上，水汽还没干。
+你走进烘干间，铁皮箱架在两条砖腿上，箱门只剩一道缝，透出炭火的红。木铲靠在墙边，柄上留着焦痕；墙角半筐蘑菇晾在铁架上，水汽还没干。
 </div>
 <div id="trCraftInfo"><<trFlash>></div>
 <div id="trCraftUI"><<trDryerStation>></div>

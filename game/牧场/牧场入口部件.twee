@@ -1,0 +1,38 @@
+:: 牧场入口部件 [widget]
+
+/% 三张入口卡片分别挂到孤儿院、倒钩街与雷米的骑术学院。
+   卡片只负责导航；建筑、动物与产物页面都在牧场目录内。 %/
+
+<<widget "trRanchOrphanageEntry">>
+<div>
+<span class="gold">孤儿院后院</span>　<span class="grey">从这里能走到后院。空地上留着石灰线和几根木桩，像是有人来量过。</span><br>
+<<link [[去孤儿院后院|孤儿院后院]]>><<pass 1>><</link>>
+</div>
+<br>
+
+<</widget>>
+
+<<widget "trArchitectEntry">>
+<div>
+<span class="gold">公寓楼里的建筑事务所</span>　<span class="grey">倒钩街公寓区一楼，玻璃门上钉着一块小铜牌，门缝里漏出图纸和石灰味。</span><br>
+<<link [[推开建筑事务所的门|建筑师事务所]]>><<pass 5>><</link>>
+</div>
+<br>
+
+<</widget>>
+
+<<widget "trRanchRidingEntry">>
+<div>
+<span class="gold">买动物</span>　<span class="grey">雷米靠在办公室门口，看你的眼神像在估一件货。骑术学院确实有家禽和家畜要出手。</span><br>
+<<link [[问雷米买动物|骑术学院购买动物]]>><<pass 5>><</link>>
+</div>
+<br>
+
+<</widget>>
+
+<<widget "trRanchCompletedNotice">>
+<<set _completed to trRanchTakeCompleted()>>
+<<if _completed.length gt 0>>
+<div><span class="green">工程完工：<<print _completed.join("、")>>。</span></div><br>
+<</if>>
+<</widget>>

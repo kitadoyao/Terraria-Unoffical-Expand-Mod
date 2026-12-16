@@ -113,6 +113,23 @@ function trBagOre() {
 window.trBagOre = trBagOre;
 
 /**
+ * 用途：生成背包里建筑石料的行数据。
+ * 职责：只读 stone 分类并组装一行，不负责建筑消耗。
+ * 参数：无。
+ * 返回：石头有存量时返回一行 { icon, cn_name, n }，否则返回空数组。
+ * 异常：不抛出。
+ * 副作用：无。
+ * 前提：setup.trRanch 已加载。
+ * 风险：图标走 trBagIcon，需要图标登记表里有 stone。
+ */
+function trBagStone() {
+    const amount = trStockGet("stone", "stone");
+    if (amount <= 0) return [];
+    return [{ icon: trBagIcon("stone"), cn_name: "石头", n: amount }];
+}
+window.trBagStone = trBagStone;
+
+/**
  * 用途：生成背包里宝石的行数据。
  * 职责：仅读宝石清单并按持有量组装，不负责计价与买卖。
  * 参数：无。
@@ -156,7 +173,7 @@ window.trBagGeode = trBagGeode;
  * 参数：无。
  * 返回：一行的数组 { icon, cn_name, n }；一块玻璃也没有时返回空数组。
  * 异常：不抛出。
- * 副作用：经 trGlassCount 读取统一库存层 pane 分类。
+ * 副作用：读取统一库存层 pane 分类。
  * 前提：setup.trGlass 已加载。
  * 风险：图标取配置里的原图路径，不经 trBagIcon 解析，图缺失表现为裂图而不是首字标记。
  */

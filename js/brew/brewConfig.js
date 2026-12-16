@@ -1,33 +1,22 @@
 // 每批瓶数、初始酒桶数、酒桶上限、箍桶木料段数、销量目标、统一发酵天数。
-// 陈酿额外增加的天数在 setup.trBrewCask 中。
 setup.trBrew = {
     bottlesPerBatch: 10,
     startingKegs: 2,
     maxKegs: 12,
     kegWood: 4,
     soldTarget: 1000,
-        fermentDays: 7,
+    fermentDays: 7,
 };
 
-// 定价只有一条口径：每瓶分摊成本 × costMarkup 得零售价，不看原料贵贱，不分品级。
-// wholesale 是采购部收购的折价，directSale 是吧台自售的折价。
+// 定价只有一条口径：每瓶分摊成本 × costMarkup 得零售价，吧台按同一价现钱收。
 setup.trBrewPricing = {
     costMarkup: 3,
-    wholesale: 0.60,
-    directSale: 0.85,
 };
 
-setup.trBrewCaskMax = 4;
-
 // 行情系数。每项是满值时的加成比例，实际按 V 中的数值除以 setup.trCore.CAPS 折算。
-// retail 影响零售价，buy 影响采购部收购价，cap 影响单日收购瓶数。capBase 是额度基数，
-// capMin 与 capMax 是额度的上下限，retailMax 与 buyMax 是两个系数的上限。
+// retail 影响零售价，retailMax 是系数上限。
 setup.trBrewMarket = {
-    capBase: 12,
-    capMin: 6,
-    capMax: 90,
     retailMax: 1.50,
-    buyMax: 1.35,
     retail: {
         fameBusiness: 0.12,
         fameGood: 0.06,
@@ -38,23 +27,6 @@ setup.trBrewMarket = {
         traitNerd: 0.02,
         featMerchant: 0.04,
         featPrideOfFarm: 0.03,
-    },
-    buy: {
-        alexLove: 0.10,
-        beauty: 0.06,
-        fameSocial: 0.08,
-        housekeeping: 0.04,
-        featSocialButterfly: 0.03,
-    },
-    cap: {
-        fameBusiness: 18,
-        fameSocial: 12,
-        fameScrap: 6,
-        farmStage: 12,
-        plots: 10,
-        physique: 8,
-        alexLove: 6,
-        featFarmer: 4,
     },
 };
 
@@ -397,5 +369,3 @@ setup.trBrewForestIngredients = {
     },
 };
 
-// need 是箍一只陈酿桶的木料段数，bonus 乘在零售价上，extraDays 加在 fermentDays 上。
-setup.trBrewCask = { need: 3, bonus: 1.25, extraDays: 3 };
