@@ -1,6 +1,6 @@
 :: 砍伐树木
 /% 每种树按栽种日逐株计时，满一周的一株砍倒后让出一个树位。
-   斧头只做持有判定，六种斧头的出材区间相同。 %/
+   斧头只做持有判定，八种斧头的出材区间相同。 %/
 <<location "forest">>
 <<trFaintTrigger "forest">>
 <<run trForestEnsure()>>
@@ -13,7 +13,7 @@
 <div>你走进界石以内，林木按株记着栽种日，树干上留着浅浅的刻痕。栽下满一周的树可以砍倒，木料按树种收取，每棵 80 到 100 段；砍倒后树位空出来，能另栽树苗。留在地上的树照旧按各自时辰结果。</div>
 
 <div>
-<span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span>　<span class="grey">六种斧头出材相同，只是样子不同</span><br>
+<span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span>　<span class="grey">八种斧头出材相同，只是样子不同</span><br>
 <<if _forestUi.axeCount lte 0>><span class="grey">棚屋有斧头出售，砍树前得先带一把。</span><br><</if>>
 </div>
 

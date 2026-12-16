@@ -97,9 +97,10 @@ const trStockCatalog = [
     { cat: "seed", ids: () => trSafeIds(() => trListIds(setup.trForestTrees)) },
     { cat: "sapling", ids: () => ["sapling"] },
     { cat: "axe", ids: () => trSafeIds(() => trListIds(setup.trForestAxes)) },
+    { cat: "pick", ids: () => trSafeIds(() => trListIds(setup.trPickaxes)) },
     { cat: "beach", ids: () => trSafeIds(() => trListIds(setup.trBeachGoods.LIST)) },
     { cat: "bag", ids: () => trSafeIds(() => trListIds(setup.trBeachGoods.LIST)) },
-    { cat: "stone", ids: () => ["stone"] },
+    { cat: "stone", ids: () => trSafeIds(() => setup.trRanch && setup.trRanch.MATERIALS ? trListIds(setup.trRanch.MATERIALS) : ["stone"]) },
 ];
 
 /**

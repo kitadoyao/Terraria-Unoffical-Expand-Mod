@@ -8,6 +8,15 @@ setup.trRanch = {
     MACHINE_DEVIANCY: 55,
     WOOD_MARKUP: 2,
 
+    MATERIALS: [
+        { id: "stone", cn_name: "石头", unit: "块", icon: "img/items/ranch/stone.png" },
+        { id: "sand", cn_name: "沙子", unit: "块", icon: "img/items/ranch/sand.png" },
+        { id: "clay", cn_name: "黏土", unit: "块", icon: "img/items/ranch/clay.png" },
+        { id: "marble", cn_name: "大理石", unit: "块", icon: "img/items/ranch/marble.png" },
+        { id: "granite", cn_name: "花岗岩", unit: "块", icon: "img/items/ranch/granite.png" },
+        { id: "obsidian", cn_name: "黑曜石", unit: "块", icon: "img/items/ranch/obsidian.png" },
+    ],
+
     BUILDINGS: {
         coop: {
             cn_name: "鸡舍",
@@ -59,7 +68,7 @@ setup.trRanch = {
     },
 };
 
-// 建筑师材料商店。石头按块卖，木料按伐木工棚价的倍率卖。
+// 建筑师材料商店。建筑材料按块卖，木料按伐木工棚价的倍率卖。
 (function () {
     if (!setup.trTrades) setup.trTrades = {};
 
@@ -84,22 +93,22 @@ setup.trRanch = {
  * 用途：生成建筑师材料商店的货架条目。
  * 职责：只按现有木料价与固定石头价拼表，不检查库存与金钱。
  * 参数：无。
- * 返回：石头与各木料条目数组，条目带 cat、id、price、unit、icon。
+ * 返回：建筑材料与各木料条目数组，条目带 cat、id、price、unit、icon。
  * 异常：不抛出。
  * 副作用：无。
  * 前提：setup.trForestShop 与 setup.trRanch 已加载。
  * 风险：森林货架以后若调整木料价格，这里会随基础价同步变化。
  */
 function trArchitectMaterialRows() {
-    const rows = [{
-        id: "stone",
-        cn_name: "石头",
-        unit: "块",
+    const rows = setup.trRanch.MATERIALS.map(material => ({
+        id: material.id,
+        cn_name: material.cn_name,
+        unit: material.unit,
         cat: "stone",
-        icon: "stone",
-        price: 2000,
-        des: "从矿区运来的粗石，按块卖。建筑和升级都要用到。",
-    }];
+        icon: material.icon,
+        price: 100,
+        des: "运来的粗料，按块卖。",
+    }));
 
     for (const woodRow of setup.trForestShop) {
         if (woodRow.kind !== "wood") continue;

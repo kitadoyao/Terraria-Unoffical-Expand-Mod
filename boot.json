@@ -1,6 +1,6 @@
 {
     "name": "Terraria Unoffical Expand Mod",
-    "version": "0.5.16.0",
+    "version": "0.5.17.0",
     "styleFileList": [],
     "scriptFileList": [
         "js/core/config.js",
@@ -16,6 +16,9 @@
         "js/forest/forestStock.js",
         "js/pickle/pickleConfig.js",
         "js/mine/mineConfig.js",
+        "js/mine/pickaxes.js",
+        "js/mine/outcrop.js",
+        "js/mine/meteor.js",
         "js/mine/geode.js",
         "js/smelt/smeltConfig.js",
         "js/glass/glassConfig.js",
@@ -109,7 +112,9 @@
         "game/建筑师/建筑师事务所.twee",
         "game/牧场/孤儿院后院.twee",
         "game/牧场/骑术学院购买.twee",
-        "game/牧场/挤奶机.twee"
+        "game/牧场/挤奶机.twee",
+        "game/矿场/裸露矿藏.twee",
+        "game/矿场/陨石坑.twee"
     ],
     "imgFileList": [
         "img/items/mine/ores/coal.png",
@@ -231,7 +236,26 @@
         "img/items/mine/geode.png",
         "img/items/room/bed.png",
         "img/items/room/bathtub.png",
-        "img/items/ranch/stone.png"
+        "img/items/ranch/stone.png",
+        "img/items/ranch/sand.png",
+        "img/items/ranch/clay.png",
+        "img/items/ranch/marble.png",
+        "img/items/ranch/granite.png",
+        "img/items/ranch/obsidian.png",
+        "img/items/mine/ores/tungsten-ore.png",
+        "img/items/mine/ores/platinum-ore.png",
+        "img/items/mine/ingots/tungsten-ingot.png",
+        "img/items/mine/ingots/platinum-ingot.png",
+        "img/items/tools/axe-tungsten.png",
+        "img/items/tools/axe-platinum.png",
+        "img/items/tools/pick-copper.png",
+        "img/items/tools/pick-tin.png",
+        "img/items/tools/pick-iron.png",
+        "img/items/tools/pick-lead.png",
+        "img/items/tools/pick-silver.png",
+        "img/items/tools/pick-tungsten.png",
+        "img/items/tools/pick-gold.png",
+        "img/items/tools/pick-platinum.png"
     ],
     "addonPlugin": [
         {

@@ -25,9 +25,9 @@
 
 <<if $tr_lumberjack_intro isnot true>>
 <<set $tr_lumberjack_intro to true>>
-“买树苗、木料还是斧头？”伐木工拍掉袖口的木屑，目光从你胸口一路滑到脚边，“现钱现货。别把林子里的脏事带进我棚屋。”<br><br>
+“买树苗、木料还是斧头？”伐木工把斧柄往木墩上一磕，震落一层木屑，“现钱现货。别把林子里的脏事带进我棚屋。”<br><br>
 <<else>>
-<<terraPronoun>>敲了敲价目板：“现钱现货。”<br>
+<<terraPronoun>>用斧柄尾端敲了敲价目板：“现钱现货。”<br>
 <</if>>
 
 <div>

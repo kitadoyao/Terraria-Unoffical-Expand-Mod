@@ -11,7 +11,7 @@
 <div>
 <<trFlash>>
 
-<div>你把酒箱搁在吧台上，酒保起开一瓶，凑近闻了闻，眼睛却盯着你的颈侧：“行，按今天的价，点多少给多少。”</div>
+<div>你把酒箱搁在吧台上，酒保起开一瓶，先给自己倒了一小杯，抿了一口，才朝你抬了抬杯底：“行，按今天的价，点多少给多少。”</div>
 
 <div>
 手上存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）　·　钱包 <<printmoney _brewOverview.money>><br>

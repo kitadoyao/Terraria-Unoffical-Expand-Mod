@@ -123,7 +123,7 @@
 	<br>
 	<span class="gold bold">建筑材料</span><br>
 	<<set _bagRows to trBagStone()>>
-	<<trBagGrid _bagRows "身上没有石头。">>
+	<<trBagGrid _bagRows "身上没有建筑材料。">>
 	<br>
 	<span class="gold bold">玻璃</span><br>
 	<<set _bagRows to trBagGlass()>>

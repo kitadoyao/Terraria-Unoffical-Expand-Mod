@@ -101,7 +101,7 @@ function trGemName(gemId) {
 }
 window.trGemName = trGemName;
 
-// 铁砧：一把斧头 = 对应金属锭 × 6 + 任意木材 × 3。
+// 铁砧：一把斧头 = 对应金属锭 + 任意木材 × 3。
 // 锭在统一库存层，木料按树种分散；一次判定两种料，再一次性扣掉。
 function trCraftAxe(axeId, ingotId, ingotNeed, woodNeed) {
     const axe = setup.trForestAxes.find(candidate => candidate.id === axeId);
@@ -265,13 +265,13 @@ for (const ingot of setup.trIngot.LIST) {
     });
 }
 
-// 铁砧：六种斧头。锭 id 与斧头前缀同名，木料按树种合并后判三段的任意一种。
+// 铁砧：斧头与镐。锭 id 与工具前缀同名，木料按树种合并后判任意木材。
 for (const axe of setup.trForestAxes) {
     const ingotId = axe.id.replace(/_axe$/, "");
     const ingot = setup.trIngot.LIST.find(candidate => candidate.id === ingotId);
     if (!ingot) continue;
 
-    const ingotNeed = 6;
+    const ingotNeed = axe.ingotNeed || 6;
     const woodNeed = 3;
     trAddRecipe("anvil:" + axe.id, {
         cn_name: axe.cn_name,
@@ -284,6 +284,22 @@ for (const axe of setup.trForestAxes) {
             trWoodRow(woodNeed),
         ],
         craft: () => trCraftAxe(axe.id, ingotId, ingotNeed, woodNeed),
+    });
+}
+
+for (const pick of setup.trPickaxes) {
+    const ingot = setup.trIngot.LIST.find(candidate => candidate.id === pick.ingotId);
+    if (!ingot) continue;
+    trAddRecipe("anvil:" + pick.id, {
+        cn_name: pick.cn_name,
+        icon: pick.icon,
+        crafting_station: ["anvil"],
+        detail: () => `现有 ${trStockGet("pick", pick.id)} 把`,
+        ingredients: () => [
+            trStockRow("ingot", pick.ingotId, ingot.cn_name, pick.ingotNeed, ingot.icon),
+            trWoodRow(pick.woodNeed),
+        ],
+        craft: () => trCraftPick(pick.id),
     });
 }
 
@@ -354,4 +370,3 @@ maplebirch.define("mod.trCraftingStation", {
         });
     },
 });
-

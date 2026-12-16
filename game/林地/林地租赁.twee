@@ -46,7 +46,7 @@
 <span class="grey">· <<print _siteRow.cn_name>> —— 核准树位 <<print _siteRow.plots>> 棵，界址 <<print _siteRow.hectares.toFixed(2)>> 公顷，界石以内另准补植 <<print _siteRow.plantCap>> 棵。<<print _siteRow.des>></span><br>
 <</if>><</for>><br>
 
-“租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成归你。”办事员把副本收进抽屉，指节在桌面上敲了一下，“入册费一次交清。界址旁那间棚屋卖树苗、木料和斧头，不在这份租约里。”<br><br>
+“租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成归你。”办事员把副本收进抽屉，拉开印泥盒吹掉浮灰，“入册费一次交清。界址旁那间棚屋卖树苗、木料和斧头，不在这份租约里。”<br><br>
 
 <<if $tr_forest.sites.length lt setup.trForestSites.length>>
 <<trForestSiteList _siteRows>>
@@ -74,9 +74,9 @@
 </div>
 <</if>>
 <<else>>
-<div>办事员把申请书压在掌下，抬眼把你从头看到脚，才进里间转呈。回来时把批好的附表摊在柜台上，另附一页租约条款。</div>
+<div>办事员把申请书翻到背面，用印章盖了个作废的蓝印，才进里间转呈。回来时把批好的附表摊在柜台上，另附一页租约条款。</div>
 
-“批下来了，年期 <<print setup.trForestLease.years>> 年，入册费一次交清。”办事员把地籍册翻到林地那页，指甲在纸面上刮了刮，“地归镇务委员会，收成归你。”<br><br>
+“批下来了，年期 <<print setup.trForestLease.years>> 年，入册费一次交清。”办事员把地籍册翻到林地那页，拿镇纸压住卷角，“地归镇务委员会，收成归你。”<br><br>
 
 <<trForestSiteList _siteRows>><br><br>
 

@@ -13,7 +13,7 @@
 <</if>>
 
 <<if trToday() gte trMineStockEnsure().groundUntil>>
-门锁响了一下，门被推开。外面站着的人往旁边让了让，目光却在你身上来回扫，没有说话。<br><br>
+门锁响了一下，门被推开。外面站着的人把钥匙串绕在手指上，往旁边让了让，没有说话。<br><br>
 你走出门，走廊的灯比屋里亮得多，眼睛花了一阵才看清地上那道门槛。<br><br>
 <<link [[走出去|Barb Street]]>><<set $tr_mine.groundUntil to 0>><<set $tr_mine.confineStart to -1>><<pass 5>><</link>><br>
 <<else>>

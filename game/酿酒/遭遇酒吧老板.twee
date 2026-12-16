@@ -7,7 +7,7 @@
 <<set _brewSold to trBrewUiOverview().sold>>
 
 <div>
-<div>你在二楼走廊撞见老板，<<terraPronoun>>手里拿着本账，眼睛却先落在你的腰上。</div>
+<div>你在二楼走廊撞见老板，<<terraPronoun>>手里拿着本账，另一只手转着开瓶器。</div>
 
 <<terraPronoun>>把账本合上：“我们说定的不变。货送来，我照收；人送来，我也照收。”
 

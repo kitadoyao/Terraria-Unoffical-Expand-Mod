@@ -62,7 +62,7 @@ function trSmeltOres() {
 window.trSmeltOres = trSmeltOres;
 
 /**
- * 用途：给出六种金属锭的清单，带市价、配方与可否出售。
+ * 用途：给出八种金属锭的清单，带市价、配方与可否出售。
  * 职责：仅把配置表按数组给出，不计算玩家能熔几锭。
  * 参数：无。
  * 返回：金属锭行数组，每项含 id、cn_name、unit、price、oreId、oreCount、coalCount、sellable、icon。
@@ -281,4 +281,3 @@ maplebirch.define("mod.smelt", {
         });
     },
 });
-

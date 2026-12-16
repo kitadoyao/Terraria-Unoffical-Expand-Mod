@@ -61,7 +61,7 @@
 <</link>><br>
 <</if>>
 <<if trToday() lt trMineStockEnsure().groundUntil>>
-<span class="red">贝利的人还在盯着你。这几天最好别乱动。</span><br>
+<span class="red">贝利的人还在门口守着。这几天最好别乱动。</span><br>
 <<elseif _rows.length is 0>>
 <span class="grey">你看了眼空货架，没什么可顺的。</span><br>
 <<elseif trMineStealWait() isnot 0>>

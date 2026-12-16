@@ -12,7 +12,7 @@
 <<if _forest.sites.length gt 0 or _forest.contract is true>>
 <<set _shopRows to trForestShopRows()>>
 <<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
-<div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把账本翻到空白那页，笔在指间转了一下，眼睛却盯着你的手和腰；<<terraPronoun>>没有催，只等你先开口。</div>
+<div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把账本翻到空白那页，拿削笔刀刮了刮铅笔尖，木屑落在账页边上；<<terraPronoun>>没有催，只等你先开口。</div>
 
 <div>
 现有 <<printmoney _forestUi.money>>　·　树苗 <<print _forestUi.saplings>> 株　·　已入库 <<if Object.keys(_forestUi.stockFlat).length gt 0>><<trForestGoods _forestUi.stockFlat>><<else>><span class="grey">暂无</span><</if>>

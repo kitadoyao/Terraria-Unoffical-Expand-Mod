@@ -113,8 +113,8 @@ function trBagOre() {
 window.trBagOre = trBagOre;
 
 /**
- * 用途：生成背包里建筑石料的行数据。
- * 职责：只读 stone 分类并组装一行，不负责建筑消耗。
+ * 用途：生成背包里建筑材料与石料的行数据。
+ * 职责：只读 stone 分类并按 materials 表组装行，不负责建筑消耗。
  * 参数：无。
  * 返回：石头有存量时返回一行 { icon, cn_name, n }，否则返回空数组。
  * 异常：不抛出。
@@ -123,9 +123,13 @@ window.trBagOre = trBagOre;
  * 风险：图标走 trBagIcon，需要图标登记表里有 stone。
  */
 function trBagStone() {
-    const amount = trStockGet("stone", "stone");
-    if (amount <= 0) return [];
-    return [{ icon: trBagIcon("stone"), cn_name: "石头", n: amount }];
+    const bagRows = [];
+    for (const material of setup.trRanch.MATERIALS) {
+        const amount = trStockGet("stone", material.id);
+        if (amount <= 0) continue;
+        bagRows.push({ icon: material.icon, cn_name: material.cn_name, n: amount });
+    }
+    return bagRows;
 }
 window.trBagStone = trBagStone;
 

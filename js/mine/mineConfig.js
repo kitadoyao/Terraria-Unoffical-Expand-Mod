@@ -4,10 +4,14 @@ setup.trMineOre = {
 
     LIST: [
         { id: "coal", name: "coal", cn_name: "煤", unit: "块", price: 50, daily: 600, short: "", icon: "img/items/mine/ores/coal.png"},
-        { id: "iron", name: "iron", cn_name: "铁矿石", unit: "块", price: 100, daily: 400, short: "铁", icon: "img/items/mine/ores/iron-ore.png"},
-        { id: "lead", name: "lead", cn_name: "铅矿石", unit: "块", price: 150, daily: 120, short: "铅", icon: "img/items/mine/ores/lead-ore.png"},
         { id: "copper", name: "copper", cn_name: "铜矿石", unit: "块", price: 50, daily: 300, short: "铜", icon: "img/items/mine/ores/copper-ore.png"},
         { id: "tin", name: "tin", cn_name: "锡矿石", unit: "块", price: 75, daily: 80, short: "锡", icon: "img/items/mine/ores/tin-ore.png"},
+        { id: "iron", name: "iron", cn_name: "铁矿石", unit: "块", price: 100, daily: 400, short: "铁", icon: "img/items/mine/ores/iron-ore.png"},
+        { id: "lead", name: "lead", cn_name: "铅矿石", unit: "块", price: 150, daily: 120, short: "铅", icon: "img/items/mine/ores/lead-ore.png"},
+        { id: "silver", name: "silver", cn_name: "银矿石", unit: "块", price: 150, daily: 60, short: "银", icon: "img/items/mine/ores/silver-ore.png"},
+        { id: "tungsten", name: "tungsten", cn_name: "钨矿石", unit: "块", price: 225, daily: 40, short: "钨", icon: "img/items/mine/ores/tungsten-ore.png"},
+        { id: "gold", name: "gold", cn_name: "金矿石", unit: "块", price: 300, daily: 30, short: "金", icon: "img/items/mine/ores/gold-ore.png"},
+        { id: "platinum", name: "platinum", cn_name: "铂金矿石", unit: "块", price: 450, daily: 15, short: "铂", icon: "img/items/mine/ores/platinum-ore.png"},
     ],
     CAP: 9999,
     BACKFILL_DAYS: 7,

@@ -1,4 +1,4 @@
-// 冶炼的静态表：熔炉价、矿石的买卖差额、六种金属锭与各自的配方。
+// 冶炼的静态表：熔炉价、矿石的买卖差额、八种金属锭与各自的配方。
 // 矿石的牌价不在本表重复，取 矿场配置.js 的 trMineOre 与 trMineSmuggle 两张表，按 id 并进来。
 
 // 冶炼厂对矿石的两档价：收进来按矿场牌价，卖出去加价五成。
@@ -9,16 +9,18 @@ setup.trSmelt = {
     oreSellRate: 1.5,
 };
 
-// 冶炼厂经手的矿石。buyable 为假的两种是银金：只有矿场摸得到，这里只收不卖。
+// 冶炼厂经手的矿石。矿石全部只收不卖，货架上只有金属锭。
 setup.trSmeltOre = {
     LIST: [
-        { id: "coal", buyable: true },
-        { id: "copper", buyable: true },
-        { id: "tin", buyable: true },
-        { id: "iron", buyable: true },
-        { id: "lead", buyable: true },
+        { id: "coal", buyable: false },
+        { id: "copper", buyable: false },
+        { id: "tin", buyable: false },
+        { id: "iron", buyable: false },
+        { id: "lead", buyable: false },
         { id: "silver", buyable: false },
+        { id: "tungsten", buyable: false },
         { id: "gold", buyable: false },
+        { id: "platinum", buyable: false },
     ],
 };
 
@@ -28,7 +30,7 @@ setup.trSmeltCoal = {
     woodPerCoal: 10,
 };
 
-// 六种金属锭。price 为便士，买卖同价；unit 是计量单位；sellable 为假的两种冶炼厂只收不卖。
+// 八种金属锭。price 为便士，买卖同价；unit 是计量单位；sellable 全部为真。
 // oreCount 是熔一锭要的矿石块数，coalCount 是同时烧掉的煤。
 setup.trIngot = {
     LIST: [
@@ -36,7 +38,9 @@ setup.trIngot = {
         { id: "tin", cn_name: "锡锭", unit: "锭", price: 225, oreId: "tin", oreCount: 3, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/tin-ingot.png" },
         { id: "iron", cn_name: "铁锭", unit: "锭", price: 300, oreId: "iron", oreCount: 3, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/iron-ingot.png" },
         { id: "lead", cn_name: "铅锭", unit: "锭", price: 450, oreId: "lead", oreCount: 3, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/lead-ingot.png" },
-        { id: "silver", cn_name: "银锭", unit: "锭", price: 600, oreId: "silver", oreCount: 4, coalCount: 1, sellable: false, icon: "img/items/mine/ingots/silver-ingot.png" },
-        { id: "gold", cn_name: "金锭", unit: "锭", price: 1200, oreId: "gold", oreCount: 4, coalCount: 1, sellable: false, icon: "img/items/mine/ingots/gold-ingot.png" },
+        { id: "silver", cn_name: "银锭", unit: "锭", price: 600, oreId: "silver", oreCount: 4, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/silver-ingot.png" },
+        { id: "tungsten", cn_name: "钨锭", unit: "锭", price: 900, oreId: "tungsten", oreCount: 4, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/tungsten-ingot.png" },
+        { id: "gold", cn_name: "金锭", unit: "锭", price: 1200, oreId: "gold", oreCount: 4, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/gold-ingot.png" },
+        { id: "platinum", cn_name: "铂金锭", unit: "锭", price: 1800, oreId: "platinum", oreCount: 4, coalCount: 1, sellable: true, icon: "img/items/mine/ingots/platinum-ingot.png" },
     ],
 };

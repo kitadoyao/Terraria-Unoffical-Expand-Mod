@@ -23,7 +23,7 @@
 
 <<widget "trRanchRidingEntry">>
 <div>
-<span class="gold">买动物</span>　<span class="grey">雷米靠在办公室门口，看你的眼神像在估一件货。骑术学院确实有家禽和家畜要出手。</span><br>
+<span class="gold">买动物</span>　<span class="grey">雷米正把一副马鞍往架上推，手套上沾着草屑；听见脚步声，他把马鞭搭在臂弯里。骑术学院确实有家禽和家畜要出手。</span><br>
 <<link [[问雷米买动物|骑术学院购买动物]]>><<pass 5>><</link>>
 </div>
 <br>

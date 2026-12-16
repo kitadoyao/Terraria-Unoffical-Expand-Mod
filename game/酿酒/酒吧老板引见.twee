@@ -9,7 +9,7 @@
 <<set _brewSold to trBrewUiOverview().sold>>
 <<if $tr_tavern_intro isnot true>>
 <<if _brewSold gt setup.trTavernMeet.minSold and Time.hour gte setup.trTavernHours.start and Time.hour lte setup.trTavernHours.end>>
-<div><span class="gold">柜台尽头那人合上账本，目光从你的脸滑到手里那瓶酒上。</span>　<<link [[过去打个招呼|酒吧老板初见]]>><</link>></div>
+<div><span class="gold">柜台尽头那人合上账本，拿杯垫在吧台上敲了两下。</span>　<<link [[过去打个招呼|酒吧老板初见]]>><</link>></div>
 <</if>>
 <<else>>
 <div><<link [[去见酒吧老板|酒吧二楼]]>><</link>></div>
@@ -31,11 +31,11 @@
 <<set $tr_tavern_intro to true>>
 <<set $tr_tavern_contract to false>>
 <div>
-酒保点完最后一瓶，把钱推过来，朝柜台尽头抬了抬下巴。<br><br>
+酒保点完最后一瓶，把钱推过来，拿抹布往柜台尽头一甩。<br><br>
 
 你朝柜台尽头看，那里坐着个人，账本摊在肘边，一直没出声。这会儿<<terraPronoun>>合上本子走过来。<br><br>
 
-“货我收了。”<<terraPronoun>>捏住一只瓶口，指腹在瓶身上蹭了蹭，“跟着酒保叫我老板。要谈，带上货，也带上你自己。”<br><br>
+“货我收了。”<<terraPronoun>>用开瓶器挑开一瓶酒的封口，瓶塞弹到账本上，“跟着酒保叫我老板。要谈，带上货，也带上你自己。”<br><br>
 
 <<link [[回酒吧大堂|Pub]]>><<unset $terraNPC>><</link>>
 </div>

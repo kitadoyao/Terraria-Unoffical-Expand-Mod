@@ -77,7 +77,7 @@
 <<case "forest.full">>界石以内的树位已登记满额。
 <<case "forest.planted">>在 <<print _actionResult.site>> 补植 <<print _actionResult.tree>> 一株。
 <<case "forest.noAxe">>手上没有斧头，棚屋有售。
-<<case "axe.noRecipe">>没有这种斧头的做法。
+<<case "axe.noRecipe">>没有这种工具的做法。
 <<case "axe.noIngot">><<print _actionResult.cn_name>>不够：打一把要 <<print _actionResult.need>> 锭，手上只有 <<print _actionResult.have>> 锭。
 <<case "axe.noWood">>木料不够：打一把要 <<print _actionResult.need>> 段，手上只有 <<print _actionResult.have>> 段。
 <<case "axe.done">>在铁砧上打出一把<<print _actionResult.cn_name>>，手上共 <<print _actionResult.have>> 把。
@@ -94,6 +94,9 @@
 <<case "geode.opened">>珠宝商把晶洞敲开，里面滚出 <<print _actionResult.gems.map(gem => gem.cn_name + " " + gem.count + " " + gem.unit).join("、")>>。
 <<case "geode.sold">>珠宝商收下一个晶洞，付你 <<printmoney _actionResult.income>>。
 <<case "geode.soldAll">>珠宝商收下 <<print _actionResult.count>> 个晶洞，付你 <<printmoney _actionResult.income>>。
+<<case "outcrop.mined">>从裸露的矿脉里敲下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>。
+<<case "outcrop.noPick">>手里没有能凿开矿脉的工具。
+<<case "outcrop.none">>这里只剩碎石。
 <<case "architect.noItem">>建筑师这里没有这种材料。
 <<case "ranch.noAnimal">>这里没有这种动物。
 <<case "ranch.noBuilding">>要买<<print _actionResult.cn_name>>，得先在孤儿院后院建好<<print _actionResult.building>>。

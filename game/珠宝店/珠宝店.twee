@@ -6,7 +6,7 @@
 <<widget "trJewelEntry">>
 <div>
 <<link [[进珠宝店|珠宝商]]>><<pass 1>><</link>><br>
-<span class="grey"><<if $tr_jeweller_intro isnot true>>柜台上有人慢慢擦着眼镜，镜片对着灯转了半圈，映出你的影子；你走近时，对方把眼镜架回鼻梁，视线却没跟着镜片回去。<<else>>柜台后的绒布上排着<<trGemCount>>种宝石，钻石单独占了一格。<</if>></span>
+<span class="grey"><<if $tr_jeweller_intro isnot true>>柜台上有人用绒布擦着眼镜，镜片对着灯转了半圈；你走近时，对方把眼镜架回鼻梁，镊子还夹着一颗没擦净的宝石。<<else>>柜台后的绒布上排着<<trGemCount>>种宝石，钻石单独占了一格。<</if>></span>
 </div>
 <</widget>>
 
@@ -28,7 +28,7 @@
 <<trFlash>>
 
 <div>
-你身上有 <<printmoney _trJewelCash>>　·　珠宝商的秤停在零上，柜台后面的人看着你，像在估一件还没上秤的货。
+你身上有 <<printmoney _trJewelCash>>　·　珠宝商的秤停在零上，柜台后面的人正用镊子把绒布上的碎屑拨到一边。
 </div>
 
 <div>
@@ -78,7 +78,7 @@
 
 <<if $tr_jeweller_intro isnot true>>
 <<set $tr_jeweller_intro to true>>
-“看货还是出货？”珠宝商把眼镜戴回去，用指腹抹掉镜片上的指纹，“<<print setup.trMineGem.LIST.map(gem => gem.cn_name).join("、")>>，都在这儿。偷来的也收，只要你别让我白摸一遍。”<br><br>
+“看货还是出货？”珠宝商把眼镜戴回去，用绒布角擦了擦镊子，“<<print setup.trMineGem.LIST.map(gem => gem.cn_name).join("、")>>，都在这儿。偷来的也收，只要你别让我白摸一遍。”<br><br>
 <<else>>
 <<cleareventpool>>
 <<addinlineevent "Daily" 1>>

@@ -4,12 +4,12 @@
 <<run trRanchEnsure()>>
 <<set $terraNPC to "Architect">>
 
-你推开玻璃门。事务所不大，墙上钉着一排图纸，桌角压着几块没磨平的石头。建筑师正低头改一张房间剖面图，见你进来，把铅笔夹在指间，目光却先扫过你的腰。<br><br>
+你推开玻璃门。事务所不大，墙上钉着一排图纸，桌角压着几块没磨平的石头。建筑师正俯在绘图桌上，用三角尺压着一张房间剖面图；见你进来，先把橡皮屑从纸上吹到桌角。<br><br>
 <<if $tr_ranch.architectSeen isnot true>>
 <<set $tr_ranch.architectSeen to true>>
-“孤儿院的院子？”他抬眼看你，视线在你腰上停了一瞬，又落回图纸上，“能盖。材料、钱、工期，缺一样我都不开工。”<br><br>
+“孤儿院的院子？”他用铅笔尾端点着图纸上那块空地，“能盖。材料、钱、工期，缺一样我都不开工。”<br><br>
 <</if>>
-窗台上积着一层石粉，墙角靠着几卷没裁开的图纸。他把铅笔在指间转了一圈，等你开口。<br><br>
+窗台上积着一层石粉，墙角靠着几卷没裁开的图纸。他把三角尺放回笔槽，等你开口。<br><br>
 
 <<link [[问建材价钱|建筑师商店]]>><<pass 1>><</link>><br>
 <<link [[委托搭建或升级|建筑师工程]]>><<pass 1>><</link>><br>
@@ -19,7 +19,7 @@
 <<set $outside to 0>><<set $location to "town">><<effects>>
 <<set $terraNPC to "Architect">>
 
-建筑师把价目表翻到正面，手指在“石头”那一栏敲了敲，眼睛却从你的领口滑下去，又慢慢挪回来。<br><br>
+建筑师翻出价目表，拿圆规尖角在“石头”那一栏点了两下，随后把表推到你手边。<br><br>
 <div id="trArchitectShopUI"><<trArchitectShopBody>></div>
 <br>
 <<link [[回事务所|建筑师事务所]]>><<pass 1>><</link>><br>
@@ -30,7 +30,7 @@
 <<widget "trArchitectShopBody">>
 <<set _archRows to trTradeRows("architect", "buy")>>
 <<trFlash>>
-<div>建筑师把计算器往你面前一推，报价照伐木工棚的牌价翻一倍，石头按块算；他报完价，仍盯着你握钱的手。你手上有 <<printmoney trMoney()>>。</div>
+<div>建筑师按得计算器嗒嗒响，报价照伐木工棚的牌价翻一倍，石头按块算；他把结果那面转向你，指节在屏幕上敲了一下。你手上有 <<printmoney trMoney()>>。</div>
 <<trShopGrid _archRows "建筑师这里暂时没有材料。" "#trArchitectShopUI" "trArchitectShopBody">>
 <</widget>>
 
@@ -43,7 +43,7 @@
 <<trRanchCompletedNotice>>
 <<trFlash>>
 
-建筑师摊开孤儿院的图纸，指尖沿着空地的边线慢慢划。<br><br>
+建筑师摊开孤儿院的图纸，拿铅笔沿着空地边缘描了两道虚线。<br><br>
 你手上有木材 <<print trRanchWoodCount()>> 段、石头 <<print trRanchStoneCount()>> 块、<<printmoney trMoney()>>。<br><br>
 
 <<set _offers to trRanchBuildingOffers()>>
