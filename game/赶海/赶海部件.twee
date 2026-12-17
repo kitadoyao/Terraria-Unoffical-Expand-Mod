@@ -13,7 +13,10 @@
 <<if _stockTotal is 0>>
 <span class="gold">潮线边</span>　<i>你在潮线边翻了一阵，浪把沙子推平了，这一带暂时没有可捡的东西。</i>
 <<else>>
-<span class="gold">潮线边</span>　<span class="grey"><<print _stockRows.map(goods => goods.cn_name + " " + trStockGet("beach", goods.id)).join("、")>>，共 <<print _stockTotal>> 件</span><br>
+<span class="gold">潮线边</span>　<span class="grey">共 <<print _stockTotal>> 件</span><br>
+<<set _stockCells to _stockRows.map(goods => ({icon: trBagIcon(goods.id), cn_name: goods.cn_name, n: trStockGet("beach", goods.id)}))>>
+<<trBagGrid _stockCells "潮线边暂时没有可捡的东西。">>
+<br>
 <<link "顺着潮线翻找">><<run trBeachPick()>><<pass 15>><<goto "Beach">><</link>>
 <</if>>
 </div>
@@ -30,7 +33,8 @@
 <<if _bagTotal is 0>>
 <i>你手上没有海货，筐底空着。退潮的海滩上能捡到。</i>
 <<else>>
-<<print _bagRows.map(row => row.cn_name + " " + row.n).join("、")>><br>
+<<trBagGrid _bagRows "筐底空着。">>
+<br>
 <<link "摆出去卖">><<run trBeachSell()>><<goto "Connudatus Street">><</link>>
 <</if>>
 </div>

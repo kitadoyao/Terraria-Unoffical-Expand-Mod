@@ -237,14 +237,6 @@ maplebirch.define("mod.mine", {
         });
 
         // 入场条件：累计租金或新增的四种替代条件之一，矿场尚未开工。
-        maplebirch.dynamic.regStateEvent("append", "tr:mineEntry", {
-            output: "trMinePlanEntryCard",
-            cond: () => {
-                const mine = trMinePlanEnsure();
-                return trMinePlanUnlocked() && mine.stage < 2;
-            },
-            extra: { passage: ["Orphanage"] },
-        });
 
         // 进入垃圾填埋场后留下永久标记，后续可从矿坑计划的替代入口进入。
         maplebirch.dynamic.regStateEvent("gate", "tr:mineLandfillSeen", {
@@ -256,17 +248,6 @@ maplebirch.define("mod.mine", {
             priority: 2,
         });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:mineGate", {
-            output: "trMineGateLink",
-            cond: () => {
-                const mine = trMinePlanEnsure();
-                if (mine.stage < 2) return false;
-
-                const stockState = trMineStockEnsure();
-                return trToday() >= stockState.groundUntil;
-            },
-            extra: { passage: ["Barb Street"] },
-        });
 
         // 开工之后旷课不计过：人正在矿上上工，性质不同于逃学。
         // 实现上清空原版的两个计数，time.js 保持原状。

@@ -136,4 +136,10 @@
 	<span class="gold bold">海货</span><br>
 	<<set _bagRows to trBagBeach()>>
 	<<trBagGrid _bagRows "身上没有海货。">>
+	<br>
+	<span class="gold bold">瓶子与水</span><br>
+	<<set _bagRows to trAlchemySupplyRows()>>
+	<<trBagGrid _bagRows "没有空瓶、瓶装水，也没有可替代的瓶装体液。">>
+	<br>
+	<<trAlchemyBagPotions>>
 <</widget>>

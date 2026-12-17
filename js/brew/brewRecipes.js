@@ -9,7 +9,7 @@ setup.trBrewRecipes = [
         cn_name: "苹果果酒",
         ings: { apple: 12 },
         icon: "brew-apple-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "blackberry_fruitwine",
@@ -17,7 +17,7 @@ setup.trBrewRecipes = [
         cn_name: "黑莓果酒",
         ings: { blackberry: 30 },
         icon: "brew-blackberry-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "pear_fruitwine",
@@ -25,7 +25,7 @@ setup.trBrewRecipes = [
         cn_name: "梨子果酒",
         ings: { pear: 12 },
         icon: "brew-pear-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "strawberry_fruitwine",
@@ -33,7 +33,7 @@ setup.trBrewRecipes = [
         cn_name: "草莓果酒",
         ings: { strawberry: 12 },
         icon: "brew-strawberry-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "blood_lemon_fruitwine",
@@ -41,7 +41,7 @@ setup.trBrewRecipes = [
         cn_name: "血柠果酒",
         ings: { blood_lemon: 8 },
         icon: "brew-blood-lemon-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "orange_fruitwine",
@@ -49,7 +49,7 @@ setup.trBrewRecipes = [
         cn_name: "橙子果酒",
         ings: { orange: 8 },
         icon: "brew-orange-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "date_fruitwine",
@@ -57,7 +57,7 @@ setup.trBrewRecipes = [
         cn_name: "椰枣果酒",
         ings: { date: 10 },
         icon: "brew-date-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "lime_fruitwine",
@@ -65,7 +65,7 @@ setup.trBrewRecipes = [
         cn_name: "青柠果酒",
         ings: { lime: 6, sugar: 8 },
         icon: "brew-lime-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "wheat_ale",
@@ -73,7 +73,7 @@ setup.trBrewRecipes = [
         cn_name: "小麦艾尔酒",
         ings: { wheat: 12 },
         icon: "white_wine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "oat_stout",
@@ -81,7 +81,7 @@ setup.trBrewRecipes = [
         cn_name: "燕麦世涛",
         ings: { oats: 6, sugar: 12 },
         icon: "white_wine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "honey_mead",
@@ -89,7 +89,7 @@ setup.trBrewRecipes = [
         cn_name: "蜂蜜酒",
         ings: { honey: 60, lemon: 6 },
         icon: "honey",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "potato_spirit",
@@ -97,7 +97,7 @@ setup.trBrewRecipes = [
         cn_name: "马铃薯烈酒",
         ings: { potato: 10, sugar: 6 },
         icon: "wolfbrew",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "rice_ale",
@@ -105,7 +105,7 @@ setup.trBrewRecipes = [
         cn_name: "米艾尔",
         ings: { rice: 12 },
         icon: "white_wine",
-        des: "请适度饮酒"
+        des: ""
     },
 ];
 
@@ -116,7 +116,7 @@ setup.trBrewForestRecipes = [
         cn_name: "葡萄柚果酒",
         ings: { grapefruit: 10 },
         icon: "brew-grapefruit-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "apricot_fruitwine",
@@ -124,7 +124,7 @@ setup.trBrewForestRecipes = [
         cn_name: "杏子果酒",
         ings: { apricot: 10 },
         icon: "brew-apricot-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "coconut_fruitwine",
@@ -132,7 +132,7 @@ setup.trBrewForestRecipes = [
         cn_name: "椰子果酒",
         ings: { coconut: 6, sugar: 8 },
         icon: "brew-coconut-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "pineapple_fruitwine",
@@ -140,7 +140,7 @@ setup.trBrewForestRecipes = [
         cn_name: "菠萝果酒",
         ings: { pineapple: 6 },
         icon: "brew-pineapple-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "mango_fruitwine",
@@ -148,7 +148,7 @@ setup.trBrewForestRecipes = [
         cn_name: "芒果果酒",
         ings: { mango: 6 },
         icon: "brew-mango-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "elderberry_fruitwine",
@@ -156,7 +156,7 @@ setup.trBrewForestRecipes = [
         cn_name: "接骨木果酒",
         ings: { elderberry: 6 },
         icon: "brew-elderberry-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "blackcurrant_fruitwine",
@@ -164,7 +164,7 @@ setup.trBrewForestRecipes = [
         cn_name: "黑醋栗果酒",
         ings: { blackcurrant: 6, sugar: 6 },
         icon: "brew-blackcurrant-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "blood_orange_fruitwine",
@@ -172,7 +172,7 @@ setup.trBrewForestRecipes = [
         cn_name: "血橙果酒",
         ings: { blood_orange: 6 },
         icon: "brew-blood-orange-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "rambutan_fruitwine",
@@ -180,7 +180,7 @@ setup.trBrewForestRecipes = [
         cn_name: "红毛丹果酒",
         ings: { rambutan: 6 },
         icon: "brew-rambutan-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "dragonfruit_fruitwine",
@@ -188,7 +188,7 @@ setup.trBrewForestRecipes = [
         cn_name: "火龙果果酒",
         ings: { dragonfruit: 4, lemon: 2 },
         icon: "brew-dragonfruit-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "starfruit_fruitwine",
@@ -196,7 +196,7 @@ setup.trBrewForestRecipes = [
         cn_name: "杨桃果酒",
         ings: { starfruit: 6 },
         icon: "brew-starfruit-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "pomegranate_fruitwine",
@@ -204,7 +204,7 @@ setup.trBrewForestRecipes = [
         cn_name: "石榴果酒",
         ings: { pomegranate: 6, wheat: 4 },
         icon: "brew-pomegranate-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "glowshroom_liqueur",
@@ -212,7 +212,7 @@ setup.trBrewForestRecipes = [
         cn_name: "发光蘑菇药酒",
         ings: { glowshroom: 5 },
         icon: "ghostbrew",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "peach_fruitwine",
@@ -220,7 +220,7 @@ setup.trBrewForestRecipes = [
         cn_name: "桃子果酒",
         ings: { peach: 10 },
         icon: "brew-peach-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "banana_fruitwine",
@@ -228,7 +228,7 @@ setup.trBrewForestRecipes = [
         cn_name: "香蕉果酒",
         ings: { banana: 8, sugar: 6 },
         icon: "brew-banana-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "cherry_fruitwine",
@@ -236,7 +236,7 @@ setup.trBrewForestRecipes = [
         cn_name: "樱桃果酒",
         ings: { cherry: 10 },
         icon: "brew-cherry-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
     {
         id: "plum_fruitwine",
@@ -244,6 +244,6 @@ setup.trBrewForestRecipes = [
         cn_name: "李子果酒",
         ings: { plum: 10 },
         icon: "brew-plum-fruitwine",
-        des: "请适度饮酒"
+        des: ""
     },
 ];

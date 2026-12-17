@@ -76,6 +76,8 @@ const trStockCatalog = [
     { cat: "ore", ids: () => trSafeIds(() => trListIds(setup.trSmeltOre.LIST)) },
     { cat: "ingot", ids: () => trSafeIds(() => trListIds(setup.trIngot.LIST)) },
     { cat: "pane", ids: () => ["pane"] },
+    { cat: "bottle", ids: () => ["glass_bottle"] },
+    { cat: "water", ids: () => ["bottled_water"] },
     { cat: "stained", ids: () => trSafeIds(() => trListIds(setup.trStainedGlass.LIST)) },
     { cat: "gem", ids: () => trSafeIds(() => trListIds(setup.trMineGem.LIST)) },
     { cat: "geode", ids: () => ["geode"] },

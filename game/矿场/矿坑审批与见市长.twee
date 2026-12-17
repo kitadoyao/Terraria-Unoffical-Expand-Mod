@@ -8,11 +8,11 @@
 <div>
 <<link [[贝利在门厅里等着|矿坑计划]]>><</link>><br>
 <<if setup.trMine.ITEMS.every(function (x) { return _minePlan.paid[x.id]; })>>
-<span class="grey">五张回执都齐了，压在他公文包的最底下。</span>
+<span class="grey">五张回执都齐了，压在公文包的最底下。</span>
 <<elseif _minePlan.stage gte 1>>
-<span class="grey">审批的钱交了一半，他记账比收租还仔细。</span>
+<span class="grey">审批的钱交了一半，账目记得比收租还仔细。</span>
 <<else>>
-<span class="grey">他没有像平时那样催租，只是把一张折起来的纸按在门厅的桌上，示意你过去。</span>
+<span class="grey">贝利没提租金，把一张折起来的纸按在门厅桌上，示意你过去。</span>
 <</if>>
 </div>
 <</widget>>
@@ -38,7 +38,7 @@
 	<<for _planItem range setup.trMine.ITEMS>>
 		<<capture _planItem>>
 		<div>
-			<span class="gold"><<print _planItem.cn_name>></span><br>
+			<span class="gold"><<if _planItem.icon>><img class="icon" @src="_planItem.icon"><</if>> <<print _planItem.cn_name>></span><br>
 			<span class="gold"><<print trPounds(_planItem.cost)>></span>　<<if _minePlan.paid[_planItem.id]>><span class="green">已付</span><<elseif $money gte _planItem.cost>><<link "支付">><<run trMinePlanPay(_planItem.id)>><<updatesidebarmoney>><<replace #trMineUI>><<trMinePlanPanel>><</replace>><</link>><<else>><span class="grey">钱不够</span><</if>><br>
 			<span class="grey"><<print _planItem.des>></span>
 		</div>
@@ -70,10 +70,10 @@
 <<set _minePlan to trMinePlanEnsure()>>
 
 <div>
-你走进门厅，里面没别人。贝利蹲在墙根，公文包横在膝上，包口露出一角硬纸；他没有开口要钱。
+你走进门厅，里面没别人。贝利站在楼梯口，公文包放在脚边，包口露出一角硬纸；贝利没提钱。
 </div>
 <div>
-贝利把那张手绘平面图摊平，指尖点过岔口：“矿早关了，底下还有东西。你出钱，我就找人把章盖齐。”他把笔递过来，笔帽已经拔掉。
+贝利把那张手绘平面图摊平，指尖点过岔口：“矿早关了，底下还有东西。你出钱，我就找人把章盖齐。”贝利把笔递过来，笔帽已经拔掉。
 </div>
 
 <div id="trMineUI"><<trMinePlanPanel>></div>
@@ -91,15 +91,15 @@
 <<if !_paymentResult.ok>>
 <<if _paymentResult.reason is "poor">>
 你把口袋翻了一遍，又数了一遍。差的不是一点。<br><br>
-<span class="grey">贝利没有催，只是把纸收回公文包，扣上搭扣。“凑齐了再来。”</span><br><br>
+<span class="grey">贝利把纸收回公文包，扣上搭扣。“凑齐了再来。”</span><br><br>
 <<else>>
-他把纸收回去的时候你已经签过字了。<br><br>
+贝利把纸收回去的时候你已经签过字了。<br><br>
 <</if>>
 <<link [[先回门厅|Orphanage]]>><</link>>
 <<else>>
-你把钱放在桌上，没有数，一叠一叠摞着。贝利也没有数，他只是用手指按着，一叠一叠拢过去，动作比平时慢。纸钞摞齐了，他拿手背在钱堆上按了按。<br><br>
-“五张回执，一次给完。”他把回执按顺序排好，收进公文包，“省得你一趟一趟跑。”<br><br>
-他把公文包夹到腋下，手搭在门把上：“市政厅。现在就走。别迟到。”<br><br>
+你把钱放在桌上，一叠一叠摞好。贝利伸手拢过去，拇指在纸边碾了碾，动作比平时慢。纸钞摞齐了，贝利拿手背压住。<br><br>
+“五张回执，一次给完。”贝利把回执按顺序排好，收进公文包，“省得你一趟一趟跑。”<br><br>
+贝利把公文包夹到腋下，手搭在门把上：“市政厅。现在就走。别迟到。”<br><br>
 <span class="gold">- <<printmoney _paymentResult.paid>></span><br><br>
 <<link [[回门厅|Orphanage]]>><</link>>
 <</if>>
@@ -121,13 +121,13 @@
 你们沿着铺着深红地毯的走廊走到市长办公室外，等了一会儿。奎恩市长出来时先接过回执，翻到最后一页看了一眼，才转向你。
 </div>
 <div>
-她把银勺搁在杯沿上，勺柄轻轻一响，才朝你转过脸：“年轻人肯为这个镇子出钱，难得；长得也顺眼。”她举起杯子，“恭喜你成为股东。”
+奎恩把银勺搁在杯沿上，勺柄轻轻一响，才朝你转过脸：“年轻人肯为这个镇子出钱，难得；长得也顺眼。”奎恩举起杯子，“恭喜你成为股东。”
 </div>
 <div>
 你喝了一口，杯子里的东西是温的。贝利站在侧后方半步，拇指刮着公文包提手，什么也没说。
 </div>
 <div>
-回程的路上他才开口：“学校那边不用天天去了，倒钩街那边有事要你盯着。房租按股东算，每周交一半。别到处说。对了，矿上的人比较⋯⋯热情。”
+回程的路上贝利才开口：“倒钩街那边有事要你盯着。房租按股东算，每周交一半。别到处说。对了，矿上的人比较⋯⋯热情。”
 </div>
 
 <div>

@@ -78,10 +78,5 @@ maplebirch.define("mod.meteor", {
             priority: 11,
         });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:meteorCrater", {
-            output: "trMeteorCraterLink",
-            cond: () => trMeteorEnsure().crater,
-            extra: { passage: ["Lake Shore"] },
-        });
     },
 });

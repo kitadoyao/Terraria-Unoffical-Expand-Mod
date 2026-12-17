@@ -67,6 +67,7 @@ function trBuildTreeRows(forest) {
         treeRows.push({
             id: tree.id,
             cn_name: tree.cn_name,
+            iconHtml: trIconTag("sapling-" + tree.id, 24),
             count: treeCount,
             matureCount,
             open: trForestWindowOpen(tree),
@@ -276,22 +277,8 @@ maplebirch.define("mod.forest", {
         maplebirch.dynamic.regTimeEvent("onWeek", "tr:forestWeeklyYield", {
             action: () => trForestSettle(),
         });
-        maplebirch.dynamic.regStateEvent("append", "tr:forestEntry", {
-            output: "trForestEntry",
-            cond: () => true,
-            extra: { passage: ["Town Hall Wait"] },
-        });
 
         // 承租判定取“sites 非空”与 contract 为真的并集，旧存档可能只写了前者。
-        maplebirch.dynamic.regStateEvent("append", "tr:forestLandEntry", {
-            output: "trForestLandEntry",
-            cond: () => {
-                const forest = trForestEnsure();
-                if (forest.sites.length > 0) return true;
-                return forest.contract === true;
-            },
-            extra: { passage: ["Forest"] },
-        });
 
         // 周欠账补算：时间事件未触发时（读档、跳周），本页补一次结算并给出提示。
         maplebirch.dynamic.regStateEvent("gate", "tr:forestWeekly", {
@@ -340,4 +327,3 @@ maplebirch.define("mod.forest", {
         });
     },
 });
-

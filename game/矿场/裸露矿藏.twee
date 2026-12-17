@@ -4,7 +4,7 @@
 <<run trOutcropMaybeSpawn()>>
 <<set _outcrop to trOutcropCurrent()>>
 <<if _outcrop>>
-<div class="gold">荒原的搜寻找到了裸露的矿脉：<<print setup.trOutcrop.REGIONS[_outcrop.region].cn_name>>，<<print _outcrop.cn_name>>。<<link [[查看|裸露矿藏]]>><</link>></div>
+<div class="gold">荒原的搜寻找到了裸露的矿脉：<<if _outcrop.icon>><img class="icon" @src="_outcrop.icon"><</if>> <<print setup.trOutcrop.REGIONS[_outcrop.region].cn_name>>，<<print _outcrop.cn_name>>。<<link [[查看|裸露矿藏]]>><</link>></div>
 <</if>>
 <</widget>>
 
@@ -13,13 +13,13 @@
 <<set _outcrop to trOutcropCurrent()>>
 <<trFlash>>
 <<if _outcrop>>
-<<print _outcrop.cn_name>>的矿脉露出地面，石缝里还嵌着 <<print _outcrop.remaining>> 块矿石。<br><br>
+<<if _outcrop.icon>><img class="icon" @src="_outcrop.icon"><</if>> <<print _outcrop.cn_name>>的矿脉露出地面，石缝里还嵌着 <<print _outcrop.remaining>> 块矿石。<br><br>
 <<if trPickaxeCount() gt 0>>
 <<link "用镐敲开矿脉">><<run trOutcropMine()>><<goto "裸露矿藏">><</link>>　你手上有 <<print trPickaxeCount()>> 把镐。<br><br>
 <<else>>
 你用手抠了抠，矿石纹丝不动。<br><br>
 <</if>>
 <<else>>
-矿脉已经空了，只剩下一地碎石。<br><br>
+矿脉已经空了，地上留着碎石。<br><br>
 <</if>>
 <<link [[回荒原|Moor]]>><</link>><br>

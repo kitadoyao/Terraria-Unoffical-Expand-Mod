@@ -42,11 +42,6 @@ window.trJewelRefuseOre = trJewelRefuseOre;
 maplebirch.define("mod.jewel", {
     dependencies: [],
     Init() {
-        maplebirch.dynamic.regStateEvent("append", "tr:jewelEntry", {
-            output: "trJewelEntry",
-            cond: () => true,
-            extra: { passage: ["Shopping Centre"] },
-        });
     },
 });
 

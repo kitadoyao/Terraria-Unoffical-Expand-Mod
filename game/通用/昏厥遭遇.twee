@@ -108,7 +108,7 @@
    胜、负、空场三条分支统一穿衣并结束战斗，endevent 清空 NPC 槽位。 %/
 <<set $outside to 0>><<effects>>
 <<if $tr_faint_face is "won">>
-他们没再靠近。你沿着墙慢慢滑坐下去，听见自己的呼吸一点点稳下来。<br><br>
+他们没再靠近。你沿着墙慢慢滑坐下去，呼吸慢慢匀了。<br><br>
 <<stress 12>><<gstress>><<tiredness 3>><<ltiredness>>
 <<elseif $tr_faint_face is "empty">>
 你把自己从地上撑起来，周围没有人，拍掉衣服上的灰。<br><br>

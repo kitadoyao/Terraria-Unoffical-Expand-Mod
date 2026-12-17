@@ -1,0 +1,70 @@
+:: 炼药部件 [widget]
+
+/% 炼药系统的入口与局部界面：商店事故事件、地下室入口、浴室灌水、
+   超市买水，以及背包里的药水格。 %/
+
+<<widget "trAlchemyShopGate">>
+<<if trAlchemyAccidentDue()>><<goto "炼药事故">><</if>>
+<</widget>>
+
+<<widget "trAlchemyBasementEntry">>
+<<if trAlchemyEnsure().basement>>
+<div class="trAlchemyBasementEntry">
+<<if trAlchemyBasementBlocked()>>
+<span class="grey"><img class="icon" src="img/misc/icon/basement-door.png"> 柜台后的窄门关着，楼下没有灯光。</span>
+<<else>>
+<img class="icon" src="img/misc/icon/basement-door.png"> 柜台后的窄门虚掩着，门后有段向下的楼梯。<<link [[下到地下室|格威兰的地下室]]>><</link>>
+<</if>>
+</div>
+<</if>>
+<</widget>>
+
+<<widget "trAlchemyBottleFill">>
+<<if trAlchemyBottleCount() gt 0>>
+水龙头边　<img class="icon" src="img/misc/icon/items/Glass_Bottle.png"> 玻璃瓶 <<print trAlchemyBottleCount()>> 只　
+<img class="icon" src="img/misc/icon/items/Bottled_Water.png"> 瓶装水 <<print trStockGet("water", "bottled_water")>> 瓶
+　<<link "灌一瓶水">><<run trAlchemyFillWater()>><<replace "#trAlchemyBottleFill">><<trAlchemyBottleFill>><</replace>><</link>>
+<br>
+<</if>>
+<</widget>>
+
+<<widget "trAlchemyBottleFillHost">>
+<span id="trAlchemyBottleFill"><<trAlchemyBottleFill>></span>
+<</widget>>
+
+<<widget "trAlchemySupermarketEntry">>
+冷柜边　<img class="icon" src="img/misc/icon/items/Bottled_Water.png"> 瓶装水　<span class="gold">£1/瓶</span>　现有 <<print trStockGet("water", "bottled_water")>> 瓶
+<<if trMoney() gte 100>>　<<link "买一瓶">><<run trAlchemyBuyWater(1)>><<replace "#trAlchemySupermarketWater">><<trAlchemySupermarketEntry>><</replace>><</link>><<else>>　<span class="grey">钱不够</span><</if>>
+<br>
+<</widget>>
+
+<<widget "trAlchemySupermarketEntryHost">>
+<span id="trAlchemySupermarketWater"><<if Time.dayState isnot "night">><<trAlchemySupermarketEntry>><</if>></span>
+<</widget>>
+
+<<widget "trAlchemyBagPotions">>
+<span class="gold bold">药水</span><br>
+<<set _alchemyPotionRows to trAlchemyPotionRows()>>
+<<if _alchemyPotionRows.length lt 1>>
+<i>没有药水。</i><br>
+<<else>>
+<div class="terraInventory">
+	<<for _alchemyPotion range _alchemyPotionRows>>
+		<<capture _alchemyPotion>>
+			<div class="terraItem" @tooltip="_alchemyPotion.cn_name">
+				<div class="terraIcon"><img class="icon" @src="_alchemyPotion.icon"></div>
+				<div class="terraDivider"></div>
+				<<print _alchemyPotion.n>>
+				<div class="terraDivider"></div>
+				<div class="terraLinks">
+					<<if _alchemyPotion.status is "active">><span class="green">生效中</span>
+					<<elseif _alchemyPotion.status is "armed">><span class="green">待遭遇</span>
+					<<else>><<link "饮用">><<run trAlchemyUsePotion(_alchemyPotion.key)>><<replace #customOverlayContent>><<trBagMaterials>><</replace>><</link>>
+					<</if>>
+				</div>
+			</div>
+		<</capture>>
+	<</for>>
+</div>
+<</if>>
+<</widget>>

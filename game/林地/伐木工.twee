@@ -35,7 +35,7 @@
 <<for _forestTree range _forestUi.treeRows>>
 <<capture _forestTree>>
 <<if _forestTree.unlocked>>
-· <<print _forestTree.cn_name>>苗　<<print _forestTree.windowText>>可收　<<for _fruitKey range _forestTree.fruits>><<print setup.trForestGoods[_fruitKey].cn_name>><<if _fruitKey isnot _forestTree.fruits[_forestTree.fruits.length - 1]>>、<</if>><</for>><<if _forestTree.wood isnot "">>、<<print setup.trForestGoods[_forestTree.wood].cn_name>><<else>>（不出木料）<</if>><br>
+· <<print _forestTree.iconHtml>> <<print _forestTree.cn_name>>苗　<<print _forestTree.windowText>>可收　<<for _fruitKey range _forestTree.fruits>><<print setup.trForestGoods[_fruitKey].cn_name>><<if _fruitKey isnot _forestTree.fruits[_forestTree.fruits.length - 1]>>、<</if>><</for>><<if _forestTree.wood isnot "">>、<<print setup.trForestGoods[_forestTree.wood].cn_name>><<else>>（不出木料）<</if>><br>
 <</if>>
 <</capture>>
 <</for>>

@@ -190,11 +190,6 @@ maplebirch.define("mod.brew", {
         });
 
         // 作坊挂在原版阁楼段落，阁楼层本身没有其他内容。
-        maplebirch.dynamic.regStateEvent("append", "tr:loftWorkshop", {
-            output: "trLoftWorkshop",
-            cond: () => true,
-            extra: { passage: ["Orphanage Loft"] },
-        });
 
         // 原版阁楼要靠一次随机家庭事件才解锁路径。此处只记录该路径已通，
         // 阁楼的其他支线（厨房、实验室、Whitney 的布置）各有条件，不在此处理。

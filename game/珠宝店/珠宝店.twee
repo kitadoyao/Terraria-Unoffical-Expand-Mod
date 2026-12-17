@@ -37,7 +37,7 @@
 </div>
 
 <div>
-<span class="gold">收购</span>　<span class="grey"><<terraPronoun>>看一眼就定价，付现钱，不问是不是偷来的；赃货比新货更听话。</span><br>
+<span class="gold">收购</span>　<span class="grey"><<terraPronoun>>看一眼就定价，付现钱，不问来路。</span><br>
 <<if _trJewelRows.sell.length is 0>>
 <i>你身上没有<<terraPronoun>>收的宝石。</i>
 <<else>>

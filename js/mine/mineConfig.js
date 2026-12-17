@@ -94,11 +94,11 @@ setup.trMine = {
     RENT_GATE: 600000,
 
     ITEMS: [
-        { id: "consult", name: "consult", cn_name: "预申请咨询费", cost: 120000, short: "咨", des: "把材料递给规划局之前，先找人看一眼有没有硬伤。" },
-        { id: "planner", name: "planner", cn_name: "规划顾问", cost: 1000000, short: "规", des: "一个说话很慢的男人，收费按小时，不保证结果。" },
-        { id: "survey", name: "survey", cn_name: "水文地质与环境评估", cost: 3000000, short: "测", des: "抽水、钻探、采样。报告厚得像砖头，没有一页是给外行看的。" },
-        { id: "apply", name: "apply", cn_name: "正式规划申请", cost: 380000, short: "申", des: "表格、附图、公告期。窗口后面的人连头都没抬。" },
-        { id: "bribe", name: "bribe", cn_name: "贝利的“贿赂”", cost: 500000, short: "贿", des: "他没解释这钱给谁。你也知道自己没资格问。" },
+        { id: "consult", name: "consult", cn_name: "预申请咨询费", cost: 120000, short: "咨", icon: "img/misc/icon/manila-envelope.png", des: "把材料递给规划局之前，先找人看一眼有没有硬伤。" },
+        { id: "planner", name: "planner", cn_name: "规划顾问", cost: 1000000, short: "规", icon: "img/misc/icon/field-office.png", des: "一个说话很慢的男人，收费按小时，不保证结果。" },
+        { id: "survey", name: "survey", cn_name: "水文地质与环境评估", cost: 3000000, short: "测", icon: "img/misc/icon/investigate.png", des: "抽水、钻探、采样。报告厚得像砖头，没有一页是给外行看的。" },
+        { id: "apply", name: "apply", cn_name: "正式规划申请", cost: 380000, short: "申", icon: "img/misc/icon/assignment.png", des: "表格、附图、公告期。窗口后面的人连头都没抬。" },
+        { id: "bribe", name: "bribe", cn_name: "贝利的“贿赂”", cost: 500000, short: "贿", icon: "img/misc/icon/cash-register.png", des: "用旧信封包着，封口没有写字。" },
     ],
 
     // 账簿线索阈值 £10,000。该值按累计出货额计，与审批支出分属两个口径，互不抵扣。

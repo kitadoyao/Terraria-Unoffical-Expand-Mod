@@ -1,0 +1,73 @@
+:: 地点入口重排部件 [widget]
+
+/% 这些入口原先通过 append 挂在页面最底部，且会跟着无关段落一起出现。
+    现在由 TweeReplacer 在对应地点的描述之后调用，条件与原 append 事件保持一致。 %/
+
+<<widget "trHostOrphanageEntries">>
+<<if trMinePlanUnlocked() and trMinePlanEnsure().stage lt 2>><<trMinePlanEntryCard>><</if>>
+<<trRanchOrphanageEntry>>
+<</widget>>
+
+<<widget "trHostBarbEntries">>
+<<if trMinePlanEnsure().stage gte 2 and trToday() gte trMineStockEnsure().groundUntil>><<trMineGateLink>><</if>>
+<<trArchitectEntry>>
+<</widget>>
+
+<<widget "trHostElkEntries">>
+<<trGlassEntry>>
+<<trSmeltEntry>>
+<</widget>>
+
+<<widget "trHostShoppingEntries">>
+<<trJewelEntry>>
+<</widget>>
+
+<<widget "trHostBeachEntries">>
+<<trBeachPick>>
+<<if trPickleEnsure().stage gte 1 and trPickleStallOpen() and trStockIds("pickle").length gt 0>><<trPickleStall>><</if>>
+<</widget>>
+
+<<widget "trHostConnudatusEntries">>
+<<if trBeachStallOpen()>><<trBeachStall>><</if>>
+<</widget>>
+
+<<widget "trHostLoftEntries">>
+<<trLoftWorkshop>>
+<</widget>>
+
+<<widget "trHostTownHallWaitEntries">>
+<<trForestEntry>>
+<</widget>>
+
+<<widget "trHostForestEntries">>
+<<trForestLandEntry>>
+<</widget>>
+
+<<widget "trHostLakeShoreEntries">>
+<<trMeteorCraterLink>>
+<</widget>>
+
+<<widget "trHostPubEntries">>
+<<trTavernEntry>>
+<<trBrewPubEntry>>
+<<trMeetHint>>
+<</widget>>
+
+<<widget "trHostRobinRoomEntries">>
+<<if trPickleEnsure().stage is 0 and window.getRobinLocation() is "orphanage" and trPickleGateCheck().length is 0>><<trPickleInvite>><</if>>
+<<if trPickleEnsure().stage gte 1 and window.getRobinLocation() is "orphanage">><<trPickleEntry>><</if>>
+<<if trPickleEnsure().stage is 0 and window.getRobinLocation() is "orphanage" and trPickleGateCheck().length gt 0>><<trPickleHint>><</if>>
+<</widget>>
+
+<<widget "trHostParkEntries">>
+<<if trPickleEnsure().stage gte 1 and trPickleStallOpen() and trStockIds("pickle").length gt 0>><<trPickleStall>><</if>>
+<</widget>>
+
+<<widget "trHostSupermarketEntries">>
+<<trAlchemySupermarketEntryHost>>
+<<if trPickleEnsure().stage gte 1>><<trPickleJars>><</if>>
+<</widget>>
+
+<<widget "trHostRidingSchoolEntries">>
+<<if Time.dayState isnot "night" and Time.hour isnot $closinghour and Array.isArray(V.remySeen) and V.remySeen.includes("riding_school")>><<trRanchRidingEntry>><</if>>
+<</widget>>

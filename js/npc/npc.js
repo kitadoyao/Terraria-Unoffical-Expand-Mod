@@ -57,27 +57,9 @@ maplebirch.define("mod.tavernkeep", {
     dependencies: [],
     // 在酒吧页面插入老板的入口卡片。
     Init() {
-        maplebirch.dynamic.regStateEvent("append", "tr:tavernEntry", {
-            output: "trTavernEntry",
-            cond: () => true,
-            extra: { passage: ["Pub"] },
-        });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:pubEntry", {
-            output: "trBrewPubEntry",
-            cond: () => true,
-            extra: { passage: ["Pub"] },
-        });
 
         // 条件不足的文案由 trMeetHint 在 twee 侧拼出。
-        maplebirch.dynamic.regStateEvent("append", "tr:meetHint", {
-            output: "trMeetHint",
-            cond: () => {
-                trNpcEnsure();
-                return V.tr_tavern_intro !== true;
-            },
-            extra: { passage: ["Pub"] },
-        });
 
         // 与依赖 mod 的 terraOptions 同一接法，把性别开关挂到 Options 面板。
         if (maplebirch.tool && typeof maplebirch.tool.addTo === "function") {

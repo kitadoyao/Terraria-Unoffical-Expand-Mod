@@ -8,13 +8,13 @@
 <<if _actionResult>>
 <div><span class="gold"><<switch _actionResult.code>>
 <<case "brew.noRecipe">>没有这张配方。
-<<case "brew.noKeg">>还没有酒桶，先拿几段木材箍一只。
-<<case "brew.kegsBusy">><<print _actionResult.kegs>> 只酒桶都在发酵，等出酒或再箍一只。
+<<case "brew.noKeg">>还没有酒桶。
+<<case "brew.kegsBusy">><<print _actionResult.kegs>> 只酒桶都在发酵。
 <<case "brew.missing">>原料不够：<<for _resultItem range _actionResult.missing>><<print _resultItem.cn_name>> 还差 <<print _resultItem.lack>><</for>>。
 <<case "brew.takeFail">>原料不够，这批没投。
 <<case "brew.started">>投料“<<print _actionResult.cn_name>>”，占 1 只桶，<<print _actionResult.days>> 天后出 <<print _actionResult.bottles>> 瓶。
 <<case "keg.max">>一口气箍不了更多，<<print _actionResult.max>> 只已经是上限。
-<<case "keg.noWood">>木材不够，一只酒桶要 <<print _actionResult.need>> 段。木料靠砍伐成材树或到棚屋购买。
+<<case "keg.noWood">>木材不够，一只酒桶要 <<print _actionResult.need>> 段。
 <<case "keg.made">>箍好一只酒桶，现在共 <<print _actionResult.count>> 只。
 <<case "pub.noRecipe">>没有这种酒。
 <<case "pub.none">>手上没有这种酒。
@@ -28,11 +28,11 @@
 <<case "pickle.noIngredients">>料不够，这些没做。
 <<case "pickle.made">><<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>做好，<<print _actionResult.days>> 天后能取。<<if _actionResult.capped gt 0>>（最多 <<print _actionResult.capped>> <<print _actionResult.unit>>，按上限做了）<</if>><<if _actionResult.jars ne null>>罐子用掉 <<print _actionResult.count>> 只，还剩 <<print _actionResult.jars>> 只。<</if>>
 <<case "pickle.settled">><<if _actionResult.due.length gt 0>><<for _resultItem range _actionResult.due>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>到日子了，收进箱子<</if>><<if _actionResult.sold gt 0>><<if _actionResult.due.length gt 0>>；<</if>>罗宾替你出了 <<print _actionResult.sold>> 件，收回 <<printmoney _actionResult.income>><</if>>。
-<<case "pickle.closed">>这会儿摆不开：不在滩上、天不好，或者不是周末和假期。
+<<case "pickle.closed">>这会儿摆不开。
 <<case "pickle.crowded">>今天的客人买得差不多了，剩下的留在箱里。
 <<case "pickle.empty">>箱子里空着，没东西可摆。
 <<case "pickle.sold">>卖出 <<print _actionResult.bottles>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>），收回 <<printmoney _actionResult.income>>。
-<<case "beach.empty">>潮线边只剩被浪推平的沙，这一带暂时没有可捡的东西。
+<<case "beach.empty">>潮线边被浪推平了，这一带没有可捡的东西。
 <<case "beach.picked">>捡到 <<print _actionResult.count>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>）。
 <<case "beach.closed">>摊位这会儿不收：开摊是 <<print setup.trBeach.stall.open>> 点到 <<print setup.trBeach.stall.close>> 点。
 <<case "beach.crowded">>今天的客人买够了，剩下的留在筐里。
@@ -40,7 +40,7 @@
 <<case "beach.sold">>卖出 <<print _actionResult.count>> 件（<<for _resultItem range _actionResult.parts>><<print _resultItem.cn_name>> <<print _resultItem.count>> <<print _resultItem.unit>><</for>>），收回 <<printmoney _actionResult.income>>。
 <<case "pickle.consignEmpty">>箱子里没有东西可交。
 <<case "pickle.consigned">>把 <<print _actionResult.bottles>> 件交给罗宾带上摊，一件一件地出——每件按定价的 <<print _actionResult.pct>>% 结，一天最多出手 <<print _actionResult.perDay>> 件。
-<<case "dryer.noStage">>这门手艺还没人教过你，机器先不急。
+<<case "dryer.noStage">>这门手艺还没人教过你。
 <<case "dryer.noWood">>木料不够：要 <<print _actionResult.need>> 段，手上 <<print _actionResult.have>> 段。
 <<case "dryer.noRuby">>装机要 <<print _actionResult.need>> 颗红宝石，手上只有 <<print _actionResult.have>> 颗。
 <<case "dryer.done">>第 <<print _actionResult.count>> 台机器装好了，一炉合共 <<print _actionResult.cap>> 包。
@@ -73,10 +73,10 @@
 <<case "forest.buyPoor">>钱不够，<<print _actionResult.cn_name>> 还留在架上。
 <<case "forest.bought">>已购入 <<print _actionResult.cn_name>> 一份。
 <<case "forest.noTree">>架上还没有这样的苗。
-<<case "forest.noSeed">>手上没有 <<print _actionResult.sapling>>，可到棚屋购买。
+<<case "forest.noSeed">>手上没有 <<print _actionResult.sapling>>。
 <<case "forest.full">>界石以内的树位已登记满额。
 <<case "forest.planted">>在 <<print _actionResult.site>> 补植 <<print _actionResult.tree>> 一株。
-<<case "forest.noAxe">>手上没有斧头，棚屋有售。
+<<case "forest.noAxe">>手上没有斧头。
 <<case "axe.noRecipe">>没有这种工具的做法。
 <<case "axe.noIngot">><<print _actionResult.cn_name>>不够：打一把要 <<print _actionResult.need>> 锭，手上只有 <<print _actionResult.have>> 锭。
 <<case "axe.noWood">>木料不够：打一把要 <<print _actionResult.need>> 段，手上只有 <<print _actionResult.have>> 段。
@@ -97,9 +97,12 @@
 <<case "outcrop.mined">>从裸露的矿脉里敲下 <<print _actionResult.cn_name>> <<print _actionResult.count>> <<print _actionResult.unit>>。
 <<case "outcrop.noPick">>手里没有能凿开矿脉的工具。
 <<case "outcrop.none">>这里只剩碎石。
+<<case "alchemy.lack">>材料不齐，这瓶药没做成。
+<<case "alchemy.brewed">>炼出一瓶<<print _actionResult.cn_name>>。
+<<case "alchemy.bottleMade">>做好一只玻璃瓶。
 <<case "architect.noItem">>建筑师这里没有这种材料。
 <<case "ranch.noAnimal">>这里没有这种动物。
-<<case "ranch.noBuilding">>要买<<print _actionResult.cn_name>>，得先在孤儿院后院建好<<print _actionResult.building>>。
+<<case "ranch.noBuilding">>孤儿院后院还没有<<print _actionResult.building>>。
 <<case "ranch.full">><<print _actionResult.building>>已经满了（<<print _actionResult.capacity>> 个栏位）。
 <<case "ranch.busy">><<print _actionResult.cn_name>>的工程还在进行。
 <<case "ranch.max">><<print _actionResult.cn_name>>已经升到最高级。
@@ -109,15 +112,15 @@
 <<case "ranch.buildStarted">><<print _actionResult.cn_name>>已委托，材料交齐，<<print _actionResult.days>> 天后完工。
 <<case "ranch.bought">>买下<<print _actionResult.cn_name>>，付了 <<printmoney _actionResult.cost>>；<<print _actionResult.building>>现有 <<print _actionResult.have>>/<<print _actionResult.capacity>> 只。
 <<case "ranch.machineOwned">>畜棚里已经有一台挤奶机。
-<<case "ranch.machineNoCows">>畜棚里还没有奶牛，先买一头。
-<<case "ranch.machineLowDeviancy">>你对这种设备还提不起兴趣。异种癖再高一点，雷米才肯把挤奶机卖给你。
+<<case "ranch.machineNoCows">>畜棚里还没有奶牛。
+<<case "ranch.machineLowDeviancy">>雷米不肯把挤奶机卖给你。
 <<case "ranch.machineBought">>买下挤奶机，付了 <<printmoney _actionResult.price>>。它被搬进畜棚。
 <<case "ranch.noMachine">>畜棚里还没有挤奶机。
 <<case "ranch.noMilk">>现在没有足够的奶。
 <<case "ranch.noPenis">>你没有可用的阴茎。
 <<case "ranch.chastity">>带着贞操装置，接不上吸管。
 <<case "ranch.noSemen">>现在还取不出精液。
-<<case "ranch.harvested">>收了 <<print _actionResult.count>> 份<<print _actionResult.cn_name>>。<<if _actionResult.lewd>>这回免不了多看一眼，也免不了记住。<<else>><</if>>
+<<case "ranch.harvested">>收了 <<print _actionResult.count>> 份<<print _actionResult.cn_name>>。<<if _actionResult.lewd>>瓶子还带着体温。<<else>><</if>>
 <</switch>></span></div>
 <</if>>
 <</widget>>

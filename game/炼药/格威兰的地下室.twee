@@ -1,0 +1,12 @@
+:: 格威兰的地下室
+<<set $outside to 0>><<set $location to "forest_shop">><<effects>>
+<<if Time.dayState is "night">>
+	<<if trAlchemyBasementBlocked()>><<goto "Forest Shop">><<else>><<goto "格威兰很生气">><</if>>
+<</if>>
+
+<img class="icon" src="img/misc/icon/furniture_item/Alchemy_Table.png"> 楼梯下面比店里暖。炼药桌靠墙摆着，桌面上留着上次炸出来的焦痕，几只洗净的玻璃瓶排成一列，标签朝外。墙角还堆着没烧完的药包，走一步就会踩到碎玻璃。<br><br>
+
+空气里有股说不上来的甜味。格威兰的脚步声不在这层。<br><br>
+
+<<link [[用炼药桌|炼药桌]]>><</link>><br>
+<<link [[回到店里|Forest Shop]]>><</link>>

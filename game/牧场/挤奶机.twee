@@ -4,7 +4,8 @@
 <<run trRanchEnsure()>>
 
 <<if $tr_ranch.milkingMachine>>
-挤奶机立在畜棚正中，软管一圈圈挂在铁架上，马达低低地响。你可以把吸管接到自己身上。<br><br>
+<img class="icon" src="img/misc/icon/milk-machine.png"><br>
+挤奶机立在畜棚正中，软管一圈圈挂在铁架上，马达低低地响。<br><br>
 <<if $settings.breastFeedingEnabled and $lactating is 1 and $milk_amount gte 1>>
 <<link [[把吸管接到胸部（0:30）|挤奶机 胸部]]>><<pass 30>><</link>><br>
 <</if>>
@@ -64,7 +65,7 @@
 <<orgasm>>
 <<set _milkResult to trRanchSelfMilk("penis")>>
 <<if _milkResult.ok>>
-机器不给你喘息的时间，反复吸了几轮。<<if _milkResult.bottles gt 0>>软管末端装了 <<print _milkResult.bottles>> 瓶，被推进冷柜。<<else>>这一回量不多，没能装满一瓶。<<if _milkResult.amount gt 0>>剩下的部分混进了畜棚的奶桶里。<</if>><</if>>
+机器又吸了几轮。<<if _milkResult.bottles gt 0>>软管末端装了 <<print _milkResult.bottles>> 瓶，被推进冷柜。<<else>>这一回量不多，没能装满一瓶。<<if _milkResult.amount gt 0>>剩下的部分混进了畜棚的奶桶里。<</if>><</if>>
 <<else>>
 机器空转了一会儿，什么也没抽出来。
 <</if>>

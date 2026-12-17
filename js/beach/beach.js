@@ -246,18 +246,8 @@ maplebirch.define("mod.beach", {
     dependencies: [],
     Init() {
         // 潮线边的一批货，海滩页与本模组的摊位共用一个存档。
-        maplebirch.dynamic.regStateEvent("append", "tr:trBeachPick", {
-            output: "trBeachPick",
-            cond: () => true,
-            extra: { passage: ["Beach"] },
-        });
 
         // 集市摊位挂在康努达塔斯街，开摊时段内才出现。
-        maplebirch.dynamic.regStateEvent("append", "tr:beachStall", {
-            output: "trBeachStall",
-            cond: () => trBeachStallOpen(),
-            extra: { passage: ["Connudatus Street"] },
-        });
     },
 });
 

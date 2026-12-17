@@ -14,12 +14,12 @@
 </div>
 
 <div>
-<span class="gold">货架</span>　<span class="grey">只卖原色玻璃，一整块一整块地从架上取，边角有崩口也不另算钱。买回去是自己用还是裁开，厂里不问，柜台后的人却会多看你几眼。</span><br>
+<span class="gold">货架</span>　<span class="grey">只卖原色玻璃，边角有崩口也不另算钱，不还价。</span><br>
 <<trShopGrid _rows "架上空了。" "#trGlassUI" "trGlassBody">>
 </div>
 
 <div>
-<span class="gold">收购</span>　<span class="grey">十种着了色的都收；青、粉和黑三块一起过秤，凑不成三块的留在手上，其余颜色一块一块收。价目压在秤盘底下，照着念，不还价。</span><br>
+<span class="gold">收购</span>　<span class="grey">十种彩绘玻璃都收。青、粉、黑按三块一组，其余按块；价目压在秤盘底下。</span><br>
 <<if _sellRows.length is 0>>
 <i>你手上没有他们收的彩绘玻璃。</i>
 <<else>>

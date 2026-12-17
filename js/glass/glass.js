@@ -127,11 +127,6 @@ maplebirch.define("mod.glass", {
     dependencies: [],
     // 注册麋鹿街的入口，排在冶炼厂的那条之后。
     Init() {
-        maplebirch.dynamic.regStateEvent("append", "tr:glassEntry", {
-            output: "trGlassEntry",
-            cond: () => true,
-            extra: { passage: ["Elk Street"] },
-        });
     },
 });
 

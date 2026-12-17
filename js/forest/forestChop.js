@@ -32,6 +32,7 @@ function trForestChopUi() {
         rows.push({
             id: tree.id,
             cn_name: tree.cn_name,
+            iconHtml: trIconTag("sapling-" + tree.id, 24),
             wood: tree.wood || "",
             matureCount,
             youngCount,
@@ -93,4 +94,3 @@ function trForestChop(treeId) {
     });
 }
 window.trForestChop = trForestChop;
-

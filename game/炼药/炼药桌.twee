@@ -1,0 +1,11 @@
+:: 炼药桌
+<<set $outside to 0>><<set $location to "forest_shop">><<effects>>
+
+<img class="icon" src="img/misc/icon/furniture_item/Alchemy_Table.png"> 桌面被火燎过，边角有一圈洗不掉的黄。砧板、小刀、空瓶和几只没盖严的罐子挤在一起；靠墙的架子上按颜色码着草药，标签是格威兰的字。<br><br>
+
+<div id="trCraftInfo"><<trFlash>></div>
+<div id="trCraftUI"><<trCraftingStation "alchemy" "#trCraftUI">></div>
+
+<br>
+<<link [[离开炼药桌|格威兰的地下室]]>><</link>><br>
+<<link [[回到店里|Forest Shop]]>><</link>>

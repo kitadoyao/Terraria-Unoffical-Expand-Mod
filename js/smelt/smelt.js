@@ -267,11 +267,6 @@ maplebirch.define("mod.smelt", {
     dependencies: [],
     // 注册麋鹿街的入口与依赖模组地狱熔炉的借用点。
     Init() {
-        maplebirch.dynamic.regStateEvent("append", "tr:smeltEntry", {
-            output: "trSmeltEntry",
-            cond: () => true,
-            extra: { passage: ["Elk Street"] },
-        });
 
         // 地狱熔炉自带一套制作表，这里只挂本模组的熔锭工位。
         maplebirch.dynamic.regStateEvent("append", "tr:hellforge", {

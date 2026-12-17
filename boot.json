@@ -1,6 +1,6 @@
 {
     "name": "Terraria Unoffical Expand Mod",
-    "version": "0.5.17.0",
+    "version": "0.5.18.0",
     "styleFileList": [],
     "scriptFileList": [
         "js/core/config.js",
@@ -47,6 +47,8 @@
         "js/forest/forestChop.js",
         "js/ui/inventoryBag.js",
         "js/core/crafting.js",
+        "js/alchemy/alchemyConfig.js",
+        "js/alchemy/alchemy.js",
         "js/mine/minePlan.js",
         "js/mine/golem.js",
         "js/mine/mineStock.js",
@@ -114,7 +116,13 @@
         "game/牧场/骑术学院购买.twee",
         "game/牧场/挤奶机.twee",
         "game/矿场/裸露矿藏.twee",
-        "game/矿场/陨石坑.twee"
+        "game/矿场/陨石坑.twee",
+        "game/炼药/炼药部件.twee",
+        "game/炼药/炼药事故.twee",
+        "game/炼药/格威兰的地下室.twee",
+        "game/炼药/炼药桌.twee",
+        "game/炼药/格威兰很生气.twee",
+        "game/通用/入口重排部件.twee"
     ],
     "imgFileList": [
         "img/items/mine/ores/coal.png",
@@ -255,7 +263,20 @@
         "img/items/tools/pick-silver.png",
         "img/items/tools/pick-tungsten.png",
         "img/items/tools/pick-gold.png",
-        "img/items/tools/pick-platinum.png"
+        "img/items/tools/pick-platinum.png",
+        "img/misc/icon/potions/Stamina_Potion.png",
+        "img/misc/icon/potions/Iron_Potion.png",
+        "img/misc/icon/potions/Regen_Potion.png",
+        "img/misc/icon/potions/Flipper_Potion.png",
+        "img/misc/icon/potions/Gills_Potion.png",
+        "img/misc/icon/buff_icon/Stamina_buff.png",
+        "img/misc/icon/buff_icon/Iron_buff.png",
+        "img/misc/icon/buff_icon/Regen_buff.png",
+        "img/misc/icon/buff_icon/Flipper_buff.png",
+        "img/misc/icon/buff_icon/Gills_buff.png",
+        "img/misc/icon/items/Glass_Bottle.png",
+        "img/misc/icon/items/Bottled_Water.png",
+        "img/misc/icon/furniture_item/Alchemy_Table.png"
     ],
     "addonPlugin": [
         {
@@ -292,6 +313,151 @@
                     "passage": "Widgets Forest",
                     "findString": "<<addevent \"forestgather\" 4>>",
                     "replace": "<<if $forest_search>><<addinlineevent \"tr_forest_acorn\" 2>><<trForestAcornPick>><</addinlineevent>><</if>><<addevent \"forestgather\" 4>>"
+                },
+                {
+                    "passage": "Forest Shop Entrance",
+                    "findString": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>>",
+                    "replace": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>><<trAlchemyShopGate>>"
+                },
+                {
+                    "passage": "Widgets",
+                    "findString": "<<set $oxygen -= _waterActionTime * 10>>",
+                    "replace": "<<if !$Gills_Potion_countdown>><<set $oxygen -= _waterActionTime * 10>><</if>>"
+                },
+                {
+                    "passage": "Supermarket",
+                    "findString": "<<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>",
+                    "replace": "<<trHostSupermarketEntries>><<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>"
+                },
+                {
+                    "passage": "Forest Shop Widgets",
+                    "findString": "<<set $shopName = \"forest\">>",
+                    "replace": "<<set $shopName = \"forest\">><<trAlchemyBasementEntry>>"
+                },
+                {
+                    "passage": "Bathroom",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "Brothel Bathroom",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "Strip Club Bathroom",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "Men's Toilets",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "Women's Toilets",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "School Boy's Toilets",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "School Girl's Toilets",
+                    "findString": "<<if $stress gte $stressmax>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+                },
+                {
+                    "passage": "Temple Cloister Showers",
+                    "findString": "<<bathroomicon \"shower\">>",
+                    "replace": "<<trAlchemyBottleFillHost>><<bathroomicon \"shower\">>"
+                },
+                {
+                    "passage": "Prison Shower",
+                    "findString": "<<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>"
+                },
+                {
+                    "passage": "Mansion Bathroom",
+                    "findString": "<<avery_mansion>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<avery_mansion>>"
+                },
+                {
+                    "passage": "矿场浴室",
+                    "findString": "<<if pcAreArmsBound(\"both\")>>",
+                    "replace": "<<trAlchemyBottleFillHost>><<if pcAreArmsBound(\"both\")>>"
+                },
+                {
+                    "passage": "Orphanage",
+                    "findString": "<<baileyConfiscationNotice>>",
+                    "replace": "<<trHostOrphanageEntries>><<baileyConfiscationNotice>>"
+                },
+                {
+                    "passage": "Barb Street",
+                    "findString": "<<if $police_access_card is 1>>",
+                    "replace": "<<trHostBarbEntries>><<if $police_access_card is 1>>"
+                },
+                {
+                    "passage": "Elk Street",
+                    "findString": "<<streeteffects>>",
+                    "replace": "<<trHostElkEntries>><<streeteffects>>"
+                },
+                {
+                    "passage": "Shopping Centre",
+                    "findString": "<<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>",
+                    "replace": "<<trHostShoppingEntries>><<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>"
+                },
+                {
+                    "passage": "Beach",
+                    "findString": "<<if Weather.dayState is \"day\">>",
+                    "replace": "<<trHostBeachEntries>><<if Weather.dayState is \"day\">>"
+                },
+                {
+                    "passage": "Connudatus Street",
+                    "findString": "<<streeteffects>>",
+                    "replace": "<<trHostConnudatusEntries>><<streeteffects>>"
+                },
+                {
+                    "passage": "Orphanage Loft",
+                    "findString": "<<if $loft_kylar>>",
+                    "replace": "<<trHostLoftEntries>><<if $loft_kylar>>"
+                },
+                {
+                    "passage": "Town Hall Wait",
+                    "findString": "<<if $rng gte 91>>",
+                    "replace": "<<trHostTownHallWaitEntries>><<if $rng gte 91>>"
+                },
+                {
+                    "passage": "Forest",
+                    "findString": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">>",
+                    "replace": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">><<trHostForestEntries>>"
+                },
+                {
+                    "passage": "Lake Shore",
+                    "findString": "<<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>",
+                    "replace": "<<trHostLakeShoreEntries>><<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>"
+                },
+                {
+                    "passage": "Pub",
+                    "findString": "<<if $arousal gte $arousalmax>>",
+                    "replace": "<<trHostPubEntries>><<if $arousal gte $arousalmax>>"
+                },
+                {
+                    "passage": "Robin's Room Entrance",
+                    "findString": "<<robinroom>>",
+                    "replace": "<<trHostRobinRoomEntries>><<robinroom>>"
+                },
+                {
+                    "passage": "Park",
+                    "findString": "<<if Time.dayState is \"dawn\">>",
+                    "replace": "<<trHostParkEntries>><<if Time.dayState is \"dawn\">>"
+                },
+                {
+                    "passage": "Riding School",
+                    "findString": "<<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>",
+                    "replace": "<<trHostRidingSchoolEntries>><<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>"
                 }
             ]
         },

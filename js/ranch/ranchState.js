@@ -250,6 +250,7 @@ function trRanchBuildingOffers() {
             id: buildingId,
             cn_name: def.cn_name,
             kind: def.kind,
+            icon: buildingId === "coop" ? "img/misc/icon/chicken.png" : "img/misc/icon/barn.png",
             level: state.level,
             currentName: current ? current.name : "未建造",
             capacity: current ? current.capacity : 0,
@@ -322,6 +323,7 @@ function trRanchAnimalRows(kind) {
         rows.push({
             id: def.id,
             cn_name: def.cn_name,
+            icon: `img/misc/icon/${def.id}.png`,
             total: animals.length,
             young: young,
             mature: animals.length - young,
@@ -344,6 +346,7 @@ function trRanchAnimalShopRows() {
         rows.push({
             id: def.id,
             cn_name: def.cn_name,
+            icon: `img/misc/icon/${def.id}.png`,
             kind: def.kind,
             price: def.price,
             matureDays: def.matureDays,
@@ -359,6 +362,20 @@ function trRanchAnimalShopRows() {
     return rows;
 }
 window.trRanchAnimalShopRows = trRanchAnimalShopRows;
+
+function trRanchProductIcon(productId) {
+    const iconPaths = {
+        chicken_egg: "img/misc/icon/tending/chicken-egg.png",
+        bird_egg: "img/misc/icon/tending/bird-egg.png",
+        feathers: "img/misc/icon/bird-tower/feather.png",
+        bottle_of_milk: "img/misc/icon/tending/milk.png",
+        bottle_of_semen: "img/misc/icon/tending/semenbottle.png",
+        bottle_of_breast_milk: "img/misc/icon/tending/breastmilk.png",
+        truffle: "img/misc/icon/tending/truffle.png",
+    };
+    return iconPaths[productId] || "";
+}
+window.trRanchProductIcon = trRanchProductIcon;
 
 function trRanchBuyAnimal(animalId) {
     const ranch = trRanchEnsure();

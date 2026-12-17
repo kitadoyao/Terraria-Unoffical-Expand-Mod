@@ -9,7 +9,7 @@
 <<set _coal to trStockGet("ore", "coal")>>
 
 <div>
-你手上有煤 <<print _coal>> 块　·　矿石按块投，一锭三块，银金四块，另烧一块煤；木材十段能烧一块煤，树种不限。
+你手上有煤 <<print _coal>> 块。
 </div>
 
 <<trCraftingStation "melt" "#trCraftUI">>
@@ -22,7 +22,7 @@
 
 <<widget "trHellforgeSmelt">>
 <div>
-<span class="gold">借炉子熔锭</span>　<span class="grey">你借这座炉子熔锭：矿石扔进炉口，出来的就是锭，不用自己置办炉子。</span>
+<span class="gold">借炉子熔锭</span>　<span class="grey">炉子借你用，炉膛里的火还烧着。</span>
 </div>
 <div id="trCraftInfo"><<trFlash>></div>
 <div id="trCraftUI"><<trSmeltMeltStation>></div>
@@ -39,9 +39,9 @@
 你推门进去，墙角砌着一座砖炉，炉膛只有一只脸盆大，火从风口往上顶。炉口的铸铁坩埚豁了个口，熔液凝在豁口上；条凳上排着六只模子，地上堆着半筐矿石和一小堆煤。
 </div>
 <div>
-你凑近那只浅口铁勺，勺底结着一层彩色的硬壳，是化过宝石留下的。玻璃和宝石放进这只锅里，出来就是彩绘玻璃。
+你凑近那只浅口铁勺，勺底结着一层彩色的硬壳，是化过宝石留下的。
 
-你记得炉子买回来那天，两个人一前一后抬上了楼。他们说这台炉子在他们铺子里放了十几年，从来没人买过。
+炉子买回来那天，两个人一前一后抬上了楼。抬炉的人说，这东西在铺子里放了十几年，从来没人买过。
 </div>
 
 <div id="trCraftInfo"><<trFlash>></div>

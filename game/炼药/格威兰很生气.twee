@@ -1,0 +1,14 @@
+:: 格威兰很生气
+<<set $outside to 0>><<set $location to "forest_shop">><<effects>>
+<<run trAlchemyBlockNight()>>
+
+<img class="icon" src="img/misc/icon/basement-door.png"> 你刚把手放到炼药桌上，楼梯口就传来脚步声。格威兰站在台阶上，手里还提着一盏灯，灯光从下往上照着那张沉下来的脸。<br><br>
+
+“你在这里做什么？”<br><br>
+
+格威兰没有等你回答。灯被放在地上，格威兰向你走过来，声音忽然放慢，一字一字地压下来。你的眼皮越来越沉，膝盖先软了，最后看见的是桌上那只翻倒的空瓶。<br><br>
+
+你醒来时躺在孤儿院的床上。窗外的天色没变，床头放着一只喝干的水杯；格威兰的地下室入口，今晚不会再为你打开。
+
+<br><br>
+<<link [[坐起来|Orphanage]]>><<set $outside to 0>><<set $location to "home">><<set $bus to "orphanage">><</link>>

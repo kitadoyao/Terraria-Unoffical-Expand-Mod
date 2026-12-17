@@ -9,12 +9,13 @@
 
 <<widget "trMeteorCraterLink">>
 <<if trMeteorEnsure().crater>>
-<div><span class="gold">湖岸边的地面被砸出一个坑，坑口还冒着热气。</span><br>
+<div><img class="icon" src="img/misc/icon/lake-rock.png"><span class="gold">湖岸边的地面被砸出一个坑，坑口还冒着热气。</span><br>
 <<link [[走向陨石坑|陨石坑]]>><<pass 5>><</link>></div>
 <</if>>
 <</widget>>
 
 :: 陨石坑
 <<set $outside to 1>><<set $location to "lake">><<set $bus to "meteorcrater">><<set Weather.Temperature.override.outsideApparent to 50>><<effects>>
-坑口还散着热气，空气里有一股焦味。坑底堆着碎石，周围的地面被烤得发黑。<br><br>
+<img class="icon" src="img/misc/icon/lake-rock.png"><br>
+坑口还冒着热气，焦味呛人。坑底堆着碎石，周围的地面被烤得发黑。<br><br>
 <<link [[离开陨石坑|Lake Shore]]>><</link>><br>

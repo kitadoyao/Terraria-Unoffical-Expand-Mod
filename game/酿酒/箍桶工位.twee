@@ -8,7 +8,7 @@
 <<set _kegs to trBrewUiKegs()>>
 <div>
 酒桶 <<print _kegs.count>>／<<print _kegs.max>> 只（在酿 <<print _kegs.busy>>／空着 <<print _kegs.free>>）<br>
-<span class="grey">你手上木料 <<print _kegs.have>> 段：<<print _kegs.woodText>>。箍桶不限树种，劈得动就算一段。</span>
+<span class="grey">你手上木料 <<print _kegs.have>> 段：<<print _kegs.woodText>>。</span>
 </div>
 <<trCraftingStation "keg" "#trCraftUI">>
 <</widget>>

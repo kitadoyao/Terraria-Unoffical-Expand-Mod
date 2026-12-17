@@ -6,7 +6,7 @@
 <<widget "trGlassStainStation">>
 <<set _pane to trStockGet("pane", "pane")>>
 <div>
-<span class="gold">玻璃着色</span>　<span class="grey">你手上有玻璃 <<print _pane>> 块。宝石整颗化进坩埚，一批出一种颜色；钻石无色，化进去也染不出颜色。</span>
+<span class="gold">玻璃着色</span>　<span class="grey">你手上有玻璃 <<print _pane>> 块。坩埚里残留着彩色玻璃渣。</span>
 </div>
 <<trCraftingStation "stain" "#trStainUI">>
 <</widget>>

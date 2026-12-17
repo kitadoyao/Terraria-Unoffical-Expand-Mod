@@ -731,52 +731,11 @@ maplebirch.define("mod.pickle", {
         });
 
         // 罗宾房门口按三个阶段分别挂载：条件已足未解锁、已解锁、条件不足。
-        maplebirch.dynamic.regStateEvent("append", "tr:pickleInvite", {
-            output: "trPickleInvite",
-            cond: () => {
-                if (trPickleEnsure().stage !== 0) return false;
-                if (window.getRobinLocation() !== "orphanage") return false;
-                return trPickleGateCheck().length === 0;
-            },
-            extra: { passage: ["Robin's Room Entrance"] },
-        });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:pickleEntry", {
-            output: "trPickleEntry",
-            cond: () => {
-                if (trPickleEnsure().stage < 1) return false;
-                return window.getRobinLocation() === "orphanage";
-            },
-            extra: { passage: ["Robin's Room Entrance"] },
-        });
 
         // 摊位在开摊时段且库中有成品时出现，海滩与公园共用同一段落。
-        maplebirch.dynamic.regStateEvent("append", "tr:pickleStall", {
-            output: "trPickleStall",
-            cond: () => {
-                const pickle = trPickleEnsure();
-                if (pickle.stage < 1) return false;
-                if (!trPickleStallOpen()) return false;
-                return trStockIds("pickle").length > 0;
-            },
-            extra: { passage: ["Beach", "Park"] },
-        });
 
         // 超市的空罐货架，解锁后显示。
-        maplebirch.dynamic.regStateEvent("append", "tr:pickleJars", {
-            output: "trPickleJars",
-            cond: () => trPickleEnsure().stage >= 1,
-            extra: { passage: ["Supermarket"] },
-        });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:pickleHint", {
-            output: "trPickleHint",
-            cond: () => {
-                if (trPickleEnsure().stage !== 0) return false;
-                if (window.getRobinLocation() !== "orphanage") return false;
-                return trPickleGateCheck().length > 0;
-            },
-            extra: { passage: ["Robin's Room Entrance"] },
-        });
     },
 });

@@ -26,7 +26,7 @@
 <<sleepeffects>>
 <<if !_wakingEffect>>
 <br><br>
-你醒过来，铁皮墙外的风声还在。矿场没有因为一夜过去就变得安静。<br><br>
+你醒过来，铁皮墙外的风声还在。<br><br>
 <</if>>
 <<link [[醒来|矿场卧室]]>><<set $location to "mine">><<storeon "bed">><</link>>
 

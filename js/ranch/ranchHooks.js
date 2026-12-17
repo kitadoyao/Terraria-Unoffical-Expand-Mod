@@ -7,27 +7,7 @@ maplebirch.define("mod.ranch", {
         trRanchEnsure();
         if (typeof trNpcEnsure === "function") trNpcEnsure();
 
-        maplebirch.dynamic.regStateEvent("append", "tr:ranchOrphanageEntry", {
-            output: "trRanchOrphanageEntry",
-            cond: () => true,
-            extra: { passage: ["Orphanage"] },
-        });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:ranchArchitectEntry", {
-            output: "trArchitectEntry",
-            cond: () => true,
-            extra: { passage: ["Barb Street"] },
-        });
 
-        maplebirch.dynamic.regStateEvent("append", "tr:ranchRidingEntry", {
-            output: "trRanchRidingEntry",
-            cond: () => {
-                if (Time.dayState === "night") return false;
-                if (Time.hour === V.closinghour) return false;
-                if (!Array.isArray(V.remySeen) || !V.remySeen.includes("riding_school")) return false;
-                return true;
-            },
-            extra: { passage: ["Riding School"] },
-        });
     },
 });

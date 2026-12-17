@@ -30,14 +30,14 @@ setup.trForestChop = {
 };
 
 setup.trForestAxes = [
-    { id: "copper_axe", name: "copper_axe", cn_name: "铜斧", price: 80, icon: "axe_copper", des: "铜箍斧头，砍法与其他斧头一样。" },
-    { id: "tin_axe", name: "tin_axe", cn_name: "锡斧", price: 120, icon: "axe_tin", des: "锡刃发白，出材不因斧头变色。" },
-    { id: "iron_axe", name: "iron_axe", cn_name: "铁斧", price: 320, icon: "axe_iron", des: "铁头沉手，砍出来的木料按树种计算。" },
-    { id: "lead_axe", name: "lead_axe", cn_name: "铅斧", price: 480, icon: "axe_lead", des: "铅斧软，外观厚重，产量不增加。" },
-    { id: "silver_axe", name: "silver_axe", cn_name: "银斧", price: 800, icon: "axe_silver", des: "银斧亮，木料不会因此多出一段。" },
-    { id: "tungsten_axe", name: "tungsten_axe", cn_name: "钨斧", price: 1200, icon: "axe_tungsten", ingotNeed: 8, des: "钨钢斧头，砍法与其他斧头一样。" },
-    { id: "gold_axe", name: "gold_axe", cn_name: "金斧", price: 1600, icon: "axe_gold", des: "金斧好看，伐木的力气仍要自己出。" },
-    { id: "platinum_axe", name: "platinum_axe", cn_name: "铂金斧", price: 2400, icon: "axe_platinum", ingotNeed: 8, des: "铂金斧刃，砍法与其他斧头一样。" },
+    { id: "copper_axe", name: "copper_axe", cn_name: "铜斧", price: 80, icon: "axe_copper", des: "铜箍斧头，柄上缠着旧麻绳。" },
+    { id: "tin_axe", name: "tin_axe", cn_name: "锡斧", price: 120, icon: "axe_tin", des: "锡刃发白，斧背有一道浅浅的凹痕。" },
+    { id: "iron_axe", name: "iron_axe", cn_name: "铁斧", price: 320, icon: "axe_iron", des: "铁头沉手，斧刃磨得发亮。" },
+    { id: "lead_axe", name: "lead_axe", cn_name: "铅斧", price: 480, icon: "axe_lead", des: "铅斧软，边角磕得坑坑洼洼。" },
+    { id: "silver_axe", name: "silver_axe", cn_name: "银斧", price: 800, icon: "axe_silver", des: "银斧亮，柄上刻着细小的花纹。" },
+    { id: "tungsten_axe", name: "tungsten_axe", cn_name: "钨斧", price: 1200, icon: "axe_tungsten", ingotNeed: 8, des: "钨钢斧头，斧刃泛着冷灰色。" },
+    { id: "gold_axe", name: "gold_axe", cn_name: "金斧", price: 1600, icon: "axe_gold", des: "金斧好看，斧柄套着一圈磨旧的皮套。" },
+    { id: "platinum_axe", name: "platinum_axe", cn_name: "铂金斧", price: 2400, icon: "axe_platinum", ingotNeed: 8, des: "铂金斧刃，斧身比看上去更重。" },
 ];
 
 // 三块地。plots 是树位上限，fruitRate 乘果实产量，premium 是一次付清的地块款，

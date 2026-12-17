@@ -72,7 +72,7 @@
 <<for _forestTree range _forestUi.treeRows>>
 <<capture _forestTree>>
 <<if _forestTree.count gt 0>>
-· <<print _forestTree.cn_name>> <<print _forestTree.count>> 株　<<for _fruitKey range _forestTree.fruits>><<print setup.trForestGoods[_fruitKey].cn_name>><<if _fruitKey isnot _forestTree.fruits[_forestTree.fruits.length - 1]>>、<</if>><</for>><<if _forestTree.matureCount gt 0>>　<span class="green">成材 <<print _forestTree.matureCount>> 株</span><</if>>　<<if _forestTree.open>><span class="green">眼下可收</span><<else>><span class="grey"><<print _forestTree.windowText>>才可收</span><</if>><br>
+· <<print _forestTree.iconHtml>> <<print _forestTree.cn_name>> <<print _forestTree.count>> 株　<<for _fruitKey range _forestTree.fruits>><<print setup.trForestGoods[_fruitKey].cn_name>><<if _fruitKey isnot _forestTree.fruits[_forestTree.fruits.length - 1]>>、<</if>><</for>><<if _forestTree.matureCount gt 0>>　<span class="green">成材 <<print _forestTree.matureCount>> 株</span><</if>>　<<if _forestTree.open>><span class="green">眼下可收</span><<else>><span class="grey"><<print _forestTree.windowText>>才可收</span><</if>><br>
 <</if>>
 <</capture>>
 <</for>>

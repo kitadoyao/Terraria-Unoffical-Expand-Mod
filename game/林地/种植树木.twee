@@ -16,7 +16,7 @@
 <div>眼下补植的是这一块：<<print _forestUi.siteTrait>><br>
 
 界石以内已登记 <<print _forestUi.totalTrees>> 株（森林树 <<print _forestUi.trees>> 株<<if _groveText isnot "">>，另有 <<print _groveText>><</if>>），核准上限 <<print _forestUi.maxTrees>> 株<br>
-四季都能结果，只看时辰：不在各自的可收时辰里，果实就留在枝上收不下来。<br>
+树各有自己的结果时辰。<br>
 </div>
 
 <div>
@@ -28,14 +28,14 @@
 	<</capture>>
 	<</for>>
 <<else>>
-手上没有树苗，可到棚屋购买。<br>
+手上没有树苗。<br>
 <</if>>
 </div>
 
 <<if _forestUi.canPlantAny>>
-补植只需按树位挖坑、理顺根系；栽好后的登记由你自己完成。<br><br>
+你按树位挖坑，理顺根系，把树苗栽下去。<br><br>
 <<elseif _forestUi.seedCount lte 0>>
-手上还没有树苗，可先到棚屋购买。<br><br>
+手上还没有树苗。<br><br>
 <<else>>
 界石以内的树位已登记满额。<br><br>
 <</if>>

@@ -13,7 +13,7 @@
 <<if _forest.sites.length gt 0 or _forest.contract is true>>
 <div>你走到背阴空地，本期待核收的产出按物类分堆。清单按物类分列。</div>
 
-<div><span class="grey">各树种有自己的收获时辰，没到时辰的那几株搬不动，果实还挂在枝上。</span></div>
+<div><span class="grey">枝头的果子还没到能摘的时候。</span></div>
 
 <<if _forestUi.totalPendingCount gt 0>>
 各地块界石内本期待核收：<br>

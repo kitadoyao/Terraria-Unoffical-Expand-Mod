@@ -5,7 +5,7 @@
 
 <<widget "trRanchOrphanageEntry">>
 <div>
-<span class="gold">孤儿院后院</span>　<span class="grey">从这里能走到后院。空地上留着石灰线和几根木桩，像是有人来量过。</span><br>
+<span class="gold">孤儿院后院</span>　<span class="grey">从这里能走到后院。空地上留着石灰线和几根木桩。</span><br>
 <<link [[去孤儿院后院|孤儿院后院]]>><<pass 1>><</link>>
 </div>
 <br>
@@ -23,7 +23,7 @@
 
 <<widget "trRanchRidingEntry">>
 <div>
-<span class="gold">买动物</span>　<span class="grey">雷米正把一副马鞍往架上推，手套上沾着草屑；听见脚步声，他把马鞭搭在臂弯里。骑术学院确实有家禽和家畜要出手。</span><br>
+<span class="gold">买动物</span>　<span class="grey">雷米正把一副马鞍往架上推，手套上沾着草屑；听见脚步声，雷米把马鞭搭在臂弯里。骑术学院有家禽和家畜要卖。</span><br>
 <<link [[问雷米买动物|骑术学院购买动物]]>><<pass 5>><</link>>
 </div>
 <br>

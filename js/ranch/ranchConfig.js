@@ -41,19 +41,19 @@ setup.trRanch = {
     ANIMALS: {
         chicken: {
             id: "chicken", cn_name: "鸡", kind: "poultry", price: 8000, matureDays: 3,
-            product: "chicken_egg", des: "小鸡长大后每天下一枚鸡蛋。",
+            product: "chicken_egg", des: "毛色杂，脚爪上沾着谷壳。",
         },
         duck: {
             id: "duck", cn_name: "鸭", kind: "poultry", price: 12000, matureDays: 5,
-            product: "bird_egg", featherChance: 0.35, des: "鸭子每天下一枚鸟蛋，偶尔还会掉下三根羽毛。",
+            product: "bird_egg", featherChance: 0.35, des: "叫声粗，尾羽上有一圈白。",
         },
         cow: {
             id: "cow", cn_name: "奶牛", kind: "livestock", price: 15000, matureDays: 5,
-            product: "bottle_of_milk", des: "奶牛每天产出一瓶牛奶。",
+            product: "bottle_of_milk", des: "乳房沉，皮毛上带着草料味。",
         },
         pig: {
             id: "pig", cn_name: "家猪", kind: "livestock", price: 16000, matureDays: 10,
-            product: "truffle", des: "家猪长大后每天拱出一颗松露。",
+            product: "truffle", des: "鼻子上全是泥，拱地拱得勤。",
         },
     },
 
@@ -120,7 +120,7 @@ function trArchitectMaterialRows() {
             cat: "goods",
             icon: woodConfig ? woodRow.icon || woodRow.id : woodRow.id,
             price: woodRow.price * setup.trRanch.WOOD_MARKUP,
-            des: "按伐木工棚价的两倍卖；任何木料都可以用来搭鸡舍或畜棚。",
+            des: "成捆的木料，断面还留着锯痕。",
         });
     }
     return rows;

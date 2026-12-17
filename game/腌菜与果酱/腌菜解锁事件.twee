@@ -6,7 +6,7 @@
 
 <<widget "trPickleInvite">>
 <div>
-<span class="gold">罗宾有话想说。</span>　<span class="grey">她朝床底那只木箱看了一眼，又看了看你。</span><br>
+<span class="gold">罗宾坐在床边。</span>　<span class="grey">罗宾把手搭在床底那只木箱上，抬头看你。</span><br>
 <<link [[在床边坐下|一箱空罐]]>><<run trPickleUnlock()>><</link>>
 </div>
 <</widget>>
@@ -21,21 +21,17 @@
 
 
 <<widget "trPickleHint">>
-<<set _check to trPickleGateCheck()>>
-<<if _check.length gt 0>>
-<div><span class="grey">罗宾有话想说，可还没到开口的时候：<<print _check.join("；")>>。</span></div>
-<</if>>
+<div><span class="grey">罗宾看着床底那只木箱，没开口。</span></div>
 <</widget>>
 
 :: 一箱空罐
-/% 解锁流程仅有这一场戏，播放一次。台词涵盖后续全部规则：罐子一次性使用、
-   糖与盐在超市购买、产量取决于手艺、周末与假期在海滩摆摊、雨天不开摊。 %/
+/% 解锁流程仅有这一场戏，播放一次。 %/
 <<location "home">>
 <<run trNpcEnsure()>>
 <div>
 罗宾把床底那只木箱拖出来，掀开盖子，里面全是洗干净的旧罐头瓶。<br><br>
 
-“你总得有个自己的营生。”罗宾把一只瓶子推到你手边，用瓶底碰了碰炉灶边沿。<br><br>
+“你总得给自己找点事做。”罗宾把一只瓶子推到你手边，用瓶底碰了碰炉灶边沿。<br><br>
 
 <span class="gold">罗宾房里的炉灶可以用了。</span><br><br>
 

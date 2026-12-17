@@ -10,10 +10,10 @@
 
 <div>
 <<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
-<div>你走进界石以内，林木按株记着栽种日，树干上留着浅浅的刻痕。栽下满一周的树可以砍倒，木料按树种收取，每棵 80 到 100 段；砍倒后树位空出来，能另栽树苗。留在地上的树照旧按各自时辰结果。</div>
+<div>你走进界石以内，树干上留着浅浅的刻痕，刻痕记着栽种日。成材的树已经够粗；砍倒后，树桩旁会空出一个栽苗的坑。</div>
 
 <div>
-<span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span>　<span class="grey">八种斧头出材相同，只是样子不同</span><br>
+<span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span><br>
 <<if _forestUi.axeCount lte 0>><span class="grey">棚屋有斧头出售，砍树前得先带一把。</span><br><</if>>
 </div>
 
@@ -22,7 +22,7 @@
 <<if _forestUi.rows.length gt 0>>
 	<<for _chopRow range _forestUi.rows>>
 	<<capture _chopRow>>
-	· <<print _chopRow.cn_name>>　成材 <<print _chopRow.matureCount>> 株<<if _chopRow.youngCount gt 0>>，未满一周 <<print _chopRow.youngCount>> 株<</if>>　<<if _chopRow.wood isnot "">><<print setup.trForestGoods[_chopRow.wood].cn_name>><<else>>无木料<</if>>　<<if _chopRow.can>><<link [[砍一株|砍伐树木]]>><<run trForestChop(_chopRow.id)>><<stress 5>><<gstress>><</link>><<elseif _chopRow.matureCount gt 0>><span class="grey">需要斧头</span><<else>><span class="grey">未满一周</span><</if>><br>
+	· <<print _chopRow.iconHtml>> <<print _chopRow.cn_name>>　成材 <<print _chopRow.matureCount>> 株<<if _chopRow.youngCount gt 0>>，未满一周 <<print _chopRow.youngCount>> 株<</if>>　<<if _chopRow.wood isnot "">><<print setup.trForestGoods[_chopRow.wood].cn_name>><<else>>无木料<</if>>　<<if _chopRow.can>><<link [[砍一株|砍伐树木]]>><<run trForestChop(_chopRow.id)>><<stress 5>><<gstress>><</link>><<elseif _chopRow.matureCount gt 0>><span class="grey">需要斧头</span><<else>><span class="grey">未满一周</span><</if>><br>
 	<</capture>>
 	<</for>>
 <<else>>

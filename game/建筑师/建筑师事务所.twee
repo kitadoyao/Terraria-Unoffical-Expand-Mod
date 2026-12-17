@@ -44,13 +44,13 @@
 <<trFlash>>
 
 建筑师摊开孤儿院的图纸，拿铅笔沿着空地边缘描了两道虚线。<br><br>
-你手上有木材 <<print trRanchWoodCount()>> 段、石头 <<print trRanchStoneCount()>> 块、<<printmoney trMoney()>>。<br><br>
+你手上有木材 <<print trIconTag("wood", 24)>> <<print trRanchWoodCount()>> 段、石头 <<print trIconTag("stone", 24)>> <<print trRanchStoneCount()>> 块、<<printmoney trMoney()>>。<br><br>
 
 <<set _offers to trRanchBuildingOffers()>>
 <<for _offer range _offers>>
 <<capture _offer>>
 <div>
-<span class="gold"><<print _offer.cn_name>></span>：
+<img class="icon" @src="_offer.icon"> <span class="gold"><<print _offer.cn_name>></span>：
 <<if _offer.level gt 0>>
 <<print _offer.currentName>>，可容纳 <<print _offer.capacity>> 只。
 <<else>>
