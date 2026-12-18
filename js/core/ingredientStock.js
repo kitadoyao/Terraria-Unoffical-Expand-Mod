@@ -1,6 +1,5 @@
 // 食材与木料的统一读写入口。数量走统一库存层的 goods 分类，一件物品一个顶层键。
 // 读取时把原版花园的 V.plants 一并计入，写入只涉及本模组的键，原版存量保持不变。
-// 旧档的 V.foodstuff 与 V.tr_forest.stock 只在库存迁移时读取一次。
 /**
  * 用途：从一张库存表里读取某件物品的数量。
  * 职责：仅处理“表 → 条目 → amount”的取值与类型收敛，不负责选择哪张表。
@@ -88,4 +87,3 @@ function trGoodsAdd(itemKey, amount) {
     return trStockAdd("goods", itemKey, addedAmount);
 }
 window.trGoodsAdd = trGoodsAdd;
-

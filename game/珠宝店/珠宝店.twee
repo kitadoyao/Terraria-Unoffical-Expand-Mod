@@ -48,10 +48,23 @@
 <div>
 <span class="gold">晶洞</span>　<span class="grey"><<terraPronoun>>把晶洞放在灯下照了照，说石头里有什么得敲开才知道。你身上有 <<print trGeodeCount()>> 个。</span><br>
 <<if trGeodeCount() gt 0>>
-<<set _trJewelGeodeSellLabel to "卖一个（" + trPounds(setup.trGeode.price) + "）">>
 <<link "请珠宝商敲开一个">><<run trGeodeOpen()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
-<<link _trJewelGeodeSellLabel>><<run trGeodeSell()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
-<<link "全部卖掉">><<run trGeodeSellAll()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`晶洞<br><br>▶壳面粗糙，敲开才知道里面有什么。`"><<print trShopIcon("geode", "晶洞")>></div>
+		<div class="terraDivider"></div>
+		<span class="gold"><<printmoney setup.trGeode.price>></span>
+		<div class="terraDivider"></div>
+		<span class="grey"><<print trGeodeCount()>> 个</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "出售">><<run trGeodeSell()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>><br>
+			<<link "全部出售">><<run trGeodeSellAll()>><<updatesidebarmoney>><<trShopRedraw "#trJewelUI" "trJewelBody">><</link>>
+		</div>
+	</div>
+</div>
+</span>
 <<else>>
 <i>你身上没有晶洞。</i><br>
 <</if>>

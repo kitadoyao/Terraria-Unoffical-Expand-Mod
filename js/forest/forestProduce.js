@@ -342,15 +342,13 @@ function trForestProduceWeek(forest, siteId, weekIndex) {
 
     let fruitFactor = siteConfig.fruitRate;
     let season = window.Time.season;
-    if (typeof window.DateTime === "function" && window.Time?.date) {
-        const weekDate = new window.DateTime(window.Time.date.timeStamp);
-        const weeksBack = trForestWeekIndex() - weekIndex;
-        if (weeksBack > 0) weekDate.addDays(-weeksBack * 7);
-        if (weekDate.month > 11 || weekDate.month < 3) season = "winter";
-        else if (weekDate.month > 8) season = "autumn";
-        else if (weekDate.month > 5) season = "summer";
-        else season = "spring";
-    }
+    const weekDate = new window.DateTime(window.Time.date.timeStamp);
+    const weeksBack = trForestWeekIndex() - weekIndex;
+    if (weeksBack > 0) weekDate.addDays(-weeksBack * 7);
+    if (weekDate.month > 11 || weekDate.month < 3) season = "winter";
+    else if (weekDate.month > 8) season = "autumn";
+    else if (weekDate.month > 5) season = "summer";
+    else season = "spring";
     const isFloodSeason = siteConfig.floodSeasons.includes(season);
     if (isFloodSeason) fruitFactor = fruitFactor * yieldConfig.floodedFruitFactor;
 
@@ -420,7 +418,7 @@ window.trForestSettle = trForestSettle;
 
 /**
  * 用途：把界石上已开窗的产出搬进库存，并记下本次收取与仍在等待的树种。
- * 职责：处理窗口筛选与入库，清掉旧档留在界石上的木料桶，不补算欠账周，也不推进 settledWeek。
+ * 职责：处理窗口筛选与入库，清掉界石上残留的木料桶，不补算欠账周，也不推进 settledWeek。
  * 参数：无。
  * 返回：{ gain, waiting } 对象，gain 为物产键到数量的映射，waiting 为等待中的树种中文名数组；没有可收产出时两项都为空。
  * 异常：不抛出。
@@ -475,4 +473,3 @@ function trForestCollect() {
     return forest.lastCollect;
 }
 window.trForestCollect = trForestCollect;
-

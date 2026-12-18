@@ -8,30 +8,46 @@
 “可以。现钱，自己找车拉走。钱不够就别耽误我做生意——这里不赊账，也不收别的抵账。”<br><br>
 
 <<set _rows to trRanchAnimalShopRows()>>
+<<set _machine to trRanchMachineShopInfo()>>
+<span class="no-numberify">
+<div class="terraInventory">
 <<for _row range _rows>>
 <<capture _row>>
-<div>
-<img class="icon" @src="_row.icon"> <span class="gold"><<print _row.cn_name>></span>　<<printmoney _row.price>>　成熟期 <<print _row.matureDays>> 天，每只成熟后每天产 <<print _row.productName>>。
-<br>
-<span class="grey">你已买 <<print _row.owned>> 只；<<print _row.buildingName>>容量 <<print _row.capacity>>，当前共 <<print _row.used>> 只。</span>
-<<if _row.canBuy>>
-　<<link "买一只">><<run trRanchBuyAnimal(_row.id)>><<goto "骑术学院购买动物">><</link>>
-<<else>>
-　<span class="red"><<print _row.reason>></span>
-<</if>>
+<div class="terraItem">
+	<div class="terraIcon" @tooltip="`<b>${_row.cn_name}</b><br><br>▶${_row.matureDays} 天成熟，每只成熟后每天产 ${_row.productName}<br><br>${_row.buildingName}容量 ${_row.capacity}，当前 ${_row.used} 只`"><<print trShopIcon(_row.icon, _row.cn_name)>></div>
+	<div class="terraDivider"></div>
+	<span class="gold"><<printmoney _row.price>></span>
+	<div class="terraDivider"></div>
+	<span class="grey">已有 <<print _row.owned>> 只</span>
+	<div class="terraDivider"></div>
+	<div class="terraLinks">
+		<<if _row.canBuy>>
+			<<link "购买">><<run trRanchBuyAnimal(_row.id)>><<goto "骑术学院购买动物">><</link>>
+		<<else>>
+			<span class="red"><<print _row.reason>></span>
+		<</if>>
+	</div>
 </div>
 <</capture>>
 <</for>>
-<br>
-
-<<set _machine to trRanchMachineShopInfo()>>
-<img class="icon" src="img/misc/icon/milk-machine.png"> <span class="gold">挤奶机</span>　<<printmoney _machine.price>>
-<<if _machine.owned>>
-　<span class="green">你已经购置过一台，放在畜棚里。</span>
-<<elseif _machine.canBuy>>
-　<<link "买下挤奶机">><<run trRanchBuyMilkingMachine()>><<goto "骑术学院购买动物">><</link>>
-<<else>>
-　<span class="grey">雷米拧开马鞭柄上的铜帽，没接话。</span>
-<</if>>
+<div class="terraItem">
+	<div class="terraIcon" @tooltip="`挤奶机<br><br>▶铁皮机身上的漆掉了一半，管口还留着奶渍。`"><<print trShopIcon("img/misc/icon/milk-machine.png", "挤奶机")>></div>
+	<div class="terraDivider"></div>
+	<span class="gold"><<printmoney _machine.price>></span>
+	<div class="terraDivider"></div>
+	<span class="grey"><<if _machine.owned>>1 台<<else>>0 台<</if>></span>
+	<div class="terraDivider"></div>
+	<div class="terraLinks">
+		<<if _machine.owned>>
+			<span class="green">已有</span>
+		<<elseif _machine.canBuy>>
+			<<link "购买">><<run trRanchBuyMilkingMachine()>><<goto "骑术学院购买动物">><</link>>
+		<<else>>
+			<span class="grey">雷米拧开马鞭柄上的铜帽，没接话。</span>
+		<</if>>
+	</div>
+</div>
+</div>
+</span>
 <br><br>
 <<link [[回骑术学院|Riding School]]>><<pass 5>><</link>><br>

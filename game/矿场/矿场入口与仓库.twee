@@ -54,11 +54,25 @@
 <<if _rows.length is 0>>
 <span class="grey">没什么可卖的。</span><br>
 <<else>>
-<<link "找买家，把这批货出掉">>
-	<<set _s to trMineSell()>>
-	<<set $tr_mine_msg to "买家验了货，一箱一箱点过，付了 " + trPounds(_s) + "。钱直接进了贝利的账，你只在回执上签了个名。">>
-	<<replace #trMineStoreUI>><<trMineStockPanel>><</replace>>
-<</link>><br>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`仓库存货<br><br>▶矿上出的货都堆在这里，账记在贝利名下。`"><<if _rows[0].icon>><img class="icon" @src="_rows[0].icon"><<else>><span class="grey">矿</span><</if>></div>
+		<div class="terraDivider"></div>
+		<span class="gold"><<print trPounds(trMineStockValue())>></span>
+		<div class="terraDivider"></div>
+		<span class="grey"><<print _rows.length>> 种</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "出售">>
+				<<set _s to trMineSell()>>
+				<<set $tr_mine_msg to "买家验了货，一箱一箱点过，付了 " + trPounds(_s) + "。钱直接进了贝利的账，你只在回执上签了个名。">>
+				<<replace #trMineStoreUI>><<trMineStockPanel>><</replace>>
+			<</link>>
+		</div>
+	</div>
+</div>
+</span><br>
 <</if>>
 <<if trToday() lt trMineStockEnsure().groundUntil>>
 <span class="red">贝利的人还在门口守着。这几天矿场里多了几双眼睛。</span><br>

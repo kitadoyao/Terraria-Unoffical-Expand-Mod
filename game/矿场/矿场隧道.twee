@@ -162,7 +162,7 @@
 		<<set _ore to trMineSmuggleTake()>>
 		<<set _crime to _ore.pennies / 100>>
 		<<crimeUp _crime "thievery">>
-		<<set $tr_mine_msg to "帆布底下码着的不是废土。你抓了一捧" + _ore.cn_name + "，拢共 " + _ore.qty + " 块，按矿上的价目值 " + trPounds(_ore.pennies) + "，拢进外套内袋，把布扯平，绳结恢复原样。走开的时候腿有点软。这东西镇上只有麋鹿街的冶炼厂敢收。">>
+	<<set $tr_mine_msg to "帆布底下码着的不是废土。你抓了一捧" + _ore.cn_name + "，拢共 " + _ore.qty + " 块，按矿上的价目值 " + trPounds(_ore.pennies) + "，拢进外套内袋，把布扯平，绳结恢复原样。走开的时候腿有点软。">>
 	<<else>>
 		<<set $tr_mine_msg to "身后有人喊了一声。你把手抽回来，帆布落下去，铅封歪在一边。那个工人走过来看了一眼，什么也没说，只是把绳子重新系了一遍。">>
 		<<stress 8>><<gstress>><<pain 5>><<gpain>><br>

@@ -32,7 +32,7 @@ window.trSplitRecipeId = trSplitRecipeId;
  * 异常：不抛出。
  * 副作用：无。
  * 前提：setup.trPickleSources 已定义。
- * 风险：名单缩减后旧存档中的对应条目在下次 ensure 时被删除。
+ * 风险：名单缩减后存档中的对应条目在下次 ensure 时被删除。
  */
 function trPickleRecipeExists(recipeId) {
     const parsedId = trSplitRecipeId(recipeId);
@@ -536,7 +536,7 @@ window.trCollectDueBatches = trCollectDueBatches;
  * 异常：不抛出。
  * 副作用：写统一库存层的 pickle 分类。
  * 前提：dueBatches 由 trCollectDueBatches 产出。
- * 风险：旧档的 pickle.stock 只在迁移时读取一次，此处不再回写旧字段。
+ * 风险：出售会直接扣减统一库存层中的成品数量。
  */
 function trCollectDueIntoStock(pickle, dueBatches) {
     for (const dueBatch of dueBatches) {
@@ -668,10 +668,10 @@ function trPickleGateCheck() {
     const missingRequirements = [];
 
     const housekeeping = trNum(V.housekeeping, 0);
-    if (housekeeping < gateConfig.minSkill) missingRequirements.push("家政的手艺还没到家（要到 C 档）");
+    if (housekeeping < gateConfig.minSkill) missingRequirements.push("家政的手艺还没到家");
 
     const science = trNum(V.science, 0);
-    if (science < gateConfig.minSkill) missingRequirements.push("腌渍里那点道理还没弄明白（要到 C 档）");
+    if (science < gateConfig.minSkill) missingRequirements.push("腌渍里那点道理还没弄明白");
 
     let robinLove = 0;
     if (window.C) {

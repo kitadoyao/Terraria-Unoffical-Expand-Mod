@@ -278,8 +278,6 @@ maplebirch.define("mod.forest", {
             action: () => trForestSettle(),
         });
 
-        // 承租判定取“sites 非空”与 contract 为真的并集，旧存档可能只写了前者。
-
         // 周欠账补算：时间事件未触发时（读档、跳周），本页补一次结算并给出提示。
         maplebirch.dynamic.regStateEvent("gate", "tr:forestWeekly", {
             output: "trForestNotice",
@@ -287,8 +285,7 @@ maplebirch.define("mod.forest", {
                 const forest = trForestEnsure();
                 const currentWeek = trForestWeekIndex();
 
-                const hasLeasedLand = forest.sites.length > 0 || forest.contract === true;
-                if (!hasLeasedLand) return false;
+                if (forest.contract !== true) return false;
                 return currentWeek >= 0 && currentWeek > forest.settledWeek;
             },
             action: () => trForestSettle(),

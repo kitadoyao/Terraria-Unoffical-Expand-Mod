@@ -10,7 +10,7 @@
 <<set _groveText to _forestUi.treeRows.filter(t => t.id !== "forest" && t.count > 0).map(t => t.cn_name + " " + t.count + " 株").join("、")>>
 
 <div>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 <div>你走到界石边，树列之间还留着补植空档，土里混着碎叶和细根。买来的树苗放在一旁。</div>
 
 <div>眼下补植的是这一块：<<print _forestUi.siteTrait>><br>

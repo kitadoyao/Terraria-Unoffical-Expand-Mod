@@ -35,7 +35,21 @@
 <<else>>
 <<trBagGrid _bagRows "筐底空着。">>
 <br>
-<<link "摆出去卖">><<run trBeachSell()>><<goto "Connudatus Street">><</link>>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`海货摊<br><br>▶筐里的海货按今天的市价过秤。`"><<if _bagRows.length gt 0 and _bagRows[0].icon>><img class="icon" @src="_bagRows[0].icon"><<else>><span class="grey">海</span><</if>></div>
+		<div class="terraDivider"></div>
+		<span class="gold">按今日行情</span>
+		<div class="terraDivider"></div>
+		<span class="grey">手上 <<print _bagTotal>> 件</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "出售">><<run trBeachSell()>><<goto "Connudatus Street">><</link>>
+		</div>
+	</div>
+</div>
+</span>
 <</if>>
 </div>
 <</widget>>

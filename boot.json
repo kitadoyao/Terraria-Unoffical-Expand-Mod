@@ -1,520 +1,562 @@
 {
-    "name": "Terraria Unoffical Expand Mod",
-    "version": "0.5.18.0",
-    "styleFileList": [],
-    "scriptFileList": [
-        "js/core/config.js",
-        "js/core/utils.js",
-        "js/ui/shopUi.js",
-        "js/core/actionResults.js",
-        "js/core/ingredientStock.js",
-        "js/core/stock.js",
-        "js/core/icons.js",
-        "js/brew/brewConfig.js",
-        "js/brew/brewRecipes.js",
-        "js/forest/forestConfig.js",
-        "js/forest/forestStock.js",
-        "js/pickle/pickleConfig.js",
-        "js/mine/mineConfig.js",
-        "js/mine/pickaxes.js",
-        "js/mine/outcrop.js",
-        "js/mine/meteor.js",
-        "js/mine/geode.js",
-        "js/smelt/smeltConfig.js",
-        "js/glass/glassConfig.js",
-        "js/beach/beachConfig.js",
-        "js/core/trade.js",
-        "js/ranch/ranchConfig.js",
-        "js/ranch/ranchState.js",
-        "js/npc/npc.js",
-        "js/ranch/ranchHooks.js",
-        "js/brew/brewPricing.js",
-        "js/brew/brewMarket.js",
-        "js/brew/brewState.js",
-        "js/brew/brewStock.js",
-        "js/brew/brewProcess.js",
-        "js/brew/brewSales.js",
-        "js/brew/brewUi.js",
-        "js/pickle/pickle.js",
-        "js/pickle/pickleStall.js",
-        "js/pickle/pickleJars.js",
-        "js/pickle/pickleUi.js",
-        "js/forest/forestState.js",
-        "js/forest/forestLease.js",
-        "js/forest/forestProduce.js",
-        "js/forest/forestOverview.js",
-        "js/forest/forestPlant.js",
-        "js/forest/forestChop.js",
-        "js/ui/inventoryBag.js",
-        "js/core/crafting.js",
-        "js/alchemy/alchemyConfig.js",
-        "js/alchemy/alchemy.js",
-        "js/mine/minePlan.js",
-        "js/mine/golem.js",
-        "js/mine/mineStock.js",
-        "js/mine/mineWaste.js",
-        "js/mine/mineSteal.js",
-        "js/mine/mineTunnel.js",
-        "js/smelt/smelt.js",
-        "js/glass/glass.js",
-        "js/jewel/jeweller.js",
-        "js/beach/beach.js",
-        "js/mine/mineBody.js",
-        "js/core/faint.js",
-        "js/pickle/dryer.js"
-    ],
-    "tweeFileList": [
-        "game/入口/工厂入口部件.twee",
-        "game/酿酒/酒吧卖酒入口.twee",
-        "game/酿酒/酒吧老板引见.twee",
-        "game/酿酒/遭遇酒吧老板.twee",
-        "game/酿酒/酒吧二楼与办公室.twee",
-        "game/酿酒/阁楼作坊.twee",
-        "game/酿酒/箍桶工位.twee",
-        "game/酿酒/发酵车间.twee",
-        "game/酿酒/酒吧卖酒.twee",
-        "game/酿酒/酿酒结算提示.twee",
-        "game/腌菜与果酱/腌菜解锁事件.twee",
-        "game/腌菜与果酱/腌菜支摊.twee",
-        "game/腌菜与果酱/灶台工位.twee",
-        "game/林地/林地入口与产出.twee",
-        "game/林地/收取林地生产.twee",
-        "game/林地/林地租赁.twee",
-        "game/林地/伐木工.twee",
-        "game/林地/伐木工商店.twee",
-        "game/林地/种植树木.twee",
-        "game/林地/砍伐树木.twee",
-        "game/矿场/矿坑审批与见市长.twee",
-        "game/矿场/矿场入口与仓库.twee",
-        "game/矿场/矿场.twee",
-        "game/矿场/矿场办公室与线索.twee",
-        "game/矿场/矿场隧道.twee",
-        "game/矿场/矿场储物间.twee",
-        "game/矿场/矿场遭遇.twee",
-        "game/矿场/矿场租金减免.twee",
-        "game/通用/制作站部件.twee",
-        "game/通用/NPC设置.twee",
-        "game/通用/商店货架部件.twee",
-        "game/通用/动作结果提示.twee",
-        "game/通用/昏厥判定.twee",
-        "game/通用/昏厥遭遇.twee",
-        "game/库存/背包浮层.twee",
-        "game/腌菜与果酱/烘干间.twee",
-        "game/冶炼/冶炼厂.twee",
-        "game/冶炼/熔炉间.twee",
-        "game/玻璃厂/玻璃厂.twee",
-        "game/玻璃厂/着色工位.twee",
-        "game/珠宝店/珠宝店.twee",
-        "game/赶海/赶海部件.twee",
-        "game/矿场/晶洞.twee",
-        "game/矿场/矿场居所.twee",
-        "game/矿场/魔像.twee",
-        "game/林地/橡果部件.twee",
-        "game/牧场/牧场入口部件.twee",
-        "game/建筑师/建筑师事务所.twee",
-        "game/牧场/孤儿院后院.twee",
-        "game/牧场/骑术学院购买.twee",
-        "game/牧场/挤奶机.twee",
-        "game/矿场/裸露矿藏.twee",
-        "game/矿场/陨石坑.twee",
-        "game/炼药/炼药部件.twee",
-        "game/炼药/炼药事故.twee",
-        "game/炼药/格威兰的地下室.twee",
-        "game/炼药/炼药桌.twee",
-        "game/炼药/格威兰很生气.twee",
-        "game/通用/入口重排部件.twee"
-    ],
-    "imgFileList": [
-        "img/items/mine/ores/coal.png",
-        "img/items/mine/ores/copper-ore.png",
-        "img/ui/barrel.png",
-        "img/items/forest/produce/acorn.png",
-        "img/items/forest/produce/apple.png",
-        "img/items/forest/produce/apricot.png",
-        "img/items/forest/trees/ashwood.png",
-        "img/items/forest/produce/banana.png",
-        "img/items/forest/produce/blackcurrant.png",
-        "img/items/forest/produce/blood-orange.png",
-        "img/items/brew/brew-apple-fruitwine.png",
-        "img/items/brew/brew-apricot-fruitwine.png",
-        "img/items/brew/brew-banana-fruitwine.png",
-        "img/items/brew/brew-blackberry-fruitwine.png",
-        "img/items/brew/brew-blackcurrant-fruitwine.png",
-        "img/items/brew/brew-blood-lemon-fruitwine.png",
-        "img/items/brew/brew-blood-orange-fruitwine.png",
-        "img/items/brew/brew-cherry-fruitwine.png",
-        "img/items/brew/brew-coconut-fruitwine.png",
-        "img/items/brew/brew-date-fruitwine.png",
-        "img/items/brew/brew-dragonfruit-fruitwine.png",
-        "img/items/brew/brew-elderberry-fruitwine.png",
-        "img/items/brew/brew-grapefruit-fruitwine.png",
-        "img/items/brew/brew-lime-fruitwine.png",
-        "img/items/brew/brew-mango-fruitwine.png",
-        "img/items/brew/brew-orange-fruitwine.png",
-        "img/items/brew/brew-peach-fruitwine.png",
-        "img/items/brew/brew-pear-fruitwine.png",
-        "img/items/brew/brew-pineapple-fruitwine.png",
-        "img/items/brew/brew-plum-fruitwine.png",
-        "img/items/brew/brew-pomegranate-fruitwine.png",
-        "img/items/brew/brew-rambutan-fruitwine.png",
-        "img/items/brew/brew-starfruit-fruitwine.png",
-        "img/items/brew/brew-strawberry-fruitwine.png",
-        "img/items/forest/produce/cherry.png",
-        "img/items/forest/produce/chilli-pepper.png",
-        "img/items/forest/produce/coconut.png",
-        "img/items/forest/trees/conifer.png",
-        "img/items/forest/produce/dragonfruit.png",
-        "img/items/forest/trees/ebony.png",
-        "img/items/forest/produce/elderberry.png",
-        "img/items/forest/mushrooms/glowshroom.png",
-        "img/items/forest/produce/grapefruit.png",
-        "img/items/forest/produce/lemon.png",
-        "img/items/forest/produce/mango.png",
-        "img/items/forest/trees/palmwood.png",
-        "img/items/forest/produce/peach.png",
-        "img/items/forest/trees/pearlwood.png",
-        "img/items/forest/produce/pineapple.png",
-        "img/items/forest/produce/plum.png",
-        "img/items/forest/produce/pomegranate.png",
-        "img/items/forest/produce/rambutan.png",
-        "img/items/forest/trees/redwood.png",
-        "img/items/forest/trees/sapling-ash.png",
-        "img/items/forest/trees/sapling-conifer.png",
-        "img/items/forest/trees/sapling-ebony.png",
-        "img/items/forest/trees/sapling-forest.png",
-        "img/items/forest/trees/sapling-mushroom.png",
-        "img/items/forest/trees/sapling-palm.png",
-        "img/items/forest/trees/sapling-pearl.png",
-        "img/items/forest/trees/sapling-redwood.png",
-        "img/items/forest/trees/sapling-shadow.png",
-        "img/items/forest/trees/shadowwood.png",
-        "img/items/forest/produce/starfruit.png",
-        "img/items/forest/trees/wood.png",
-        "img/items/mine/ores/iron-ore.png",
-        "img/items/mine/ores/lead-ore.png",
-        "img/items/mine/ores/tin-ore.png",
-        "img/items/pickle/glowshroom-dried.png",
-        "img/items/pickle/ghostshroom-dried.png",
-        "img/items/pickle/mushroom-dried.png",
-        "img/items/pickle/dryer.png",
-        "img/items/pickle/wolfshroom-dried.png",
-        "img/items/smelt/furnace.png",
-        "img/items/mine/ingots/copper-ingot.png",
-        "img/items/mine/ingots/tin-ingot.png",
-        "img/items/mine/ingots/iron-ingot.png",
-        "img/items/mine/ingots/lead-ingot.png",
-        "img/items/mine/ingots/silver-ingot.png",
-        "img/items/mine/ingots/gold-ingot.png",
-        "img/items/mine/ores/silver-ore.png",
-        "img/items/mine/ores/gold-ore.png",
-        "img/items/mine/gems/diamond.png",
-        "img/items/mine/gems/sapphire.png",
-        "img/items/mine/gems/ruby.png",
-        "img/items/mine/gems/jade.png",
-        "img/items/mine/gems/topaz.png",
-        "img/items/mine/gems/amethyst.png",
-        "img/items/mine/gems/amber.png",
-        "img/items/tools/axe-copper.png",
-        "img/items/tools/axe-tin.png",
-        "img/items/tools/axe-iron.png",
-        "img/items/tools/axe-lead.png",
-        "img/items/tools/axe-silver.png",
-        "img/items/tools/axe-gold.png",
-        "img/items/forest/produce/grape.png",
-        "img/items/mine/gems/aquamarine.png",
-        "img/items/mine/gems/opal.png",
-        "img/items/beach/coral.png",
-        "img/items/beach/shell.png",
-        "img/items/beach/starfish.png",
-        "img/items/beach/spiral-shell.png",
-        "img/items/beach/conch-shell.png",
-        "img/items/beach/volute-shell.png",
-        "img/items/glass/glass.png",
-        "img/items/glass/glass-purple.png",
-        "img/items/glass/glass-yellow.png",
-        "img/items/glass/glass-blue.png",
-        "img/items/glass/glass-green.png",
-        "img/items/glass/glass-red.png",
-        "img/items/glass/glass-orange.png",
-        "img/items/glass/glass-cyan.png",
-        "img/items/glass/glass-pink.png",
-        "img/items/glass/glass-multi.png",
-        "img/items/glass/glass-black.png",
-        "img/items/mine/gems/onyx.png",
-        "img/items/mine/geode.png",
-        "img/items/room/bed.png",
-        "img/items/room/bathtub.png",
-        "img/items/ranch/stone.png",
-        "img/items/ranch/sand.png",
-        "img/items/ranch/clay.png",
-        "img/items/ranch/marble.png",
-        "img/items/ranch/granite.png",
-        "img/items/ranch/obsidian.png",
-        "img/items/mine/ores/tungsten-ore.png",
-        "img/items/mine/ores/platinum-ore.png",
-        "img/items/mine/ingots/tungsten-ingot.png",
-        "img/items/mine/ingots/platinum-ingot.png",
-        "img/items/tools/axe-tungsten.png",
-        "img/items/tools/axe-platinum.png",
-        "img/items/tools/pick-copper.png",
-        "img/items/tools/pick-tin.png",
-        "img/items/tools/pick-iron.png",
-        "img/items/tools/pick-lead.png",
-        "img/items/tools/pick-silver.png",
-        "img/items/tools/pick-tungsten.png",
-        "img/items/tools/pick-gold.png",
-        "img/items/tools/pick-platinum.png",
-        "img/misc/icon/potions/Stamina_Potion.png",
-        "img/misc/icon/potions/Iron_Potion.png",
-        "img/misc/icon/potions/Regen_Potion.png",
-        "img/misc/icon/potions/Flipper_Potion.png",
-        "img/misc/icon/potions/Gills_Potion.png",
-        "img/misc/icon/buff_icon/Stamina_buff.png",
-        "img/misc/icon/buff_icon/Iron_buff.png",
-        "img/misc/icon/buff_icon/Regen_buff.png",
-        "img/misc/icon/buff_icon/Flipper_buff.png",
-        "img/misc/icon/buff_icon/Gills_buff.png",
-        "img/misc/icon/items/Glass_Bottle.png",
-        "img/misc/icon/items/Bottled_Water.png",
-        "img/misc/icon/furniture_item/Alchemy_Table.png"
-    ],
-    "addonPlugin": [
+  "name": "Terraria Unoffical Expand Mod",
+  "version": "0.5.19.0",
+  "styleFileList": [],
+  "scriptFileList": [
+    "js/core/config.js",
+    "js/core/utils.js",
+    "js/ui/shopUi.js",
+    "js/core/actionResults.js",
+    "js/core/ingredientStock.js",
+    "js/core/stock.js",
+    "js/core/icons.js",
+    "js/brew/brewConfig.js",
+    "js/brew/brewRecipes.js",
+    "js/forest/forestConfig.js",
+    "js/forest/forestStock.js",
+    "js/pickle/pickleConfig.js",
+    "js/mine/mineConfig.js",
+    "js/mine/pickaxes.js",
+    "js/mine/outcrop.js",
+    "js/mine/meteor.js",
+    "js/mine/geode.js",
+    "js/smelt/smeltConfig.js",
+    "js/glass/glassConfig.js",
+    "js/beach/beachConfig.js",
+    "js/core/trade.js",
+    "js/ranch/ranchConfig.js",
+    "js/ranch/ranchState.js",
+    "js/npc/npc.js",
+    "js/ranch/ranchHooks.js",
+    "js/brew/brewPricing.js",
+    "js/brew/brewMarket.js",
+    "js/brew/brewState.js",
+    "js/brew/brewStock.js",
+    "js/brew/brewProcess.js",
+    "js/brew/brewSales.js",
+    "js/brew/brewUi.js",
+    "js/pickle/pickle.js",
+    "js/pickle/pickleStall.js",
+    "js/pickle/pickleJars.js",
+    "js/pickle/pickleUi.js",
+    "js/forest/forestState.js",
+    "js/forest/forestLease.js",
+    "js/forest/forestProduce.js",
+    "js/forest/forestOverview.js",
+    "js/forest/forestPlant.js",
+    "js/forest/forestChop.js",
+    "js/ui/inventoryBag.js",
+    "js/core/crafting.js",
+    "js/alchemy/alchemyConfig.js",
+    "js/alchemy/alchemy.js",
+    "js/mine/minePlan.js",
+    "js/mine/golem.js",
+    "js/mine/mineStock.js",
+    "js/mine/mineWaste.js",
+    "js/mine/mineSteal.js",
+    "js/mine/mineTunnel.js",
+    "js/smelt/smelt.js",
+    "js/glass/glass.js",
+    "js/jewel/jeweller.js",
+    "js/beach/beach.js",
+    "js/mine/mineBody.js",
+    "js/core/faint.js",
+    "js/pickle/dryer.js",
+    "js/bladder/bladder.js",
+    "js/oddjobs/oddJobs.js",
+    "js/poker/laabPoker.js",
+    "js/poker/poker.js"
+  ],
+  "tweeFileList": [
+    "game/入口/工厂入口部件.twee",
+    "game/酿酒/酒吧卖酒入口.twee",
+    "game/酿酒/酒吧老板引见.twee",
+    "game/酿酒/遭遇酒吧老板.twee",
+    "game/酿酒/酒吧二楼与办公室.twee",
+    "game/酿酒/阁楼作坊.twee",
+    "game/酿酒/箍桶工位.twee",
+    "game/酿酒/发酵车间.twee",
+    "game/酿酒/酒吧卖酒.twee",
+    "game/酿酒/酿酒结算提示.twee",
+    "game/腌菜与果酱/腌菜解锁事件.twee",
+    "game/腌菜与果酱/腌菜支摊.twee",
+    "game/腌菜与果酱/灶台工位.twee",
+    "game/林地/林地入口与产出.twee",
+    "game/林地/收取林地生产.twee",
+    "game/林地/林地租赁.twee",
+    "game/林地/伐木工.twee",
+    "game/林地/伐木工商店.twee",
+    "game/林地/种植树木.twee",
+    "game/林地/砍伐树木.twee",
+    "game/矿场/矿坑审批与见市长.twee",
+    "game/矿场/矿场入口与仓库.twee",
+    "game/矿场/矿场.twee",
+    "game/矿场/矿场办公室与线索.twee",
+    "game/矿场/矿场隧道.twee",
+    "game/矿场/矿场储物间.twee",
+    "game/矿场/矿场遭遇.twee",
+    "game/矿场/矿场租金减免.twee",
+    "game/通用/制作站部件.twee",
+    "game/通用/NPC设置.twee",
+    "game/通用/商店货架部件.twee",
+    "game/通用/动作结果提示.twee",
+    "game/通用/昏厥判定.twee",
+    "game/通用/昏厥遭遇.twee",
+    "game/库存/背包浮层.twee",
+    "game/腌菜与果酱/烘干间.twee",
+    "game/冶炼/冶炼厂.twee",
+    "game/冶炼/熔炉间.twee",
+    "game/玻璃厂/玻璃厂.twee",
+    "game/玻璃厂/着色工位.twee",
+    "game/珠宝店/珠宝店.twee",
+    "game/赶海/赶海部件.twee",
+    "game/矿场/晶洞.twee",
+    "game/矿场/矿场居所.twee",
+    "game/矿场/魔像.twee",
+    "game/林地/橡果部件.twee",
+    "game/牧场/牧场入口部件.twee",
+    "game/建筑师/建筑师事务所.twee",
+    "game/牧场/孤儿院后院.twee",
+    "game/牧场/骑术学院购买.twee",
+    "game/牧场/挤奶机.twee",
+    "game/矿场/裸露矿藏.twee",
+    "game/矿场/陨石坑.twee",
+    "game/炼药/炼药部件.twee",
+    "game/炼药/炼药事故.twee",
+    "game/炼药/格威兰的地下室.twee",
+    "game/炼药/炼药桌.twee",
+    "game/炼药/格威兰很生气.twee",
+    "game/通用/入口重排部件.twee",
+    "game/膀胱/膀胱部件.twee",
+    "game/公共零工/公共零工板.twee",
+    "game/纸牌/牌局.twee"
+  ],
+  "imgFileList": [
+    "img/items/mine/ores/coal.png",
+    "img/items/mine/ores/copper-ore.png",
+    "img/ui/barrel.png",
+    "img/items/forest/produce/acorn.png",
+    "img/items/forest/produce/apple.png",
+    "img/items/forest/produce/apricot.png",
+    "img/items/forest/trees/ashwood.png",
+    "img/items/forest/produce/banana.png",
+    "img/items/forest/produce/blackcurrant.png",
+    "img/items/forest/produce/blood-orange.png",
+    "img/items/brew/brew-apple-fruitwine.png",
+    "img/items/brew/brew-apricot-fruitwine.png",
+    "img/items/brew/brew-banana-fruitwine.png",
+    "img/items/brew/brew-blackberry-fruitwine.png",
+    "img/items/brew/brew-blackcurrant-fruitwine.png",
+    "img/items/brew/brew-blood-lemon-fruitwine.png",
+    "img/items/brew/brew-blood-orange-fruitwine.png",
+    "img/items/brew/brew-cherry-fruitwine.png",
+    "img/items/brew/brew-coconut-fruitwine.png",
+    "img/items/brew/brew-date-fruitwine.png",
+    "img/items/brew/brew-dragonfruit-fruitwine.png",
+    "img/items/brew/brew-elderberry-fruitwine.png",
+    "img/items/brew/brew-grapefruit-fruitwine.png",
+    "img/items/brew/brew-lime-fruitwine.png",
+    "img/items/brew/brew-mango-fruitwine.png",
+    "img/items/brew/brew-orange-fruitwine.png",
+    "img/items/brew/brew-peach-fruitwine.png",
+    "img/items/brew/brew-pear-fruitwine.png",
+    "img/items/brew/brew-pineapple-fruitwine.png",
+    "img/items/brew/brew-plum-fruitwine.png",
+    "img/items/brew/brew-pomegranate-fruitwine.png",
+    "img/items/brew/brew-rambutan-fruitwine.png",
+    "img/items/brew/brew-starfruit-fruitwine.png",
+    "img/items/brew/brew-strawberry-fruitwine.png",
+    "img/items/forest/produce/cherry.png",
+    "img/items/forest/produce/chilli-pepper.png",
+    "img/items/forest/produce/coconut.png",
+    "img/items/forest/trees/conifer.png",
+    "img/items/forest/produce/dragonfruit.png",
+    "img/items/forest/trees/ebony.png",
+    "img/items/forest/produce/elderberry.png",
+    "img/items/forest/mushrooms/glowshroom.png",
+    "img/items/forest/produce/grapefruit.png",
+    "img/items/forest/produce/lemon.png",
+    "img/items/forest/produce/mango.png",
+    "img/items/forest/trees/palmwood.png",
+    "img/items/forest/produce/peach.png",
+    "img/items/forest/trees/pearlwood.png",
+    "img/items/forest/produce/pineapple.png",
+    "img/items/forest/produce/plum.png",
+    "img/items/forest/produce/pomegranate.png",
+    "img/items/forest/produce/rambutan.png",
+    "img/items/forest/trees/redwood.png",
+    "img/items/forest/trees/sapling-ash.png",
+    "img/items/forest/trees/sapling-conifer.png",
+    "img/items/forest/trees/sapling-ebony.png",
+    "img/items/forest/trees/sapling-forest.png",
+    "img/items/forest/trees/sapling-mushroom.png",
+    "img/items/forest/trees/sapling-palm.png",
+    "img/items/forest/trees/sapling-pearl.png",
+    "img/items/forest/trees/sapling-redwood.png",
+    "img/items/forest/trees/sapling-shadow.png",
+    "img/items/forest/trees/shadowwood.png",
+    "img/items/forest/produce/starfruit.png",
+    "img/items/forest/trees/wood.png",
+    "img/items/mine/ores/iron-ore.png",
+    "img/items/mine/ores/lead-ore.png",
+    "img/items/mine/ores/tin-ore.png",
+    "img/items/pickle/glowshroom-dried.png",
+    "img/items/pickle/ghostshroom-dried.png",
+    "img/items/pickle/mushroom-dried.png",
+    "img/items/pickle/dryer.png",
+    "img/items/pickle/wolfshroom-dried.png",
+    "img/items/smelt/furnace.png",
+    "img/items/mine/ingots/copper-ingot.png",
+    "img/items/mine/ingots/tin-ingot.png",
+    "img/items/mine/ingots/iron-ingot.png",
+    "img/items/mine/ingots/lead-ingot.png",
+    "img/items/mine/ingots/silver-ingot.png",
+    "img/items/mine/ingots/gold-ingot.png",
+    "img/items/mine/ores/silver-ore.png",
+    "img/items/mine/ores/gold-ore.png",
+    "img/items/mine/gems/diamond.png",
+    "img/items/mine/gems/sapphire.png",
+    "img/items/mine/gems/ruby.png",
+    "img/items/mine/gems/jade.png",
+    "img/items/mine/gems/topaz.png",
+    "img/items/mine/gems/amethyst.png",
+    "img/items/mine/gems/amber.png",
+    "img/items/tools/axe-copper.png",
+    "img/items/tools/axe-tin.png",
+    "img/items/tools/axe-iron.png",
+    "img/items/tools/axe-lead.png",
+    "img/items/tools/axe-silver.png",
+    "img/items/tools/axe-gold.png",
+    "img/items/forest/produce/grape.png",
+    "img/items/mine/gems/aquamarine.png",
+    "img/items/mine/gems/opal.png",
+    "img/items/beach/coral.png",
+    "img/items/beach/shell.png",
+    "img/items/beach/starfish.png",
+    "img/items/beach/spiral-shell.png",
+    "img/items/beach/conch-shell.png",
+    "img/items/beach/volute-shell.png",
+    "img/items/glass/glass.png",
+    "img/items/glass/glass-purple.png",
+    "img/items/glass/glass-yellow.png",
+    "img/items/glass/glass-blue.png",
+    "img/items/glass/glass-green.png",
+    "img/items/glass/glass-red.png",
+    "img/items/glass/glass-orange.png",
+    "img/items/glass/glass-cyan.png",
+    "img/items/glass/glass-pink.png",
+    "img/items/glass/glass-multi.png",
+    "img/items/glass/glass-black.png",
+    "img/items/mine/gems/onyx.png",
+    "img/items/mine/geode.png",
+    "img/items/room/bed.png",
+    "img/items/room/bathtub.png",
+    "img/items/ranch/stone.png",
+    "img/items/ranch/sand.png",
+    "img/items/ranch/clay.png",
+    "img/items/ranch/marble.png",
+    "img/items/ranch/granite.png",
+    "img/items/ranch/obsidian.png",
+    "img/items/mine/ores/tungsten-ore.png",
+    "img/items/mine/ores/platinum-ore.png",
+    "img/items/mine/ingots/tungsten-ingot.png",
+    "img/items/mine/ingots/platinum-ingot.png",
+    "img/items/tools/axe-tungsten.png",
+    "img/items/tools/axe-platinum.png",
+    "img/items/tools/pick-copper.png",
+    "img/items/tools/pick-tin.png",
+    "img/items/tools/pick-iron.png",
+    "img/items/tools/pick-lead.png",
+    "img/items/tools/pick-silver.png",
+    "img/items/tools/pick-tungsten.png",
+    "img/items/tools/pick-gold.png",
+    "img/items/tools/pick-platinum.png",
+    "img/misc/icon/potions/Stamina_Potion.png",
+    "img/misc/icon/potions/Iron_Potion.png",
+    "img/misc/icon/potions/Regen_Potion.png",
+    "img/misc/icon/potions/Flipper_Potion.png",
+    "img/misc/icon/potions/Gills_Potion.png",
+    "img/misc/icon/buff_icon/Stamina_buff.png",
+    "img/misc/icon/buff_icon/Iron_buff.png",
+    "img/misc/icon/buff_icon/Regen_buff.png",
+    "img/misc/icon/buff_icon/Flipper_buff.png",
+    "img/misc/icon/buff_icon/Gills_buff.png",
+    "img/misc/icon/items/Glass_Bottle.png",
+    "img/misc/icon/items/Bottled_Water.png",
+    "img/misc/icon/furniture_item/Alchemy_Table.png"
+  ],
+  "addonPlugin": [
+    {
+      "modName": "TweeReplacer",
+      "addonName": "TweeReplacerAddon",
+      "modVersion": "1.0.0",
+      "params": [
         {
-            "modName": "TweeReplacer",
-            "addonName": "TweeReplacerAddon",
-            "modVersion": "1.0.0",
-            "params": [
-                {
-                    "passage": "Catacombs Normal Plunder",
-                    "findString": "<<effects>>",
-                    "replace": "<<effects>><<trGeodeFind>>"
-                },
-                {
-                    "passage": "Catacombs Barrow Plunder",
-                    "findString": "<<effects>>",
-                    "replace": "<<effects>><<trGeodeFind>>"
-                },
-                {
-                    "passage": "Catacombs Compound Plunder",
-                    "findString": "<<effects>>",
-                    "replace": "<<effects>><<trGeodeFind>>"
-                },
-                {
-                    "passage": "Sewers Rummage",
-                    "findString": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>>",
-                    "replace": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>><<trGeodeFind>>"
-                },
-                {
-                    "passage": "Widgets Cave",
-                    "findString": "<<if $rng gte 91 and $cave gte 30>>",
-                    "replace": "<<trGeodeFind>><<if $rng gte 91 and $cave gte 30>>"
-                },
-                {
-                    "passage": "Widgets Forest",
-                    "findString": "<<addevent \"forestgather\" 4>>",
-                    "replace": "<<if $forest_search>><<addinlineevent \"tr_forest_acorn\" 2>><<trForestAcornPick>><</addinlineevent>><</if>><<addevent \"forestgather\" 4>>"
-                },
-                {
-                    "passage": "Forest Shop Entrance",
-                    "findString": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>>",
-                    "replace": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>><<trAlchemyShopGate>>"
-                },
-                {
-                    "passage": "Widgets",
-                    "findString": "<<set $oxygen -= _waterActionTime * 10>>",
-                    "replace": "<<if !$Gills_Potion_countdown>><<set $oxygen -= _waterActionTime * 10>><</if>>"
-                },
-                {
-                    "passage": "Supermarket",
-                    "findString": "<<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>",
-                    "replace": "<<trHostSupermarketEntries>><<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>"
-                },
-                {
-                    "passage": "Forest Shop Widgets",
-                    "findString": "<<set $shopName = \"forest\">>",
-                    "replace": "<<set $shopName = \"forest\">><<trAlchemyBasementEntry>>"
-                },
-                {
-                    "passage": "Bathroom",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "Brothel Bathroom",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "Strip Club Bathroom",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "Men's Toilets",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "Women's Toilets",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "School Boy's Toilets",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "School Girl's Toilets",
-                    "findString": "<<if $stress gte $stressmax>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
-                },
-                {
-                    "passage": "Temple Cloister Showers",
-                    "findString": "<<bathroomicon \"shower\">>",
-                    "replace": "<<trAlchemyBottleFillHost>><<bathroomicon \"shower\">>"
-                },
-                {
-                    "passage": "Prison Shower",
-                    "findString": "<<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>"
-                },
-                {
-                    "passage": "Mansion Bathroom",
-                    "findString": "<<avery_mansion>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<avery_mansion>>"
-                },
-                {
-                    "passage": "矿场浴室",
-                    "findString": "<<if pcAreArmsBound(\"both\")>>",
-                    "replace": "<<trAlchemyBottleFillHost>><<if pcAreArmsBound(\"both\")>>"
-                },
-                {
-                    "passage": "Orphanage",
-                    "findString": "<<baileyConfiscationNotice>>",
-                    "replace": "<<trHostOrphanageEntries>><<baileyConfiscationNotice>>"
-                },
-                {
-                    "passage": "Barb Street",
-                    "findString": "<<if $police_access_card is 1>>",
-                    "replace": "<<trHostBarbEntries>><<if $police_access_card is 1>>"
-                },
-                {
-                    "passage": "Elk Street",
-                    "findString": "<<streeteffects>>",
-                    "replace": "<<trHostElkEntries>><<streeteffects>>"
-                },
-                {
-                    "passage": "Shopping Centre",
-                    "findString": "<<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>",
-                    "replace": "<<trHostShoppingEntries>><<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>"
-                },
-                {
-                    "passage": "Beach",
-                    "findString": "<<if Weather.dayState is \"day\">>",
-                    "replace": "<<trHostBeachEntries>><<if Weather.dayState is \"day\">>"
-                },
-                {
-                    "passage": "Connudatus Street",
-                    "findString": "<<streeteffects>>",
-                    "replace": "<<trHostConnudatusEntries>><<streeteffects>>"
-                },
-                {
-                    "passage": "Orphanage Loft",
-                    "findString": "<<if $loft_kylar>>",
-                    "replace": "<<trHostLoftEntries>><<if $loft_kylar>>"
-                },
-                {
-                    "passage": "Town Hall Wait",
-                    "findString": "<<if $rng gte 91>>",
-                    "replace": "<<trHostTownHallWaitEntries>><<if $rng gte 91>>"
-                },
-                {
-                    "passage": "Forest",
-                    "findString": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">>",
-                    "replace": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">><<trHostForestEntries>>"
-                },
-                {
-                    "passage": "Lake Shore",
-                    "findString": "<<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>",
-                    "replace": "<<trHostLakeShoreEntries>><<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>"
-                },
-                {
-                    "passage": "Pub",
-                    "findString": "<<if $arousal gte $arousalmax>>",
-                    "replace": "<<trHostPubEntries>><<if $arousal gte $arousalmax>>"
-                },
-                {
-                    "passage": "Robin's Room Entrance",
-                    "findString": "<<robinroom>>",
-                    "replace": "<<trHostRobinRoomEntries>><<robinroom>>"
-                },
-                {
-                    "passage": "Park",
-                    "findString": "<<if Time.dayState is \"dawn\">>",
-                    "replace": "<<trHostParkEntries>><<if Time.dayState is \"dawn\">>"
-                },
-                {
-                    "passage": "Riding School",
-                    "findString": "<<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>",
-                    "replace": "<<trHostRidingSchoolEntries>><<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>"
-                }
-            ]
+          "passage": "Catacombs Normal Plunder",
+          "findString": "<<effects>>",
+          "replace": "<<effects>><<trGeodeFind>>"
         },
         {
-            "modName": "ModLoader DoL ImageLoaderHook",
-            "addonName": "ImageLoaderAddon",
-            "modVersion": "2.0.0"
+          "passage": "Catacombs Barrow Plunder",
+          "findString": "<<effects>>",
+          "replace": "<<effects>><<trGeodeFind>>"
         },
         {
-            "modName": "ReplacePatcher",
-            "addonName": "ReplacePatcherAddon",
-            "modVersion": "1.0.0",
-            "params": {
-                "js": []
-            }
+          "passage": "Catacombs Compound Plunder",
+          "findString": "<<effects>>",
+          "replace": "<<effects>><<trGeodeFind>>"
         },
         {
-            "modName": "ModdedFeatsAddon",
-            "addonName": "ModdedFeatsAddon",
-            "modVersion": "^1.0.0",
-            "params": {
-                "feats": []
-            }
+          "passage": "Sewers Rummage",
+          "findString": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>>",
+          "replace": "<<effects>><<set $location to \"sewers\">><<set $outside to 0>><<trGeodeFind>>"
+        },
+        {
+          "passage": "Widgets Cave",
+          "findString": "<<if $rng gte 91 and $cave gte 30>>",
+          "replace": "<<trGeodeFind>><<if $rng gte 91 and $cave gte 30>>"
+        },
+        {
+          "passage": "Widgets Forest",
+          "findString": "<<addevent \"forestgather\" 4>>",
+          "replace": "<<if $forest_search>><<addinlineevent \"tr_forest_acorn\" 2>><<trForestAcornPick>><</addinlineevent>><</if>><<addevent \"forestgather\" 4>>"
+        },
+        {
+          "passage": "Forest Shop Entrance",
+          "findString": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>>",
+          "replace": "<<set $outside to 0>><<set $location to \"forest_shop\">><<effects>><<trAlchemyShopGate>>"
+        },
+        {
+          "passage": "Widgets",
+          "findString": "<<set $oxygen -= _waterActionTime * 10>>",
+          "replace": "<<if !$Gills_Potion_countdown>><<set $oxygen -= _waterActionTime * 10>><</if>>"
+        },
+        {
+          "passage": "Supermarket",
+          "findString": "<<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>",
+          "replace": "<<trHostSupermarketEntries>><<if Time.dayState is \"night\" and Time.hour isnot $closinghour>>"
+        },
+        {
+          "passage": "Forest Shop Widgets",
+          "findString": "<<set $shopName = \"forest\">>",
+          "replace": "<<set $shopName = \"forest\">><<trAlchemyBasementEntry>>"
+        },
+        {
+          "passage": "Bathroom",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "Brothel Bathroom",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "Strip Club Bathroom",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "Men's Toilets",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "Women's Toilets",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "School Boy's Toilets",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "School Girl's Toilets",
+          "findString": "<<if $stress gte $stressmax>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if $stress gte $stressmax>>"
+        },
+        {
+          "passage": "Temple Cloister Showers",
+          "findString": "<<bathroomicon \"shower\">>",
+          "replace": "<<trAlchemyBottleFillHost>><<bathroomicon \"shower\">>"
+        },
+        {
+          "passage": "Prison Shower",
+          "findString": "<<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>",
+          "replace": "<<trAlchemyBottleFillHost>><<if isPregnancyEnding() and $prison.schedule isnot \"lockdown\">>"
+        },
+        {
+          "passage": "Mansion Bathroom",
+          "findString": "<<avery_mansion>>",
+          "replace": "<<trAlchemyBottleFillHost>><<avery_mansion>>"
+        },
+        {
+          "passage": "矿场浴室",
+          "findString": "<<if pcAreArmsBound(\"both\")>>",
+          "replace": "<<trAlchemyBottleFillHost>><<if pcAreArmsBound(\"both\")>>"
+        },
+        {
+          "passage": "Orphanage",
+          "findString": "<<baileyConfiscationNotice>>",
+          "replace": "<<trHostOrphanageEntries>><<baileyConfiscationNotice>>"
+        },
+        {
+          "passage": "Barb Street",
+          "findString": "<<if $police_access_card is 1>>",
+          "replace": "<<trHostBarbEntries>><<if $police_access_card is 1>>"
+        },
+        {
+          "passage": "Elk Street",
+          "findString": "<<streeteffects>>",
+          "replace": "<<trHostElkEntries>><<streeteffects>>"
+        },
+        {
+          "passage": "Shopping Centre",
+          "findString": "<<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>",
+          "replace": "<<trHostShoppingEntries>><<if Time.days is 0 and C.npc.Robin.init is 0 and $exposed lte 0 and Time.hour gte 17 and Time.hour lte 19>>"
+        },
+        {
+          "passage": "Beach",
+          "findString": "<<if Weather.dayState is \"day\">>",
+          "replace": "<<trHostBeachEntries>><<if Weather.dayState is \"day\">>"
+        },
+        {
+          "passage": "Connudatus Street",
+          "findString": "<<streeteffects>>",
+          "replace": "<<trHostConnudatusEntries>><<streeteffects>>"
+        },
+        {
+          "passage": "Orphanage Loft",
+          "findString": "<<if $loft_kylar>>",
+          "replace": "<<trHostLoftEntries>><<if $loft_kylar>>"
+        },
+        {
+          "passage": "Town Hall Wait",
+          "findString": "<<if $rng gte 91>>",
+          "replace": "<<trHostTownHallWaitEntries>><<if $rng gte 91>>"
+        },
+        {
+          "passage": "Forest",
+          "findString": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">>",
+          "replace": "<<location \"forest\">><<effects>><<wPersist \"forest\">><<getTarget true>><<set $bus to \"forest\">><<trHostForestEntries>>"
+        },
+        {
+          "passage": "Lake Shore",
+          "findString": "<<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>",
+          "replace": "<<trHostLakeShoreEntries>><<if Time.hour gte 15 and $halloween is 1 and Time.monthDay is 31 and $halloween_lake is 1>>"
+        },
+        {
+          "passage": "Pub",
+          "findString": "<<if $arousal gte $arousalmax>>",
+          "replace": "<<trHostPubEntries>><<if $arousal gte $arousalmax>>"
+        },
+        {
+          "passage": "Robin's Room Entrance",
+          "findString": "<<robinroom>>",
+          "replace": "<<trHostRobinRoomEntries>><<robinroom>>"
+        },
+        {
+          "passage": "Park",
+          "findString": "<<if Time.dayState is \"dawn\">>",
+          "replace": "<<trHostParkEntries>><<if Time.dayState is \"dawn\">>"
+        },
+        {
+          "passage": "Riding School",
+          "findString": "<<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>",
+          "replace": "<<trHostRidingSchoolEntries>><<if Time.dayState isnot \"night\" and Time.hour isnot $closinghour>>"
+        },
+        {
+          "passage": "StoryCaption",
+          "findString": "<<tirednesscaption>>",
+          "replace": "<<tirednesscaption>><<trBladderCaption>>"
+        },
+        {
+          "passage": "Town Hall",
+          "findString": "<<loitericon>>",
+          "replace": "<<trOddJobBoardEntry>><<loitericon>>"
+        },
+        {
+          "passage": "Bedroom",
+          "findString": "/* Events */",
+          "replace": "<<trCardRoomEntry>>/* Events */"
+        },
+        {
+          "passage": "Clothing Shop v2 Widgets",
+          "findString": "<<replace #stats>><<statsCaption>><</replace>>",
+          "replace": "<<if elementExists(\"#stats\")>><<replace #stats>><<statsCaption>><</replace>><</if>>"
+        },
+        {
+          "passage": "Widgets variablesStatic",
+          "findString": "<<clothing_data>>",
+          "replace": "<<clothing_data>><<run trBladderRegisterClothing()>>"
+        },
+        {
+          "passage": "Widgets Sleep",
+          "findString": "<<for $sleephour gte 1 or $sleephour lte -1>>\n\t\t<<set $sleephour -= 1>>",
+          "replace": "<<run trBladderSleepStart()>>\n\t<<for $sleephour gte 1 or $sleephour lte -1>>\n\t\t<<set $sleephour -= 1>>\n\t\t<<if trBladderSleepHour()>><<break>><</if>>"
+        },
+        {
+          "passage": "Widgets Sleep",
+          "findString": "\t<<sleephour>>\n\t<<if _wakeEvent and !_args[0]>>",
+          "replace": "\t<<sleephour>>\n\t<<trBladderSleepNotice>>\n\t<<if _wakeEvent and !_args[0]>>"
         }
-    ],
-    "dependenceInfo": [
-        {
-            "modName": "TweeReplacer",
-            "version": ">=1.0.0"
-        },
-        {
-            "modName": "ModLoader DoL ImageLoaderHook",
-            "version": "^2.19.0"
-        },
-        {
-            "modName": "ReplacePatcher",
-            "version": "^1.0.0"
-        },
-        {
-            "modName": "ModdedFeatsAddon",
-            "version": "^1.0.0"
-        },
-        {
-            "modName": "GameVersion",
-            "version": ">=0.5.10.12"
-        },
-        {
-            "modName": "SweetAlert2Mod",
-            "version": "^1.0.0"
-        },
-        {
-            "modName": "maplebirch",
-            "version": ">=5.4.2"
-        },
-        {
-            "modName": "Terraria Expand Mod",
-            "version": ">=0.2.13.1"
-        }
-    ]
+      ]
+    },
+    {
+      "modName": "ModLoader DoL ImageLoaderHook",
+      "addonName": "ImageLoaderAddon",
+      "modVersion": "2.0.0"
+    },
+    {
+      "modName": "ReplacePatcher",
+      "addonName": "ReplacePatcherAddon",
+      "modVersion": "1.0.0",
+      "params": {
+        "js": []
+      }
+    },
+    {
+      "modName": "ModdedFeatsAddon",
+      "addonName": "ModdedFeatsAddon",
+      "modVersion": "^1.0.0",
+      "params": {
+        "feats": []
+      }
+    }
+  ],
+  "dependenceInfo": [
+    {
+      "modName": "TweeReplacer",
+      "version": ">=1.0.0"
+    },
+    {
+      "modName": "ModLoader DoL ImageLoaderHook",
+      "version": "^2.19.0"
+    },
+    {
+      "modName": "ReplacePatcher",
+      "version": "^1.0.0"
+    },
+    {
+      "modName": "ModdedFeatsAddon",
+      "version": "^1.0.0"
+    },
+    {
+      "modName": "GameVersion",
+      "version": ">=0.5.12.13"
+    },
+    {
+      "modName": "SweetAlert2Mod",
+      "version": "^1.0.0"
+    },
+    {
+      "modName": "maplebirch",
+      "version": ">=5.4.2"
+    },
+    {
+      "modName": "Terraria Expand Mod",
+      "version": ">=0.2.13.1"
+    }
+  ]
 }

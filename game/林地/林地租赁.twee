@@ -16,7 +16,7 @@
 <<widget "trForestEntry">>
 <<run trForestEnsure()>>
 <div>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 	<<set _forestSite to trForestSite()>>
 <span class="grey">租地案卷已准予备案，名下共 <<print $tr_forest.sites.length>> 块，眼下这处界址为 <<print _forestSite.cn_name>>。界石在林子深处。</span><br>
 <<else>>
@@ -26,12 +26,12 @@
 <</widget>>
 
 :: 租赁林地申请
-/% 同一个页面涵盖首租与增租，由“sites 非空或 contract 为真”分叉。三地块的说明由 trForestSiteList 渲染，
+/% 同一个页面涵盖首租与增租，由“contract 为真”分叉。三地块的说明由 trForestSiteList 渲染，
    数值取自 trForestSiteRows 的 plots / hectares / premium / fruitRate / plantCap。
    圈定与签章均跳回本段：选中的地块存于 forest.pick，重新进入页面后才反映新圈定结果。 %/
 <<location "townhall">>
 <<run trForestEnsure()>>
-<<set _hasLease to $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<set _hasLease to $tr_forest.contract is true>>
 <<set _siteRows to trForestSiteRows()>>
 <<set _selectedSite to trForestPick()>>
 <<set _ownedCount to $tr_forest.sites.length>>
@@ -46,7 +46,7 @@
 <span class="grey">· <<print _siteRow.cn_name>> —— 核准树位 <<print _siteRow.plots>> 棵，界址 <<print _siteRow.hectares.toFixed(2)>> 公顷，界石以内另准补植 <<print _siteRow.plantCap>> 棵。<<print _siteRow.des>></span><br>
 <</if>><</for>><br>
 
-“租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成归你。”办事员把副本收进抽屉，拉开印泥盒吹掉浮灰，“入册费一次交清。界址旁那间棚屋卖树苗、木料和斧头，不在这份租约里。”<br><br>
+“租期 <<print setup.trForestLease.years>> 年，地归镇务委员会，地上的收成归你。”办事员把副本收进抽屉，拉开印泥盒吹掉浮灰，“入册费一次交清。”<br><br>
 
 <<if $tr_forest.sites.length lt setup.trForestSites.length>>
 <<trForestSiteList _siteRows>>

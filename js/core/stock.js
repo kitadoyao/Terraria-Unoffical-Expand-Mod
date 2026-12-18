@@ -6,7 +6,6 @@
 
 
 const trStockPrefixKey = "tr_stock_";
-const trStockMigrateFlag = "tr_stock_migrated";
 
 /**
  * 用途：从配置数组里取出 id 列表。
@@ -70,7 +69,7 @@ window.trPickleIds = trPickleIds;
 
 /**
  * 分类清单。库存的键空间就是“分类 × 该分类的 id”。
- * 初始化与旧档迁移都按这张表走，新增品类只在这里加一行。
+ * 初始化按这张表走，新增品类只在这里加一行。
  */
 const trStockCatalog = [
     { cat: "ore", ids: () => trSafeIds(() => trListIds(setup.trSmeltOre.LIST)) },
@@ -285,127 +284,28 @@ function trStockEnsure() {
 }
 window.trStockEnsure = trStockEnsure;
 
-/**
- * 用途：把旧存档里嵌套记录的存量搬到顶层键上。
- * 职责：只做一次性搬迁，不清空旧字段，也不覆盖已有的新值。
- * 参数：无。
- * 返回：实际搬过来的条目数；已经搬过时返回 0。
- * 异常：不抛出。
- * 副作用：写顶层存档键与迁移标记 tr_stock_migrated。
- * 前提：无。
- * 风险：旧字段故意保留不删，若回滚到旧版本，旧版本仍按原字段读，不会丢档。
- */
-function trStockMigrate() {
-    if (V[trStockMigrateFlag] === true) return 0;
-
-    let movedCount = 0;
-
-    /**
-     * 用途：把一个旧条目的数量搬到新键。
-     * 职责：仅处理 { amount } 与裸数字两种旧写法。
-     * 参数：cat（string）分类名；id（string）物品 id；legacy（any）旧条目。
-     * 返回：无。
-     * 异常：不抛出。
-     * 副作用：可能写顶层存档键。
-     * 前提：无。
-     * 风险：新键已有非零值时跳过，旧值不会被覆盖。
-     */
-    const moveOne = (cat, id, legacy) => {
-        let legacyAmount = 0;
-        if (trIsPlainObject(legacy)) legacyAmount = trCountInt(legacy.amount, 0);
-        else legacyAmount = trCountInt(legacy, 0);
-
-        if (legacyAmount <= 0) return;
-        if (trStockGet(cat, id) > 0) return;
-
-        V[trStockKey(cat, id)] = legacyAmount;
-        movedCount += 1;
-    };
-
-    /**
-     * 用途：把一张旧分表整体搬进某个分类。
-     * 职责：仅遍历分表的键，不校验 cid 是否还在配置里。
-     * 参数：cat（string）分类名；table（any）旧分表。
-     * 返回：无。
-     * 异常：不抛出。
-     * 副作用：可能写顶层存档键。
-     * 前提：无。
-     * 风险：旧表里已下架的品类也会被搬过来，成为不计价不显示的残留键。
-     */
-    const moveTable = (cat, table) => {
-        if (!trIsPlainObject(table)) return;
-        for (const itemId of Object.keys(table)) moveOne(cat, itemId, table[itemId]);
-    };
-
-    // 旧结构声明：父对象、分表字段、新分类；父对象为空表示直接读 V。
-    const tableSources = [
-        ["tr_smelt", "ore", "ore"],
-        ["tr_smelt", "ingot", "ingot"],
-        ["tr_glass", "stained", "stained"],
-        ["tr_jewel", "gem", "gem"],
-        ["tr_mine", "stock", "mine"],
-        ["tr_pickle", "stock", "pickle"],
-        ["tr_pickle", "consign", "consign"],
-        ["tr_brew", "stock", "brew"],
-        ["tr_forest", "stock", "goods"],
-        ["tr_forest", "seeds", "seed"],
-        ["tr_forest", "axes", "axe"],
-        ["tr_beach", "stock", "beach"],
-        ["tr_beach", "bag", "bag"],
-        ["", "foodstuff", "goods"],
-    ];
-    for (const [parentName, fieldName, category] of tableSources) {
-        const parent = parentName ? V[parentName] : V;
-        if (!trIsPlainObject(parent)) continue;
-        moveTable(category, parent[fieldName]);
-    }
-
-    // 旧结构里的单值条目：父对象、字段、新分类、物品 id。
-    const valueSources = [
-        ["tr_glass", "pane", "pane", "pane"],
-        ["tr_pickle", "jars", "jars", "jars"],
-        ["tr_forest", "saplings", "sapling", "sapling"],
-    ];
-    for (const [parentName, fieldName, category, itemId] of valueSources) {
-        const parent = V[parentName];
-        if (!trIsPlainObject(parent)) continue;
-        moveOne(category, itemId, parent[fieldName]);
-    }
-
-    V[trStockMigrateFlag] = true;
-    return movedCount;
-}
-window.trStockMigrate = trStockMigrate;
 
 /**
  * 用途：库存在存档就绪时的一次性入口。
- * 职责：先搬旧档，再按配置补齐，顺序不可颠倒。
+ * 职责：按配置补齐缺失的库存键。
  * 参数：无。
- * 返回：{ moved, filled } 两个计数，便于排查。
+ * 返回：本次补上的键数。
  * 异常：不抛出。
- * 副作用：写顶层存档键与迁移标记。
+ * 副作用：写顶层存档键。
  * 前提：无。
- * 风险：先说补齐再迁移会把旧值当成“已有值”而跳过搬迁，因此本函数内部固定为先迁移。
+ * 风险：配置里删除的品类不会清理旧键，残留键不计价也不显示。
  */
 function trStockBoot() {
-    const movedCount = trStockMigrate();
-    const filledCount = trStockEnsure();
-    return { moved: movedCount, filled: filledCount };
+    return trStockEnsure();
 }
 window.trStockBoot = trStockBoot;
 
-const trStockCanRegisterModule = typeof maplebirch !== "undefined"
-    && maplebirch
-    && typeof maplebirch.define === "function";
-
-if (trStockCanRegisterModule) {
-    maplebirch.define("mod.stock", {
-        dependencies: [],
-        Init() {
-            trStockBoot();
-        },
-        loadInit() {
-            trStockBoot();
-        },
-    });
-}
+maplebirch.define("mod.stock", {
+    dependencies: [],
+    Init() {
+        trStockBoot();
+    },
+    loadInit() {
+        trStockBoot();
+    },
+});

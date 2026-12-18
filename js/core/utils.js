@@ -130,8 +130,8 @@ window.trSplitEven = trSplitEven;
  * 用途：把便士数格式化为英镑文本。
  * 职责：仅负责格式化，不负责汇率与地区货币符号。
  * 参数：pennies（any）便士数，可为空，非有限数按 0 处理。
- * 返回：window.formatMoney 可用时返回其格式化结果，否则返回“£”加两位小数文本。
- * 异常：不抛出。window.formatMoney 自身抛错时异常向上传递。
+ * 返回：window.formatMoney 的格式化结果。
+ * 异常：window.formatMoney 自身抛错时异常向上传递。
  * 副作用：无。
  * 前提：无。
  * 风险：显示格式取自外部 formatMoney，该函数的输出变化会改变文本。
@@ -139,13 +139,7 @@ window.trSplitEven = trSplitEven;
 function trPounds(pennies) {
     let roundedPennies = 0;
     if (Number.isFinite(pennies)) roundedPennies = Math.round(pennies);
-
-    const hasFormatter = typeof window.formatMoney === "function";
-    if (hasFormatter) return window.formatMoney(roundedPennies);
-
-    const poundsValue = roundedPennies / 100;
-    const formattedPounds = poundsValue.toFixed(2);
-    return "£" + formattedPounds;
+    return window.formatMoney(roundedPennies);
 }
 window.trPounds = trPounds;
 
@@ -223,4 +217,3 @@ function trEnsureFields(target, fields) {
     return target;
 }
 window.trEnsureFields = trEnsureFields;
-

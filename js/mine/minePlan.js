@@ -42,7 +42,7 @@ window.trMinePlanEnsure = trMinePlanEnsure;
  * 异常：不抛出。
  * 副作用：经 trMinePlanEnsure 补齐 V.tr_mine。
  * 前提：setup.trMine 已加载。
- * 风险：town_projects 与 Bailey NPC 在旧档中可能尚不存在，缺失时按未满足处理。
+ * 风险：town_projects 与 Bailey NPC 缺失时按未满足处理。
  */
 function trMinePlanUnlocked() {
     const mine = trMinePlanEnsure();
@@ -51,7 +51,7 @@ function trMinePlanUnlocked() {
     if (mine.landfillSeen || mine.boughtMaterial) return true;
     if (Number.isFinite(V.trash)) return true;
     if (V.town_projects && trNum(V.town_projects.bridge, 0) >= 3) return true;
-    if (typeof C !== "undefined" && C && C.npc && C.npc.Bailey && trNum(C.npc.Bailey.love, 0) >= 60) return true;
+    if (C.npc && C.npc.Bailey && trNum(C.npc.Bailey.love, 0) >= 60) return true;
 
     return false;
 }

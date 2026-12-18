@@ -1,0 +1,247 @@
+:: 牌局入口 [widget]
+<<widget "trPokerEntry">>
+<div>
+	<span class="gold">酒吧最里面的角落摆着一张旧牌桌，几个成年人正围坐着洗牌。</span>　<<link [[过去看看|牌局]]>><<unset $terraNPC>><</link>>
+</div>
+<</widget>>
+
+:: 卧室纸牌入口 [widget]
+<<widget "trCardRoomEntry">>
+<div>
+	<span class="gold">床头的小桌上摊着一副旧纸牌，旁边落着几枚散乱的牌。</span>　<<link [[自己玩一会儿|纸牌小游戏]]>><</link>>
+</div>
+<</widget>>
+
+:: 纸牌小游戏
+<<set $outside to 0>><<set $location to "home">><<home_effects>><<effects>>
+<<trFlash "cardgame.">>
+<div>
+	<span class="gold">卧室纸牌</span>
+	<br><br>
+	<div>你把纸牌在床单上摊开，房间里很安静，只有纸牌摩擦的细响。</div>
+	<br>
+	<<link "摆一局纸牌接龙（0:30）">><<run trCardGameSolitaire()>><<pass 30>><<goto "纸牌小游戏">><</link>><br>
+	<<link "搭一座纸牌屋（0:30）">><<run trCardGameHouse()>><<pass 30>><<goto "纸牌小游戏">><</link>><br>
+	<br>
+	<<link [[收起纸牌|Bedroom]]>><</link>>
+</div>
+
+:: 牌局
+/% 普通牌局与脱衣牌局共用 LaaB 的五张牌状态机：
+   发牌 -> 玩家/对手依次换牌 -> 亮牌 -> 选择脱衣 -> 脱衣 -> 下一局或结束。
+   玩家脱衣时调用原版 generalStrip，结束后可由玩家决定是否 clotheson 穿回。 %/
+<<location "pub">>
+<<run trPokerEnsure()>>
+<<trFlash "poker.">>
+
+<div>
+<div>
+	<span class="gold">牌桌</span>
+	<<if $tr_poker.mode is "money">>　<span class="grey">普通牌局</span>
+	<<elseif $tr_poker.mode is "strip">>　<span class="grey">脱衣牌局</span>
+	<</if>>
+	<<if $tr_poker.phase isnot "menu">>　<span class="grey">对手：<<print trPokerAiName(V.tr_poker.aiTrait)>></span><</if>>
+</div>
+<br>
+
+<<if $tr_poker.phase is "menu">>
+	<div>你拉开椅子坐下。对面的人洗着牌，抬眼打量你：“五张牌，换一次，牌大的赢。想怎么赌？”</div>
+	<br>
+	<<if trMoney() gte 500>>
+		<<link "普通牌局（赌注 £5）">><<run trPokerStart("money")>><<pass 5>><<goto "牌局">><</link>><br>
+	<<else>>
+		<span class="grey">普通牌局需要 £5 赌注，你身上的钱不够。</span><br>
+	<</if>>
+	<<link "脱衣牌局">><<run trPokerStart("strip")>><<pass 5>><<goto "牌局">><</link>><br>
+	<br>
+	<<link [[回酒吧|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "deal">>
+	<div>对面的成年人把牌堆推到桌子中央，洗牌的声音停在最后一下。</div>
+	<br>
+	<div class="grey"><<print $tr_poker.message>></div>
+	<br>
+	<<link "发牌">><<run trPokerDealRound()>><<goto "牌局">><</link>><br><br>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "turn-select">>
+	<div>你的手牌<<if $tr_poker.currentTurnIndex is 0>>（点一张切换“换掉”）<</if>>：</div>
+	<div style="display:flex;flex-wrap:wrap;gap:0.35em;margin:0.4rem 0;">
+	<<for _i to 0; _i lt 5; _i++>><<capture _i>>
+		<<set _cardText to trPokerCardText(V.tr_poker.player[_i])>>
+		<span style="display:inline-flex;align-items:center;gap:0.3em;border:1px solid var(--750, #555);border-radius:4px;padding:0.2em 0.45em;">
+			<<if $tr_poker.currentTurnIndex is 0>>
+				<<link _cardText "牌局">><<run trPokerToggle(_i)>><</link>>
+				<<if V.tr_poker.discard[_i]>><span class="red">换</span><<else>><span class="green">留</span><</if>>
+			<<else>>
+				<span class="grey"><<print _cardText>></span>
+			<</if>>
+		</span>
+	<</capture>><</for>>
+	</div>
+	<br>
+	<<if $tr_poker.currentTurnIndex is 0>>
+		<div>将换掉：<<print trPokerSelectedCardsText()>></div>
+		<br>
+		<<link "换牌">><<run trPokerCommitTurn()>><<pass 5>><<goto "牌局">><</link>>
+	<<else>>
+		<div class="grey">对手把五张牌扣在桌上，正在考虑要换掉哪些牌。</div>
+		<br>
+		<<link "对手换牌">><<run trPokerCommitTurn()>><<goto "牌局">><</link>>
+	<</if>>
+	<br><br>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "turn-done">>
+	<div>你的手牌：</div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<<if $tr_poker.turnPlayerId is "player">>
+		<div><span class="green">你换了 <<print $tr_poker.turnSwappedCount>> 张牌。</span></div>
+		<<if $tr_poker.turnSwappedCount gt 0>>
+			<div class="grey">新牌：<<print trPokerCardsText($tr_poker.turnNewCards)>></div>
+		<</if>>
+	<<else>>
+		<div><span class="gold">对手换了 <<print $tr_poker.turnSwappedCount>> 张牌。</span></div>
+		<<if $tr_poker.luckySuccess>>
+			<div class="green">对手看起来今天手气很好。</div>
+		<</if>>
+		<<if $tr_poker.cheaterSuccess>>
+			<div class="red">对手换牌时小动作很快，你没看清。</div>
+		<</if>>
+	<</if>>
+	<br>
+	<<if $tr_poker.currentTurnIndex is 0>>
+		<<link "轮到对手">><<run trPokerAdvanceTurn()>><<goto "牌局">><</link>>
+	<<else>>
+		<<link "亮牌">><<run trPokerAdvanceTurn()>><<goto "牌局">><</link>>
+	<</if>>
+	<br><br>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "reveal">>
+	<div>你的手牌：<<print $tr_poker.playerHandName>></div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div>对手的手牌：<<print $tr_poker.opponentHandName>></div>
+	<div>
+	<<for _card range $tr_poker.opponent>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div><span class="gold"><<print $tr_poker.message>></span></div>
+	<br>
+	<<link "让输家脱衣" "牌局">><<run trPokerStripLoser()>><</link>>
+
+<<elseif $tr_poker.phase is "strip-player">>
+	<div>你的手牌：<<print $tr_poker.playerHandName>></div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div>对手的手牌：<<print $tr_poker.opponentHandName>></div>
+	<div>
+	<<for _card range $tr_poker.opponent>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div><span class="red"><<print $tr_poker.message>></span></div>
+	<br>
+	<div>选择一件衣物脱掉：</div>
+	<<set _choices to trPokerPlayerSlotChoices()>>
+	<<for _choice range _choices>><<capture _choice>>
+		<<set _slot to _choice.slot>>
+		<<set _label to "脱掉" + _choice.label>>
+		<<if _choice.available>>
+			<<link _label "牌局">>
+				<<if trPokerBeginPlayerStrip(_choice.slot)>>
+					<<generalStrip _choice.slot>>
+					<<run trPokerPlayerStripped(_choice.slot)>>
+				<</if>>
+			<</link>><br>
+		<<else>>
+			<span style="text-decoration:line-through;"><<print _label>></span> <span class="grey">（<<print _choice.reason>>）</span><br>
+		<</if>>
+	<</capture>><</for>>
+	<br>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "round-end">>
+	<div>你的手牌：<<print $tr_poker.playerHandName>></div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div>对手的手牌：<<print $tr_poker.opponentHandName>></div>
+	<div>
+	<<for _card range $tr_poker.opponent>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div><span class="gold"><<print $tr_poker.message>></span></div>
+	<br>
+	<div class="grey">对手还剩：<<print trPokerOpponentClothesText()>></div>
+	<br>
+	<<if $tr_poker.mode is "strip" and trPokerOpponentHasClothes()>>
+		<<link "下一局">><<run trPokerNextHand()>><<pass 5>><<goto "牌局">><</link>><br>
+	<</if>>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "result">>
+	<div>你的手牌：<<print $tr_poker.playerHandName>></div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div>对手的手牌：<<print $tr_poker.opponentHandName>></div>
+	<div>
+	<<for _card range $tr_poker.opponent>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div><span class="gold"><<print $tr_poker.message>></span></div>
+	<br>
+	<<if $tr_poker.mode is "money" and trMoney() gte 500>>
+		<<link "再来一局（£5）">><<run trPokerStart("money")>><<pass 5>><<goto "牌局">><</link>><br>
+	<</if>>
+	<<link [[回牌桌|牌局]]>><<run trPokerReset()>><</link>><br>
+	<<link [[离开牌桌|Pub]]>><<run trPokerReset()>><</link>>
+
+<<elseif $tr_poker.phase is "ended">>
+	<div>你的手牌：<<print $tr_poker.playerHandName>></div>
+	<div>
+	<<for _card range $tr_poker.player>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div>对手的手牌：<<print $tr_poker.opponentHandName>></div>
+	<div>
+	<<for _card range $tr_poker.opponent>><span style="display:inline-block;min-width:2.2em;text-align:center;border:1px solid currentColor;border-radius:3px;padding:0.1em 0.25em;margin:0.1em"><<print trPokerCardText(_card)>></span> <</for>>
+	</div>
+	<br>
+	<div><span class="gold"><<print $tr_poker.message>></span></div>
+	<br>
+	<<if $tr_poker.endedWinner is "player">>
+		<div>对手把最后一件衣物丢在椅背上，坐下时还想用手挡，却已经没了可挡的地方。你俯身靠近，指尖顺着对方发烫的皮肤往下，停在那处已经有些反应的位置。对方低低吸了口气，抓住你的手腕，却没有推开。</div>
+		<br>
+		<div>“赌注……收好。”</div>
+	<<else>>
+		<div>你身上已经没有可脱的东西。牌桌对面的成年人把椅子拖近，膝盖抵进你双腿之间，掌心贴上你的腿根。你下意识并拢腿，却被对方按着膝头慢慢分开。牌局输了，赌注还没兑完。</div>
+	<</if>>
+	<br>
+	<<if $tr_poker.endedWinner is "player">>
+		<<link [[收下赌注，结束牌局|Pub]]>><<run trPokerReset()>><<clotheson>><</link>><br>
+	<<else>>
+		<<link [[整理衣服，结束牌局|Pub]]>><<run trPokerReset()>><<clotheson>><</link>><br>
+	<</if>>
+	<<if trPokerPlayerSlots().length is 0>>
+		<<link [[就这样光着身子离开牌桌|Pub]]>><<run trPokerReset()>><</link>><br>
+	<</if>>
+	<<link [[再坐一局|牌局]]>><<run trPokerReset()>><</link>>
+
+<<else>>
+	<div class="grey">牌局状态已重置。</div>
+	<br>
+	<<link [[回到牌桌|牌局]]>><<run trPokerReset()>><</link>>
+<</if>>
+
+</div>

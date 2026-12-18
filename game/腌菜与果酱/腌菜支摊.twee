@@ -12,7 +12,21 @@
 <div>
 <<trFlash "pickle.">>
 <span class="gold">箱子里 <<print _have>> 件，<<print _pickleUi.stock.length>> 种</span><br>
-<<link "摆出去卖">><<run trPickleSell()>><<stress 2>><<gstress>><<goto passage()>><</link>>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`成品箱<br><br>▶箱里码着腌菜、果酱和蘑菇干。`"><img class="icon" src="img/misc/icon/furniture/jar.png"></div>
+		<div class="terraDivider"></div>
+		<span class="gold">摊位出售</span>
+		<div class="terraDivider"></div>
+		<span class="grey">箱内 <<print _have>> 件</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "出售">><<run trPickleSell()>><<stress 2>><<gstress>><<goto passage()>><</link>>
+		</div>
+	</div>
+</div>
+</span>
 </div>
 <</widget>>
 
@@ -20,10 +34,29 @@
 <<widget "trPickleJars">>
 <<run trPickleEnsure()>>
 <<set _pickleUi to trPickleUi()>>
+<<set _jarPackPrice to _pickleUi.jarPrice * _pickleUi.jarPerBuy>>
 <div>
-<span class="gold">空罐 <<printmoney _pickleUi.jarPrice>> 一只</span>　<span class="grey">手上还有 <<print _pickleUi.jars>> 只</span><br>
-<<set _jarKey to "_pickleJarQty">>
-买 <<numberbox _jarKey _pickleUi.jarPerBuy>> 只 <<link [[买|Supermarket]]>><<run trPickleBuyJars(State.getVar(_jarKey))>><</link>>　<span class="grey">手上的钱够 <<print _pickleUi.jarAfford>> 只</span>
+<<trFlash>>
+<span class="gold">空罐</span>　<span class="grey">一只 <<printmoney _pickleUi.jarPrice>>；一组 <<print _pickleUi.jarPerBuy>> 只</span><br>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`空罐<br><br>▶一组 ${_pickleUi.jarPerBuy} 只。`"><img class="icon" src="img/misc/icon/furniture/jar.png"></div>
+		<div class="terraDivider"></div>
+		<span class="gold"><<printmoney _jarPackPrice>></span>
+		<div class="terraDivider"></div>
+		<span class="grey">手上 <<print _pickleUi.jars>> 只</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<if trMoney() gte _jarPackPrice>>
+				<<link "购买">><<run trPickleBuyJars(_pickleUi.jarPerBuy)>><<goto "Supermarket">><</link>>
+			<<else>>
+				<span class="grey">余额不足</span>
+			<</if>>
+		</div>
+	</div>
+</div>
+</span>
 </div>
 <</widget>>
 

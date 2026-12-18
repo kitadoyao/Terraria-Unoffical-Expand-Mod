@@ -179,7 +179,7 @@ window.trNormalizePending = trNormalizePending;
  * 异常：不抛出。
  * 副作用：就地改写 growthTable[treeId]。
  * 前提：treeCount 已由对应的株数字段收敛。
- * 风险：旧档没有栽种日时按第 0 天入册，已有存档里的树一进入本版即可砍伐。
+ * 风险：没有栽种日的树按第 0 天入册，会被直接算作成材。
  */
 function trNormalizeGrowth(growthTable, treeId, treeCount) {
     const storedDays = growthTable[treeId];
@@ -552,4 +552,3 @@ function trForestAxeCount() {
     return axeTotal;
 }
 window.trForestAxeCount = trForestAxeCount;
-

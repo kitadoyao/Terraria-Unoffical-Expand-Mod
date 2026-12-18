@@ -29,13 +29,27 @@
 <</widget>>
 
 <<widget "trAlchemyBottleFillHost">>
-<span id="trAlchemyBottleFill"><<trAlchemyBottleFill>></span>
+<div id="trAlchemyBottleFill"><<trAlchemyBottleFill>></div>
+<<trBladderBathroomActions>>
 <</widget>>
 
 <<widget "trAlchemySupermarketEntry">>
-冷柜边　<img class="icon" src="img/misc/icon/items/Bottled_Water.png"> 瓶装水　<span class="gold">£1/瓶</span>　现有 <<print trStockGet("water", "bottled_water")>> 瓶
-<<if trMoney() gte 100>>　<<link "买一瓶">><<run trAlchemyBuyWater(1)>><<replace "#trAlchemySupermarketWater">><<trAlchemySupermarketEntry>><</replace>><</link>><<else>>　<span class="grey">钱不够</span><</if>>
-<br>
+冷柜边<br>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`瓶装水<br><br>▶冷柜里码着的瓶装水。`"><<print trShopIcon("bottled-water", "瓶装水")>></div>
+		<div class="terraDivider"></div>
+		<span class="gold"><<printmoney 100>></span>
+		<div class="terraDivider"></div>
+		<span class="grey">现有 <<print trStockGet("water", "bottled_water")>> 瓶</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<if trMoney() gte 100>><<link "购买">><<run trAlchemyBuyWater(1)>><<replace "#trAlchemySupermarketWater">><<trAlchemySupermarketEntry>><</replace>><</link>><<else>><span class="grey">余额不足</span><</if>>
+		</div>
+	</div>
+</div>
+</span>
 <</widget>>
 
 <<widget "trAlchemySupermarketEntryHost">>

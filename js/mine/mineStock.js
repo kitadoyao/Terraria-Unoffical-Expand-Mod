@@ -10,7 +10,7 @@
  * 异常：不抛出。
  * 副作用：写 V.tr_mine 的 prodDay、soldTotal、groundUntil、caught、confineStart、waste、haulDay、smuggleCount、stealDay、harass、harassDay 字段；矿石数量走统一库存层 mine 分类。
  * 前提：trMinePlanEnsure 可用，setup.trMineOre.LIST 已加载。
- * 风险：项表新增矿种时，旧档在下一次调用补上 0；项表删除矿种后旧档的残留键不清理，背包浮层按 LIST 遍历，残留键不显示也不计价。
+ * 风险：项表新增矿种时，下一次调用补上 0；项表删除矿种后残留键不清理，背包浮层按 LIST 遍历，残留键不显示也不计价。
  */
 function trMineStockEnsure() {
     const mine = trMinePlanEnsure();

@@ -24,7 +24,7 @@ window.trFindOreSource = trFindOreSource;
  * 异常：不抛出。
  * 副作用：写 V.tr_smelt 的 furnace 字段。
  * 前提：无。
- * 风险：矿石与金属锭的数量已移出本对象，旧档里的 ore、ingot 两个字段不再读取。
+ * 风险：矿石与金属锭的数量走统一库存层，本对象只保存熔炉台数。
  */
 function trSmeltEnsure() {
     if (!trIsPlainObject(V.tr_smelt)) V.tr_smelt = {};

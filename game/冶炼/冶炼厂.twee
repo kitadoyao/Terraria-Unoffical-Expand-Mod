@@ -15,11 +15,25 @@
 </div>
 
 <div>
-<span class="gold">熔炉</span>　<span class="grey">铜、锡、铁、铅、银、钨、金、铂金都熔得；一台 <<printmoney setup.trSmelt.furnacePrice>>，自己搬回去装在阁楼里。</span><br>
+<span class="gold">熔炉</span>　<span class="grey">铜、锡、铁、铅、银、钨、金、铂金都熔得；一台 <<printmoney setup.trSmelt.furnacePrice>>。</span><br>
 <<if _smelt.furnace gt 0>>
 <span class="grey">柜台后的人说，一台炉子够一个人使一辈子，第二台他们不卖。</span><br>
 <<else>>
-<<link "买一台，让他们送到门口">><<run trSmeltBuyFurnace()>><<updatesidebarmoney>><<trShopRedraw "#trSmeltUI" "trSmeltBody">><</link>><br>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`熔炉<br><br>▶炉膛里烧着炭火，铁皮外壳被熏得发黑。`"><<print trShopIcon("img/items/smelt/furnace.png", "熔炉")>></div>
+		<div class="terraDivider"></div>
+		<span class="gold"><<printmoney setup.trSmelt.furnacePrice>></span>
+		<div class="terraDivider"></div>
+		<span class="grey">0 台</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "购买">><<run trSmeltBuyFurnace()>><<updatesidebarmoney>><<trShopRedraw "#trSmeltUI" "trSmeltBody">><</link>>
+		</div>
+	</div>
+</div>
+</span>
 <</if>>
 </div>
 

@@ -9,9 +9,8 @@
 <<set _forestUi to trForestUi()>>
 <<set _forest to trForestEnsure()>>
 <<set $terraNPC to "Lumberjack">>
-<<if _forest.sites.length gt 0 or _forest.contract is true>>
+<<if _forest.contract is true>>
 <<set _shopRows to trForestShopRows()>>
-<<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
 <div>你走进棚屋，靠墙一排货架，树苗用湿麻布裹着，木料按长短码放。伐木工把账本翻到空白那页，拿削笔刀刮了刮铅笔尖，木屑落在账页边上；<<terraPronoun>>没有催，只等你先开口。</div>
 
 <div>
@@ -43,7 +42,7 @@
 <<set _forestUi to trForestUi()>>
 <<set _forest to trForestEnsure()>>
 <<set $terraNPC to "Lumberjack">>
-<<if _forest.sites.length gt 0 or _forest.contract is true>>
+<<if _forest.contract is true>>
 <<link [[回棚屋门口|伐木工]]>><<unset $terraNPC>><</link>><br>
 <<if _forestUi.canPlantAny>><<link [[补植树苗|种植树木]]>><<unset $terraNPC>><</link>><br><</if>>
 <<link [[回林地|林地]]>><<unset $terraNPC>><</link>><br>

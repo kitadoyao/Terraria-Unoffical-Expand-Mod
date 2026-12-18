@@ -38,8 +38,22 @@
 		<<print _pickleStockRow.cn_name>> <<print _pickleStockRow.count>> <<print _pickleStockRow.unit>>　<span class="grey">单价 <<printmoney _pickleStockRow.price>></span><br>
 		<</capture>>
 	<</for>>
-<<link "摆出去卖">><<run trPickleSell()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>><br>
-<<link "都交给罗宾">><<run trPickleConsign()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>>
+<span class="no-numberify">
+<div class="terraInventory">
+	<div class="terraItem">
+		<div class="terraIcon" @tooltip="`成品箱<br><br>▶箱里码着腌菜、果酱和蘑菇干。`"><img class="icon" src="img/misc/icon/furniture/jar.png"></div>
+		<div class="terraDivider"></div>
+		<span class="gold">摊位或代卖</span>
+		<div class="terraDivider"></div>
+		<span class="grey">箱内 <<print _pickleBottleCount>> 件</span>
+		<div class="terraDivider"></div>
+		<div class="terraLinks">
+			<<link "出售">><<run trPickleSell()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>><br>
+			<<link "交给罗宾">><<run trPickleConsign()>><<replace #trCraftInfo>><<trFlash>><</replace>><<replace #trCraftUI>><<trPickleStation>><</replace>><</link>>
+		</div>
+	</div>
+</div>
+</span>
 </div>
 <</if>>
 

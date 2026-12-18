@@ -9,12 +9,12 @@
 <<trFlash>>
 
 <div>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 <div>你走进界石以内，树干上留着浅浅的刻痕，刻痕记着栽种日。成材的树已经够粗；砍倒后，树桩旁会空出一个栽苗的坑。</div>
 
 <div>
 <span class="gold">手上的斧头 <<print _forestUi.axeCount>> 把</span><br>
-<<if _forestUi.axeCount lte 0>><span class="grey">棚屋有斧头出售，砍树前得先带一把。</span><br><</if>>
+<<if _forestUi.axeCount lte 0>><span class="grey">手边没有斧头。</span><br><</if>>
 </div>
 
 <div>

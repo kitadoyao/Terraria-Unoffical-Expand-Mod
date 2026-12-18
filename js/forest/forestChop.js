@@ -9,7 +9,7 @@
  * 异常：不抛出。
  * 副作用：无。trForestEnsure 会就地归一存档。
  * 前提：setup.trForestChop.waitDays 已定义。
- * 风险：旧档的栽种日记为 0，初次进入本版即按成材计。
+ * 风险：未记栽种日的树按第 0 天入册，会被直接算作成材。
  */
 function trForestChopUi() {
     const forest = trForestEnsure();

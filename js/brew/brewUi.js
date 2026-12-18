@@ -76,6 +76,7 @@ function trBrewUiStock(market) {
         stockRows.push({
             id: recipeId,
             cn_name: recipeQuote.cn_name,
+            icon: recipeQuote.icon,
             count: storedBottles,
             retail: retailPrice,
             subtotal: retailPrice * storedBottles,
@@ -158,5 +159,4 @@ function trBrewUiOverview(market) {
     };
 }
 window.trBrewUiOverview = trBrewUiOverview;
-
 

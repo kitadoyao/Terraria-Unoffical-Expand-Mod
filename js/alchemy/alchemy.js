@@ -37,28 +37,17 @@ function trAlchemyEnsure() {
 window.trAlchemyEnsure = trAlchemyEnsure;
 
 function trAlchemyNow() {
-    const now = window.Time && window.Time.date ? window.Time.date.timeStamp : 0;
-    return Number.isFinite(now) ? now : 0;
+    return window.Time.date.timeStamp;
 }
 window.trAlchemyNow = trAlchemyNow;
 
 function trAlchemySecondsPerMinute() {
-    return window.TimeConstants && Number.isFinite(window.TimeConstants.secondsPerMinute)
-        ? window.TimeConstants.secondsPerMinute
-        : 60;
+    return window.TimeConstants.secondsPerMinute;
 }
 window.trAlchemySecondsPerMinute = trAlchemySecondsPerMinute;
 
 function trAlchemyExpireAt(hours) {
-    const now = trAlchemyNow();
-    try {
-        if (window.DateTime && window.Time && window.Time.date) {
-            return new window.DateTime(window.Time.date).addHours(hours).timeStamp;
-        }
-    } catch (error) {
-        // Fall through to the seconds-based calculation.
-    }
-    return now + hours * 3600;
+    return new window.DateTime(window.Time.date).addHours(hours).timeStamp;
 }
 window.trAlchemyExpireAt = trAlchemyExpireAt;
 
@@ -99,7 +88,7 @@ window.trAlchemyHasCollectedHerb = trAlchemyHasCollectedHerb;
 function trAlchemyAccidentDue() {
     const alchemy = trAlchemyEnsure();
     if (alchemy.accident) return false;
-    if (!window.Time || window.Time.dayState !== "night") return false;
+    if (window.Time.dayState !== "night") return false;
     return trAlchemyKnowsGwylan() && trAlchemyHasCollectedHerb();
 }
 window.trAlchemyAccidentDue = trAlchemyAccidentDue;
@@ -119,7 +108,7 @@ window.trAlchemyBlockNight = trAlchemyBlockNight;
 
 function trAlchemyBasementBlocked() {
     const alchemy = trAlchemyEnsure();
-    return trNum(alchemy.blockedNight, -1) === trToday() && window.Time && window.Time.dayState === "night";
+    return trNum(alchemy.blockedNight, -1) === trToday() && window.Time.dayState === "night";
 }
 window.trAlchemyBasementBlocked = trAlchemyBasementBlocked;
 
@@ -643,7 +632,6 @@ function trAlchemyCombatSync() {
 window.trAlchemyCombatSync = trAlchemyCombatSync;
 
 function trAlchemyGlassBottleRecipe() {
-    if (typeof trAddRecipe !== "function") return;
     trAddRecipe("alchemy:glass_bottle", {
         cn_name: "玻璃瓶",
         des: "用一块玻璃切出的空瓶。",
@@ -661,7 +649,6 @@ function trAlchemyGlassBottleRecipe() {
 window.trAlchemyGlassBottleRecipe = trAlchemyGlassBottleRecipe;
 
 function trAlchemyPotionRecipes() {
-    if (typeof trAddRecipe !== "function") return;
     for (const potion of Object.values(setup.trAlchemy.POTIONS)) {
         trAddRecipe("alchemy:" + potion.key, {
             cn_name: potion.cn_name,
@@ -678,50 +665,44 @@ function trAlchemyPotionRecipes() {
 window.trAlchemyPotionRecipes = trAlchemyPotionRecipes;
 
 function trAlchemyRegisterDependencyEntries() {
-    if (trIsPlainObject(setup.terraPotion)) {
-        for (const potion of Object.values(setup.trAlchemy.POTIONS)) {
-            setup.terraPotion[potion.id] = {
-                name: potion.id,
-                cn_name: potion.cn_name,
-                type: "potion",
-                amount: V[potion.id] || 0,
-                item_icon: potion.iconPath.replace(/^img\/misc\/icon\//, ""),
-                buff_icon: potion.buffIcon,
-                des: potion.desc,
-                use: `<<run trAlchemyUsePotion('${potion.key}')>>`,
-            };
-        }
-    }
-
-    if (trIsPlainObject(setup.terraBuff)) {
-        for (const potion of Object.values(setup.trAlchemy.POTIONS)) {
-            setup.terraBuff[potion.id] = {
-                name: potion.id,
-                cn_name: potion.cn_name,
-                variable_name: `${potion.id}_countdown`,
-                des: potion.buffDesc,
-                type: "positive",
-                activated: V[`${potion.id}_countdown`] || 0,
-                icon: potion.buffIcon,
-            };
-        }
-    }
-
-    if (trIsPlainObject(setup.terraRecipe)) {
-        setup.terraRecipe.Glass_Bottle = {
-            name: "Glass_Bottle",
-            cn_name: "玻璃瓶",
-            des: "用一块玻璃在工作台上切出的空瓶。",
-            type: "material",
-            icon: "items/Glass_Bottle.png",
-            crafting_station: ["Work_Bench"],
-            condition: () => true,
-            ingredients: { tr_stock_pane_pane: 1 },
-            ingredients_info: `<img class="icon" src="img/items/glass/glass.png">玻璃(1)`,
-            craft: "<<run trAlchemyCraftGlassBottle()>>",
-            crafting_info: "做成一只玻璃瓶。",
+    for (const potion of Object.values(setup.trAlchemy.POTIONS)) {
+        setup.terraPotion[potion.id] = {
+            name: potion.id,
+            cn_name: potion.cn_name,
+            type: "potion",
+            amount: V[potion.id] || 0,
+            item_icon: potion.iconPath.replace(/^img\/misc\/icon\//, ""),
+            buff_icon: potion.buffIcon,
+            des: potion.desc,
+            use: `<<run trAlchemyUsePotion('${potion.key}')>>`,
         };
     }
+
+    for (const potion of Object.values(setup.trAlchemy.POTIONS)) {
+        setup.terraBuff[potion.id] = {
+            name: potion.id,
+            cn_name: potion.cn_name,
+            variable_name: `${potion.id}_countdown`,
+            des: potion.buffDesc,
+            type: "positive",
+            activated: V[`${potion.id}_countdown`] || 0,
+            icon: potion.buffIcon,
+        };
+    }
+
+    setup.terraRecipe.Glass_Bottle = {
+        name: "Glass_Bottle",
+        cn_name: "玻璃瓶",
+        des: "用一块玻璃在工作台上切出的空瓶。",
+        type: "material",
+        icon: "items/Glass_Bottle.png",
+        crafting_station: ["Work_Bench"],
+        condition: () => true,
+        ingredients: { tr_stock_pane_pane: 1 },
+        ingredients_info: `<img class="icon" src="img/items/glass/glass.png">玻璃(1)`,
+        craft: "<<run trAlchemyCraftGlassBottle()>>",
+        crafting_info: "做成一只玻璃瓶。",
+    };
 }
 window.trAlchemyRegisterDependencyEntries = trAlchemyRegisterDependencyEntries;
 
@@ -737,20 +718,16 @@ maplebirch.define("mod.alchemy", {
     dependencies: [],
     Init() {
         trAlchemyEnsure();
-        if (typeof maplebirch.dynamic.regTimeEvent === "function") {
-            maplebirch.dynamic.regTimeEvent("onMin", "tr:alchemyMinute", {
-                action: () => trAlchemyTick(),
-            });
-        }
-        if (typeof maplebirch.dynamic.regStateEvent === "function") {
-            maplebirch.dynamic.regStateEvent("gate", "tr:alchemyGate", {
-                cond: () => true,
-                action: () => {
-                    trAlchemyCombatSync();
-                    trAlchemyTick();
-                },
-                priority: 20,
-            });
-        }
+        maplebirch.dynamic.regTimeEvent("onMin", "tr:alchemyMinute", {
+            action: () => trAlchemyTick(),
+        });
+        maplebirch.dynamic.regStateEvent("gate", "tr:alchemyGate", {
+            cond: () => true,
+            action: () => {
+                trAlchemyCombatSync();
+                trAlchemyTick();
+            },
+            priority: 20,
+        });
     },
 });

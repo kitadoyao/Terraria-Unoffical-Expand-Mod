@@ -20,14 +20,38 @@
 
 <div>
 <<if _brewStock.length gt 0>>
+	<<set _brewSaleTotal to _brewStock.reduce((sum, row) => sum + row.subtotal, 0)>>
+	<span class="no-numberify">
+	<div class="terraInventory">
 	<<for _brewStockRow range _brewStock>>
 		<<capture _brewStockRow>>
-		<<print _brewStockRow.cn_name>>：<<print _brewStockRow.count>> 瓶 × <<printmoney _brewStockRow.retail>> ＝ <<printmoney _brewStockRow.subtotal>><br>
-		　　<<link [[卖 1 瓶|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, 1)>><</link>>　<<link [[这一种全卖|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, _brewStockRow.count)>><</link>><br>
+		<div class="terraItem">
+			<div class="terraIcon" @tooltip="`${_brewStockRow.cn_name}<br><br>▶${_brewStockRow.count} 瓶，每瓶 ${trPounds(_brewStockRow.retail)}`"><<print trShopIcon(_brewStockRow.icon, _brewStockRow.cn_name)>></div>
+			<div class="terraDivider"></div>
+			<span class="gold"><<printmoney _brewStockRow.retail>></span>
+			<div class="terraDivider"></div>
+			<span class="grey"><<print _brewStockRow.count>> 瓶</span>
+			<div class="terraDivider"></div>
+			<div class="terraLinks">
+				<<link [[出售|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, 1)>><</link>><br>
+				<<link [[整批出售|酒吧卖酒]]>><<run trSellBrew(_brewStockRow.id, _brewStockRow.count)>><</link>>
+			</div>
+		</div>
 		<</capture>>
 	<</for>>
-	<br>
-	<<link [[全部卖出|酒吧卖酒]]>><<run trSellBrew()>><</link>><br>
+		<div class="terraItem">
+			<div class="terraIcon" @tooltip="`全部存酒<br><br>▶把箱里的酒一次出清。`"><<print trShopIcon(_brewStock[0].icon, "存酒")>></div>
+			<div class="terraDivider"></div>
+			<span class="gold"><<printmoney _brewSaleTotal>></span>
+			<div class="terraDivider"></div>
+			<span class="grey"><<print _brewOverview.bottles>> 瓶</span>
+			<div class="terraDivider"></div>
+			<div class="terraLinks">
+				<<link [[全部出售|酒吧卖酒]]>><<run trSellBrew()>><</link>>
+			</div>
+		</div>
+	</div>
+	</span>
 <<else>>
 	<span class="grey">手边没酒。</span><br>
 <</if>>

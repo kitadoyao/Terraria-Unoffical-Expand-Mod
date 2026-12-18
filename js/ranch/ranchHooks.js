@@ -5,7 +5,7 @@ maplebirch.define("mod.ranch", {
     dependencies: [],
     Init() {
         trRanchEnsure();
-        if (typeof trNpcEnsure === "function") trNpcEnsure();
+        trNpcEnsure();
 
 
 

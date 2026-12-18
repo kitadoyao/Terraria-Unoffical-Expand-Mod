@@ -55,7 +55,7 @@
 	<<if $money gte trMinePlanMissing()>>
 	<br>
 	<<link [[一次性全部给|矿坑一次付清]]>><</link>><br>
-	<span class="grey">共 <<print trPounds(trMinePlanMissing())>>，省得一趟一趟跑。</span>
+	<span class="grey">共 <<print trPounds(trMinePlanMissing())>>。</span>
 	<</if>>
 <</if>>
 </div>

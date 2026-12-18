@@ -1,0 +1,141 @@
+:: 膀胱部件 [widget]
+
+/% 膀胱状态栏、厕所/浴室动作、尿布商店和失禁提示。
+   数值与状态全部由 js/bladder/bladder.js 维护。 %/
+
+<<widget "trBladderCaption">>
+<<run trBladderEnsure()>>
+<<if Number.isFinite($tr_bladder)>>
+	<div id="trBladderCaption" @title="'膀胱：' + $tr_bladder.toFixed(2) + ' / ' + $tr_bladdermax">
+		<div @class="($options.showCaptionText is true ? '' : 'rightMeterText')">
+			膀胱：
+			<<if $options.showCaptionText is true>>
+				<<if $tr_bladder gte 80>><span class="green">你暂时没有尿意。</span>
+				<<elseif $tr_bladder gte 60>><span class="teal">有一点尿意。</span>
+				<<elseif $tr_bladder gte 40>><span class="lblue">你想去洗手间。</span>
+				<<elseif $tr_bladder gte 20>><span class="purple">你开始夹紧腿。</span>
+				<<elseif $tr_bladder gte 1>><span class="pink">你快要憋不住了。</span>
+				<<else>><span class="red">膀胱已经失控。</span>
+				<</if>>
+			<</if>>
+		</div>
+		<<set _showCaptionText to !$options.showCaptionText>>
+		<<statbarinverted $tr_bladder $tr_bladdermax _showCaptionText>>
+	</div>
+<</if>>
+<</widget>>
+
+<<widget "trBladderMobileStat">>
+<<run trBladderEnsure()>>
+<<if Number.isFinite($tr_bladder) and ($options.sidebarStats is "all" or $tr_bladder lt 50)>>
+	<<if $tr_bladder gte 80>><<set _mobileColor to "teal">>
+	<<elseif $tr_bladder gte 60>><<set _mobileColor to "lblue">>
+	<<elseif $tr_bladder gte 40>><<set _mobileColor to "blue">>
+	<<elseif $tr_bladder gte 20>><<set _mobileColor to "purple">>
+	<<elseif $tr_bladder gte 1>><<set _mobileColor to "pink">>
+	<<else>><<set _mobileColor to "red">>
+	<</if>>
+	<div @class="'stat ' + _mobileColor">
+		<mouse class="tooltip-centertop">B<span>膀胱：<<print $tr_bladder.toFixed(2)>></span></mouse>
+	</div>
+<</if>>
+<</widget>>
+
+/% 移植 LaaB 的 Wake-up Bladder Full / Wake-up Accident / Late for School Accident。
+   由 Widgets Sleep 的 TweeReplacer 在睡醒后调用。 %/
+<<widget "trBladderSleepNotice">>
+<<run trBladderPrepareSleepNotice()>>
+<<if $tr_bladder_sleep_wake>>
+	<<set _wakingEffect to "trBladderWake">>
+	<div class="trBladderNotice">
+	<<if $tr_bladder_sleep_wake is "bladder_full">>
+		<span class="pink">你在夜色里醒来，房间里还很暗。腹部涨得发紧，那股沉甸甸的尿意一下清楚起来——你得尽快去趟厕所。</span>
+	<<elseif $tr_bladder_sleep_wake is "late_school_accident">>
+		<span class="red">早晨的催促声从门外传来。你醒得比平时晚，坐起身时才发现夜里没能憋住。</span>
+		<<if $tr_bladder_accident_type is "diaper">>
+			<span class="pink">尿布沉甸甸地贴在腿间，表面没有漏出什么。你检查了一番，只能带着这片湿透的尿布起床。</span>
+		<<elseif $tr_bladder_accident_type is "leak">>
+			<span class="pink">旧尿布没能兜住，身下和腿间都湿了一片。床单已经没法再睡，你只好起来收拾。</span>
+		<<else>>
+			<span class="pink">身下凉津津的，床单和睡衣都湿了。你只好起来收拾，再想办法赶上今天的课。</span>
+		<</if>>
+	<<elseif $tr_bladder_accident_type is "diaper">>
+		<span class="pink">你在夜里被腿间一阵温热弄醒，尿布很快变得又沉又重。你伸手检查了一番，确认没有漏到床上；湿透的布料贴着皮肤，提醒你得尽快更换。</span>
+	<<elseif $tr_bladder_accident_type is "leak">>
+		<span class="red">你在夜里被漫开的湿意弄醒。本来就湿着的尿布没能兜住，温热一路漏到了床单和内裤上。</span>
+	<<elseif $tr_bladder_accident_type is "clothes">>
+		<span class="red">你在夜里被身下一阵凉意弄醒。床单和睡衣都湿了，残留的尿意刚刚退去，房间里只剩下让你发窘的气味。</span>
+	<</if>>
+	</div>
+	<<run V.tr_bladder_accident_type = "">>
+<</if>>
+<<run trBladderEndSleep()>>
+<</widget>>
+
+<<widget "trBladderAccidentNotice">>
+<<if $tr_bladder_accident_type is "diaper">>
+	<div class="trBladderNotice">
+		<span class="pink">你没能及时赶到洗手间。腿间一阵温热，尿布很快沉甸甸地鼓了起来；好在外面看不出什么，只是湿透的布料贴着皮肤，让你每走一步都能感觉到。</span>
+	</div>
+<<elseif $tr_bladder_accident_type is "leak">>
+	<div class="trBladderNotice">
+		<span class="red">你没能及时赶到洗手间。原本就湿透的尿布已经兜不住，温热一路从腿间溢出来，顺着大腿往下淌，浸湿了衣料。</span>
+	</div>
+<<elseif $tr_bladder_accident_type is "clothes">>
+	<div class="trBladderNotice">
+		<span class="red">你没能及时赶到洗手间。你夹紧腿，可下身还是违背意志地松开了；温热浸透内裤，又渗进外衣，留下深浅不一的水痕。你僵在原地，耳根发烫。</span>
+	</div>
+<</if>>
+<<run V.tr_bladder_accident_type = "">>
+<</widget>>
+
+<<widget "trBladderBathroomActions">>
+<<run trBladderEnsure()>>
+<<if $stress lt $stressmax>>
+	<div id="trBladderActions" class="trBladderPanel" style="border-left:3px solid var(--gold, #c9a24a); padding:0.15rem 0 0.15rem 0.75rem; margin:0.8rem 0;">
+		<<trFlash "bladder.">>
+		<div>
+			<span class="gold">膀胱</span>　<<print $tr_bladder.toFixed(0)>> / <<print $tr_bladdermax>>
+			<<if $tr_bladder_diaper>>　·　尿布：<<print trBladderDiaperStateText()>><</if>>
+			<<if $tr_bladder_diaper_full>>　·　<span class="pink" title="湿透的尿布又沉又闷，该换了。">尿布已涨满</span><</if>>
+			<<if $tr_bladder_wet>>　·　<span class="red">衣裤湿着</span><</if>>
+		</div>
+		<div style="margin-top:0.35rem;">
+			<<link "使用厕所（0:02）">><<run trBladderUseToilet()>><<pass 2>><<goto passage()>><</link>>
+			<br>
+			<<link "接水喝（0:01）">><<run trBladderDrink()>><<pass 1>><<goto passage()>><</link>>
+			<<if $tr_bladder_diaper>>
+				<br>
+				<<if $tr_bladder_diapers gt 0>>
+					<<link "更换尿布（0:02）">><<run trBladderChangeDiaper()>><<pass 2>><<goto passage()>><</link>>
+				<</if>>
+				<br>
+				<<link "脱下尿布">><<run trBladderRemoveDiaper()>><<goto passage()>><</link>>
+			<<elseif $tr_bladder_diapers gt 0>>
+				<br>
+				<<link "穿上尿布">><<run trBladderWearDiaper()>><<goto passage()>><</link>>
+			<</if>>
+			<<if $tr_bladder_wet>>
+				<br>
+				<<link "清洗身体（0:05）">><<run trBladderClean()>><<pass 5>><<goto passage()>><</link>>
+			<</if>>
+		</div>
+		<div class="grey" style="margin-top:0.3rem;">随身尿布：<<print $tr_bladder_diapers>> 片</div>
+	</div>
+	<br>
+<</if>>
+<</widget>>
+
+<<widget "trBladderDiaperShop">>
+<<run trBladderEnsure()>>
+<div class="trBladderShop" style="border-left:3px solid var(--gold, #c9a24a); padding:0.15rem 0 0.15rem 0.75rem; margin:0.8rem 0;">
+	<<trFlash "bladder.">>
+	<div>
+		<span class="gold">尿布</span>　<span class="grey"><<printmoney 500>>/包（5片）　现有 <<print $tr_bladder_diapers>> 片</span>
+	</div>
+	<div style="margin-top:0.35rem;">
+		<<print trShopIcon("img/misc/icon/clothes/classic-briefs.png", "尿布")>>
+		<<link "买一包（5片）">><<run trBladderBuyDiaper()>><<goto passage()>><</link>>
+	</div>
+</div>
+<</widget>>

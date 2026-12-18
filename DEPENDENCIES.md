@@ -8,7 +8,7 @@
 | ModLoader DoL ImageLoaderHook | `^2.19.0` | ModLoader 内置图片替换插件 | [sugarcube-2-ModLoader](https://github.com/Lyoko-Jeremie/sugarcube-2-ModLoader) |
 | ReplacePatcher | `^1.0.0` | JS/CSS/段落替换插件 | [Lyoko-Jeremie/Degrees-of-Lewdity_Mod_ReplacePatch](https://github.com/Lyoko-Jeremie/Degrees-of-Lewdity_Mod_ReplacePatch) |
 | ModdedFeatsAddon | `^1.0.0` | 成就扩展插件 | [Lyoko-Jeremie/DoL_ModdedFeatsAddon](https://github.com/Lyoko-Jeremie/DoL_ModdedFeatsAddon) |
-| GameVersion | `>=0.5.10.12` | 游戏版本约束，不是单独的 mod 文件 | 游戏本体 / ModLoader |
+| GameVersion | `>=0.5.12.13` | 游戏版本约束，不是单独的 mod 文件 | 游戏本体 / ModLoader |
 | SweetAlert2Mod | `^1.0.0` | ModLoader 内置弹窗插件 | [sugarcube-2-ModLoader](https://github.com/Lyoko-Jeremie/sugarcube-2-ModLoader) |
 | maplebirch | `>=5.4.2` | 模组开发框架，运行依赖 | [MaplebirchLeaf/SCML-DOL-maplebirchFramework](https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework) |
 | Terraria Expand Mod | `>=0.2.13.1` | 泰拉瑞亚扩展内容，运行依赖 | [Nephthelana/DOL-Terra-Expanding-Modd](https://github.com/Nephthelana/DOL-Terra-Expanding-Modd) |

@@ -65,11 +65,7 @@
 成品存酒 <<print _brewOverview.bottles>> 瓶（<<print _brewOverview.kinds>> 种）　·　在酿 <<print _brewOverview.queue>> 批　·　酒桶 <<print _brewOverview.kegs>> 只<br>
 </div>
 
-<<if _brewOverview.remain gt 0>>
-	<div><span class="grey">账本角落有一行小字：累计交满 <<print _brewOverview.target>> 瓶，这份价目就该重拟了。还差 <<print _brewOverview.remain>> 瓶。</span></div>
-<<else>>
-	<div><span class="gold">账本角落那行小字被划掉了：累计已过 <<print _brewOverview.target>> 瓶，重拟价目的事该提了。</span></div>
-<</if>>
+<div><span class="grey">账本角落有一行小字，墨迹被手指蹭花了。</span></div>
 
 <div>
 <<link [[回二楼|酒吧二楼]]>><</link>><br>

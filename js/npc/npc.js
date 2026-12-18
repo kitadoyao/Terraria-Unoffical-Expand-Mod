@@ -1,5 +1,5 @@
 // 本模组 NPC 的性别与代词入口：对齐依赖 mod 的 options.terraGender + $terraNPC + <<terraPronoun>>。
-// 见面与条件文案在 twee；本文件迁移旧档标记、登记 NPC 表并注册原版地点的挂载点。
+// 见面与条件文案在 twee；本文件登记 NPC 表并注册原版地点的挂载点。
 // trTavernMeet.minSold 是见面所需的累计销量；trTavernHours 是酒吧营业时段。
 setup.trTavernMeet = {
     minSold: 60,
@@ -21,26 +21,19 @@ setup.trNpcGender = {
 
 
 /**
- * 用途：把旧档的酒吧老板标记迁到两个顶层布尔字段。
- * 职责：仅在顶层字段不是布尔值时迁移一次，不负责其余旧档字段。
+ * 用途：确保本模组 NPC 与酒吧老板的存档状态存在。
+ * 职责：补齐两个布尔标记与依赖模组共用的性别表。
  * 参数：无。
  * 返回：无。
  * 异常：不抛出。
- * 副作用：写 V.tr_npc、V.tr_tavern_intro、V.tr_tavern_contract 与 V.options.terraGender。
+ * 副作用：写 V.tr_tavern_intro、V.tr_tavern_contract 与 V.options.terraGender。
  * 前提：无。
- * 风险：迁移只在首次调用生效，之后旧字段的变化不同步到顶层字段。
+ * 风险：无。
  */
 function trNpcEnsure() {
-    if (!trIsPlainObject(V.tr_npc)) V.tr_npc = {};
-    const npc = V.tr_npc;
-    for (const npcKey of Object.keys(setup.trNpcGender)) {
-        if (!trIsPlainObject(npc[npcKey])) npc[npcKey] = {};
-    }
-
-    const keeper = npc.Tavernkeep;
     trEnsureFields(V, [
-        ["tr_tavern_intro", "bool", keeper.meet === true],
-        ["tr_tavern_contract", "bool", keeper.contract === true],
+        ["tr_tavern_intro", "bool", false],
+        ["tr_tavern_contract", "bool", false],
     ]);
 
     // 与依赖 mod 共用同一张性别表；已有键（例如 Angler）保持原值。
@@ -62,8 +55,6 @@ maplebirch.define("mod.tavernkeep", {
         // 条件不足的文案由 trMeetHint 在 twee 侧拼出。
 
         // 与依赖 mod 的 terraOptions 同一接法，把性别开关挂到 Options 面板。
-        if (maplebirch.tool && typeof maplebirch.tool.addTo === "function") {
-            maplebirch.tool.addTo("Options", "trNpcOptions");
-        }
+        maplebirch.tool.addTo("Options", "trNpcOptions");
     },
 });

@@ -8,7 +8,7 @@
  * 参数：无。
  * 返回：已引见且已签时返回 true，否则返回 false。
  * 异常：不抛出。
- * 副作用：经 trNpcEnsure 可能写入旧档迁移标记。
+ * 副作用：经 trNpcEnsure 补齐酒吧契约标记。
  * 前提：无。
  * 风险：无。
  */
@@ -25,7 +25,7 @@ window.trBrewContractSigned = trBrewContractSigned;
  * 参数：无。
  * 返回：true 表示签订成功；false 表示尚未引见。
  * 异常：不抛出。
- * 副作用：写 V.tr_tavern_contract，经 trNpcEnsure 可能写迁移标记。
+ * 副作用：写 V.tr_tavern_contract，经 trNpcEnsure 补齐酒吧契约标记。
  * 前提：无。
  * 风险：重复调用会重复返回 true，没有“已经签过”的区分。
  */
@@ -203,4 +203,3 @@ maplebirch.define("mod.brew", {
         });
     },
 });
-

@@ -5,7 +5,7 @@
 
 <<widget "trForestLandEntry">>
 <<run trForestEnsure()>>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 <<set _forestSite to trForestSite()>>
 <div>
 <<link [[往自己租下的那片林地|林地]]>><</link>><br>
@@ -47,7 +47,7 @@
 <<set _groveText to _forestUi.treeRows.filter(t => t.id !== "forest" && t.count > 0).map(t => t.cn_name + " " + t.count + " 株").join("、")>>
 
 <div>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 <div>你沿着界石走一圈，界石沿 <<print _forestUi.site>> 划出租地范围，登记林木 <<print _forestUi.totalTrees>> 株<<if _groveText isnot "">>，其中 <<print _groveText>><</if>>。界石边落着几片枯叶，眼下是<<switch Time.season>><<case "spring">>春天<<case "summer">>夏天<<case "autumn">>秋天<<case "winter">>冬天<<default>>季节交替时<</switch>>。</div>
 
 <div><<print _forestUi.siteTrait>></div>
@@ -63,7 +63,7 @@
 </div>
 <</if>>
 
-<<if _unlockNames.length gt 0>><div><span class="gold">棚屋新到 <<print _unlockNames.join("、")>> 的树苗与木料，需要的话自己去挑。</span></div><</if>>
+<<if _unlockNames.length gt 0>><div><span class="gold">棚屋新到 <<print _unlockNames.join("、")>> 的树苗与木料。</span></div><</if>>
 
 你走过界石旁的棚屋。棚屋里有张窄床，货架占了大半面墙，卖树苗、木料与斧头，现钱现货。<br><br>
 

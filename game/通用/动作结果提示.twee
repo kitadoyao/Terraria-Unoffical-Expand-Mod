@@ -121,6 +121,26 @@
 <<case "ranch.chastity">>带着贞操装置，接不上吸管。
 <<case "ranch.noSemen">>现在还取不出精液。
 <<case "ranch.harvested">>收了 <<print _actionResult.count>> 份<<print _actionResult.cn_name>>。<<if _actionResult.lewd>>瓶子还带着体温。<<else>><</if>>
+<<case "bladder.toilet">>你坐上空荡荡的马桶，长长地呼出一口气；憋了半天的膀胱终于放松下来。
+<<case "bladder.toiletDiaper">>你把尿布往下拉，坐到马桶上。尿布还贴着腿根，你花了几秒才找到舒服的姿势，随后才终于放松下来。
+<<case "bladder.drank">>你接了点冷水喝下去，喉咙舒服了些；没过多久，小腹里的胀意又开始往上顶。
+<<case "bladder.cleaned">>你仔细清洗了身上残留的湿痕，换掉沾湿的衣裤，总算恢复了干爽。
+<<case "bladder.alreadyClean">>身上没什么需要清洗的。
+<<case "bladder.diaperPoor">>钱不够：一包尿布要 <<printmoney _actionResult.need>>，手上只有 <<printmoney _actionResult.cash>>。
+<<case "bladder.diaperBought">>买下一包尿布（<<print _actionResult.count>> 片），现在随身有 <<print _actionResult.total>> 片。
+<<case "bladder.diaperAlready">>你已经穿着尿布了。
+<<case "bladder.diaperNone">>手边没有可用的尿布。
+<<case "bladder.diaperNotWorn">>你现在没有穿尿布。
+<<case "bladder.diaperWorn">>你展开尿布，垫好、贴身包住，再把腰贴粘牢。现在身上共带着 <<print _actionResult.total>> 片备用尿布。
+<<case "bladder.diaperChanged">>你脱下湿尿布，用纸巾擦净皮肤，再换上一片新的。现在还剩 <<print _actionResult.total>> 片备用。
+<<case "bladder.diaperRemoved">>你脱下尿布收好。现在还有 <<print _actionResult.total>> 片备用。
+<<case "bladder.diaperRemovedWet">>你脱下已经湿透的尿布，湿意沾到腿根和衣物上；手边还剩 <<print _actionResult.total>> 片备用。
+<<case "oddjob.done">><span class="gold"><<print _actionResult.title>></span>：<<print _actionResult.text>> 收到 <<printmoney _actionResult.pay>>，前后花了约 <<print _actionResult.minutes>> 分钟。
+<<case "oddjob.gone">>这份活已经被别人接走了，明天再来看看。
+<<case "poker.noMoney">>普通牌局要 <<printmoney _actionResult.need>> 赌注，你手上只有 <<printmoney _actionResult.cash>>。
+<<case "poker.started">><<if _actionResult.mode is "money">>赌注已经押上。<<else>>脱衣局开始。<</if>>你拿起五张牌。
+<<case "cardgame.solitaire">>你把牌按花色理顺，独自摆完一局接龙。纸牌落回桌面的轻响让脑子安静了些。
+<<case "cardgame.house">>你试着把纸牌一层层搭起来，塌了两次，第三次终于搭成三层。看着歪歪扭扭的小纸牌屋，你忍不住笑了一下。
 <</switch>></span></div>
 <</if>>
 <</widget>>

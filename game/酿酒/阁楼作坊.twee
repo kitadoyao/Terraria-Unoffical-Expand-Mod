@@ -57,7 +57,7 @@
 <<if _pickleUi.dryer gt 0>>
 <span class="grey">机器 <<print _pickleUi.dryer>> 台，炉里烘着 <<print _pickleUi.driedReady.length>> 批。</span>
 <<else>>
-<span class="grey">墙根还空着，机器得自己置办。</span>
+<span class="grey">墙根还空着。</span>
 <</if>>
 <<else>>
 <span class="grey">炉灶边堆着杂物。</span>

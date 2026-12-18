@@ -17,10 +17,9 @@
 <<run trNpcEnsure()>>
 <<set $terraNPC to "Lumberjack">>
 <<set _forestUi to trForestUi()>>
-<<set _lockedTrees to _forestUi.treeRows.filter(t => !t.unlocked).map(t => t.cn_name + "（" + t.unlockText + "）").join("、")>>
 
 <div>
-<<if $tr_forest.sites.length gt 0 or $tr_forest.contract is true>>
+<<if $tr_forest.contract is true>>
 <div>你走进界石旁的棚屋。靠墙一排货架分放着树苗与木料，墙角一张窄床压着旧毯子，门口挂着一块手写价目板。</div>
 
 <<if $tr_lumberjack_intro isnot true>>

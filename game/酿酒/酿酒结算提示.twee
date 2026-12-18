@@ -2,13 +2,10 @@
 
 /% 跨天结算后显示装瓶提示。
    数值由 trBrewSettle 写入 last* 字段，本 widget 只读取。
-   全部为零时不显示，该条件由 js 的 gate 判定，本段不重复判断。
-   def $tr_brew 用于兼容旧存档：早期存档中可能不存在该对象。 %/
+   全部为零时不显示，该条件由 js 的 gate 判定，本段不重复判断。 %/
 
 <<widget "trBrewPayoutNotice">>
-<<if def $tr_brew>>
 <div>
 	<<if $tr_brew.lastHarvestBottles gt 0>><span class="gold">你揭开布，<<print $tr_brew.lastHarvestBottles>> 瓶“<<print $tr_brew.lastHarvestNames>>”已经装瓶入库。</span><br><br><</if>>
 </div>
-<</if>>
 <</widget>>

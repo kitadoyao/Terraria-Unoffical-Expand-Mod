@@ -40,7 +40,7 @@ function trMeteorProcessDue() {
     meteor.armed = false;
     meteor.fired = true;
     meteor.crater = true;
-    const hour = window.Time && Number.isFinite(window.Time.hour) ? window.Time.hour : -1;
+    const hour = window.Time.hour;
     if (trNum(V.outside, 0) === 1 && hour === 0) meteor.starPending = true;
     return true;
 }

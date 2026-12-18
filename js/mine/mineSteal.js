@@ -68,7 +68,7 @@ window.trMineStealPick = trMineStealPick;
  * 异常：不抛出。
  * 副作用：经 trMineStockEnsure 补齐 V.tr_mine。
  * 前提：setup.trMineOre.STEAL_WEEK 为正数。
- * 风险：冷却按 stealDay 起算，读入天数异常或被外部改写的旧档时结果会跳变；天数取自 trToday，与原版时钟同源。
+ * 风险：冷却按 stealDay 起算，读入天数异常或被外部改写时结果会跳变；天数取自 trToday，与原版时钟同源。
  */
 function trMineStealWait() {
     const mine = trMineStockEnsure();
@@ -103,4 +103,3 @@ function trMineStealTake(pick) {
     return { ore: pick.ore, qty: pick.qty, pennies: pick.pennies };
 }
 window.trMineStealTake = trMineStealTake;
-

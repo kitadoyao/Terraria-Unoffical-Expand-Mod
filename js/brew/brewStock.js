@@ -1,5 +1,5 @@
 // 原料读取与扣除。同一件物产可能存放在原版花园 V.plants，或统一库存层的 goods、ore、mine 分类；
-// 顶层键形如 tr_stock_<分类>_<id>。旧档的 V.foodstuff、V.tr_forest.stock、V.tr_mine.stock 只在迁移时读取。
+// 顶层键形如 tr_stock_<分类>_<id>。
 // 读取时合并，扣除时按表的顺序依次扣；条目可能是 { amount } 或裸数字。
 // 扣除一律先生成整张计划再一次性落盘，中途判定失败时不写入任何一张表。
 
@@ -299,4 +299,3 @@ function trBrewWoodText() {
     return woodLabels.join("、");
 }
 window.trBrewWoodText = trBrewWoodText;
-

@@ -2,8 +2,8 @@
 // 所有入口先调用 trRanchEnsure，再按需调用 trRanchSettle 结算日期与产出。
 
 /**
- * 用途：补齐牧场存档结构并迁移羽毛的临时存放。
- * 职责：只修结构、数值与旧字段，不做每日产出结算。
+ * 用途：补齐牧场存档结构并转入临时存放的羽毛。
+ * 职责：只修结构、数值与临时羽毛，不做每日产出结算。
  * 参数：无。
  * 返回：V.tr_ranch 本体。
  * 异常：不抛出。
@@ -14,8 +14,7 @@
 function trRanchEnsure() {
     if (!trIsPlainObject(V.tr_ranch)) V.tr_ranch = {};
     const ranch = V.tr_ranch;
-    const hasTime = typeof window !== "undefined" && window.Time && Number.isFinite(window.Time.days);
-    const today = hasTime ? Math.floor(window.Time.days) : 0;
+    const today = Math.floor(window.Time.days);
 
     if (!trIsPlainObject(ranch.buildings)) ranch.buildings = {};
     for (const buildingId of Object.keys(setup.trRanch.BUILDINGS)) {
@@ -413,10 +412,7 @@ function trRanchBuyAnimal(animalId) {
 window.trRanchBuyAnimal = trRanchBuyAnimal;
 
 function trRanchDeviancyEnough() {
-    if (typeof hasSexStat === "function") {
-        try { return hasSexStat("deviancy", 4); } catch (error) { /* fall through */ }
-    }
-    return trNum(V.deviancy, 0) >= setup.trRanch.MACHINE_DEVIANCY;
+    return hasSexStat("deviancy", 4);
 }
 window.trRanchDeviancyEnough = trRanchDeviancyEnough;
 
@@ -537,7 +533,7 @@ function trRanchSelfMilk(kind) {
 
     if (kind === "penis") {
         if (!V.player || !V.player.penisExist) return { ok: false, amount: 0, bottles: 0, reason: "ranch.noPenis" };
-        if (typeof playerChastity === "function" && playerChastity("penis")) return { ok: false, amount: 0, bottles: 0, reason: "ranch.chastity" };
+        if (playerChastity("penis")) return { ok: false, amount: 0, bottles: 0, reason: "ranch.chastity" };
         const amount = Math.trunc(trNum(V.semen_amount, 0) / 2);
         if (amount < 1) return { ok: false, amount: 0, bottles: 0, reason: "ranch.noSemen" };
         V.semen_amount = Math.max(0, trNum(V.semen_amount, 0) - amount);

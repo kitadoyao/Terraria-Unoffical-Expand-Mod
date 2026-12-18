@@ -1,4 +1,4 @@
-// 空罐在超市购买，单价见 setup.trPickle.trJarPrice。做一瓶消耗一只，罐子随成品售出，不回收。
+// 空罐在超市购买，单价见 setup.trPickle.jarPrice。做一瓶消耗一只，罐子随成品售出，不回收。
 // 动作只写存档并返回结果码与数据，提示文案由 <<trFlash>> 在 twee 侧渲染。
 
 
@@ -13,7 +13,7 @@
  * 风险：无。
  */
 function trJarPrice() {
-    return setup.trPickle.trJarPrice;
+    return setup.trPickle.jarPrice;
 }
 window.trJarPrice = trJarPrice;
 
@@ -54,7 +54,7 @@ function trPickleBuyJars(requestedCount) {
     }
     if (buyCount <= 0) return trSetActionResult("jar.ask");
 
-    const totalCost = buyCount * pickleConfig.trJarPrice;
+    const totalCost = buyCount * pickleConfig.jarPrice;
     const availableMoney = trMoney();
     if (availableMoney < totalCost) {
         return trSetActionResult("jar.poor", {
@@ -75,4 +75,3 @@ function trPickleBuyJars(requestedCount) {
     });
 }
 window.trPickleBuyJars = trPickleBuyJars;
-

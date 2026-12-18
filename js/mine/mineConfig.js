@@ -3,7 +3,7 @@
 setup.trMineOre = {
 
     LIST: [
-        { id: "coal", name: "coal", cn_name: "煤", unit: "块", price: 50, daily: 600, short: "", icon: "img/items/mine/ores/coal.png"},
+        { id: "coal", name: "coal", cn_name: "煤", unit: "块", price: 0, daily: 600, short: "", icon: "img/items/mine/ores/coal.png"},
         { id: "copper", name: "copper", cn_name: "铜矿石", unit: "块", price: 50, daily: 300, short: "铜", icon: "img/items/mine/ores/copper-ore.png"},
         { id: "tin", name: "tin", cn_name: "锡矿石", unit: "块", price: 75, daily: 80, short: "锡", icon: "img/items/mine/ores/tin-ore.png"},
         { id: "iron", name: "iron", cn_name: "铁矿石", unit: "块", price: 100, daily: 400, short: "铁", icon: "img/items/mine/ores/iron-ore.png"},

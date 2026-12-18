@@ -5,7 +5,6 @@ setup.trRanch = {
     PRODUCT_CAP: 999,
     FEATHER_CHANCE: 0.35,
     MACHINE_PRICE: 150000,
-    MACHINE_DEVIANCY: 55,
     WOOD_MARKUP: 2,
 
     MATERIALS: [

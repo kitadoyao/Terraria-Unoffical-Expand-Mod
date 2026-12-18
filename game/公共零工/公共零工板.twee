@@ -1,0 +1,97 @@
+:: 公共零工入口 [widget]
+<<widget "trOddJobBoardEntry">>
+<<run trOddJobsEnsure()>>
+<<set _oddJobCount to trOddJobBoardJobs().length>>
+<div>
+	<<link [[去看看公共零工板|公共零工板]]>><</link>>
+	<<if _oddJobCount gt 0>><span class="grey">（今日 <<print _oddJobCount>> 份）</span><<else>><span class="grey">（今日已接完）</span><</if>>
+</div>
+<</widget>>
+
+:: 公共零工板
+/% 每天抽三张启事；工资在当天生成时定下。
+   接活后进入“公共零工结果”，选完分支并收工后才结算报酬、状态和耗时。 %/
+<<location "townhall">>
+<<run trOddJobsEnsure()>>
+<<set _hotJobs to trOddJobBoardJobs()>>
+<<set _oddJobScene to trOddJobScene()>>
+
+<div>
+<<trFlash "oddjob.">>
+<div>
+	<span class="gold">市政厅公告栏</span>　<span class="grey">今日还有 <<print _hotJobs.length>> 份零工</span>
+</div>
+<br>
+<<if _oddJobScene>>
+	<div style="border-left:3px solid var(--gold, #c9a24a); padding:0.15rem 0 0.15rem 0.75rem; margin:0.9rem 0;">
+		你还有一份做到一半的零工：<span class="gold"><<print _oddJobScene.title>></span>。　<<link "继续">><<goto "公共零工结果">><</link>>
+	</div>
+<</if>>
+<<if not _oddJobScene and _hotJobs.length gt 0>>
+	<<for _oddJob range _hotJobs>>
+		<<capture _oddJob>>
+		<div style="border-left:3px solid var(--gold, #c9a24a); padding:0.15rem 0 0.15rem 0.75rem; margin:0.9rem 0;">
+			<div>
+				<span class="gold"><<print _oddJob.title>></span>
+			</div>
+			<div class="grey" style="margin-top:0.25rem;">
+				<<print _oddJob.locationName>>　·　约 <<print _oddJob.minutes>> 分钟　·　报酬 <<printmoney _oddJob.pay>>
+			</div>
+			<div style="margin-top:0.35rem;"><<print _oddJob.desc>></div>
+			<div style="margin-top:0.4rem;">
+				<<link "接下这活">><<run trOddJobTake(_oddJob.id)>><<goto "公共零工结果">><</link>>
+			</div>
+		</div>
+		<</capture>>
+	<</for>>
+<<elseif not _oddJobScene>>
+	<div class="grey">今日的启事都已经被人接完了。明天再来看看。</div>
+<</if>>
+<br>
+<<link [[回市政厅|Town Hall]]>><</link>>
+</div>
+
+:: 公共零工结果
+/% 展示完整开场、事件选择和结果。选择阶段只切换场景，不扣时间；
+   只有“收工领钱”才结算报酬和状态，再由时间 pass 推进时钟。 %/
+<<location "townhall">>
+<<set _scene to trOddJobScene()>>
+
+<div>
+<<if _scene>>
+	<<if _scene.underwearRipped and not _scene.underwearApplied>>
+		<<underlowerstrip>>
+		<<run trOddJobMarkUnderwearRipped()>>
+	<</if>>
+	<<trFlash "oddjob.">>
+	<div>
+		<span class="gold"><<print _scene.title>></span>
+	</div>
+	<div class="grey" style="margin-top:0.25rem;">
+		<<print _scene.locationName>>　·　约 <<print _scene.minutes>> 分钟　·　报酬 <<printmoney _scene.pay>>
+	</div>
+	<br>
+	<<for _paragraph range _scene.paragraphs>>
+		<p><<print _paragraph>></p>
+	<</for>>
+	<<if _scene.choices.length gt 0>>
+		<div style="border-top:1px solid var(--gold, #c9a24a); margin-top:1rem; padding-top:0.75rem;">
+			<<for _choice range _scene.choices>>
+				<<capture _choice>>
+					<div style="margin:0.4rem 0;">
+						<<link _choice.label "公共零工结果">><<run trOddJobChoose(_choice.id)>><</link>>
+					</div>
+				<</capture>>
+			<</for>>
+		</div>
+	<<else>>
+		<div style="border-top:1px solid var(--gold, #c9a24a); margin-top:1rem; padding-top:0.75rem;">
+			<<link "收工领钱" "公共零工板">><<set _minutes to _scene.minutes>><<run trOddJobFinish()>><<pass _minutes>><</link>>
+		</div>
+	<</if>>
+<<else>>
+	<div class="grey">没有正在进行中的零工。</div>
+	<br>
+	<<link [[返回零工板|公共零工板]]>><</link>>
+<</if>>
+</div>

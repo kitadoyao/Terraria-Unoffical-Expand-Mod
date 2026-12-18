@@ -479,20 +479,11 @@ window.trStartWatcher = trStartWatcher;
 if (document.body) trStartWatcher();
 else document.addEventListener("DOMContentLoaded", trStartWatcher);
 
-const trBagCanRegisterModule = typeof maplebirch !== "undefined"
-    && maplebirch
-    && typeof maplebirch.define === "function";
-
-// 有框架时登记模块，让 Init 再启动一次观察者；没有框架时只靠上面的 DOM 时机启动。
-if (trBagCanRegisterModule) {
-    maplebirch.define("mod.bag", {
-        dependencies: [],
-        // 框架就绪后由 Init 再启动一次挂件观察，与页面 DOM 时机的启动互为补充。
-        Init() {
-            if (typeof trStockBoot === "function") trStockBoot();
-            trStartWatcher();
-        },
-    });
-} else {
-    console.warn("[TR] 背包浮层: 没找到 maplebirch.define，跳过模块登记。");
-}
+// 框架就绪后由 Init 再启动一次观察者，与页面 DOM 时机的启动互为补充。
+maplebirch.define("mod.bag", {
+    dependencies: [],
+    Init() {
+        trStockBoot();
+        trStartWatcher();
+    },
+});

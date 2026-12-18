@@ -38,7 +38,7 @@ setup.trPickle = {
 setup.trDryer = {
     wood: 30,
     ruby: 1,
-    perMachine: 24,
+    perMachine: 1,
 };
 
 // 解锁门槛：家政与科学两项技能均需达到 minSkill，罗宾好感需达到 minLove，
